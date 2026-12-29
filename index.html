@@ -83,7 +83,13 @@ h2{font:700 46px/1 var(--disp);margin:0 0 6px}
 /* hot poster */
 .poster{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-height:560px;width:100%;background:#0d241e}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(10,28,22,.92) 100%)}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 28%,rgba(10,28,22,.92) 100%)}
+.poster{background:var(--pc,#0d241e);transition:background-color .3s}
+.poster::after{background:linear-gradient(180deg,rgba(0,0,0,0) 25%,var(--pc,#0d241e) 88%);opacity:.96}
+.poster::before{content:"";position:absolute;inset:0;z-index:0;background:var(--pc,transparent);mix-blend-mode:color;opacity:.38;pointer-events:none}
+.poster img{z-index:0}.poster::after{z-index:0}
+.poster .ptag{position:absolute;z-index:1;top:16px;right:16px;background:var(--pc2,#F2B766);color:#14100c;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
+.poster .when{color:#fff!important;opacity:.92}
 .poster .in{position:absolute;z-index:1;inset:auto 0 0 0;padding:20px;color:#F4F6F1}
 .poster .when{font-weight:700;color:var(--citrus);font-size:15px}
 .poster h3{font:700 clamp(44px,11vw,72px)/.9 var(--disp);margin:6px 0 8px}
@@ -556,8 +562,10 @@ $('more').onclick=()=>{PAGE++;render()};
 /* hot poster */
 const HOT=(()=>{const a=EV.filter(e=>e.hot&&e.d<=addD(TODAY,45));return (a.length?a:EV.filter(e=>/סטנדאפ|מסיבות|מוזיקה/.test(e.cat))).slice(0,30)})();
 let hp=0;
-function poster(){if(!HOT.length){$('poster').innerHTML='';return}const e=HOT[hp];pc={};lastPic='';
-  $('poster').innerHTML=`${pic(e)}<div class="in"><div class="when">${dayLabel(e.d<TODAY?TODAY:e.d)}${e.t?', '+esc(e.t):''}</div><h3>${esc(e.title)}</h3><div class="where">${esc(e.venue||e.town)}${km(e)!=null?`, ${km(e)} ק״מ מ${esc(HOME.name)}`:''}</div><a class="go" href="${esc(safe(e.url))}" target="_blank" rel="noopener">לפרטים וכרטיסים</a><small class="ext">מעבר לאתר המפיק. האחריות על האירוע והכרטיסים היא שלו.</small></div>`;
+const PCOL=[['#3d2a9e','#9b82ff'],['#8f1846','#ff6b9a'],['#9a3a0c','#ff9a5c'],['#0b5f66','#3fd3dc'],['#145f35','#4fd08a'],['#164f80','#5cb4ff'],['#6e1f7a','#d77bff'],['#7a4a00','#ffc44d']];
+function poster(){if(!HOT.length){$('poster').innerHTML='';return}const e=HOT[hp];pc=new Proxy({},{get:(t,k)=>k in t?t[k]:hp});lastPic='';
+  const col=PCOL[hp%PCOL.length];$('poster').style.setProperty('--pc',col[0]);$('poster').style.setProperty('--pc2',col[1]);
+  $('poster').innerHTML=`${pic(e)}<span class="ptag">${esc(/סילבסטר|ניו ?יר|NYE/i.test(e.title)?'סילבסטר':(e.fest?'פסטיבל':(e.cat||'')))}</span><div class="in"><div class="when">${dayLabel(e.d<TODAY?TODAY:e.d)}${e.t?', '+esc(e.t):''}</div><h3>${esc(e.title)}</h3><div class="where">${esc(e.venue||e.town)}${km(e)!=null?`, ${km(e)} ק״מ מ${esc(HOME.name)}`:''}</div><a class="go" href="${esc(safe(e.url))}" target="_blank" rel="noopener">לפרטים וכרטיסים</a><small class="ext">מעבר לאתר המפיק. האחריות על האירוע והכרטיסים היא שלו.</small></div>`;
   $('pCount').textContent=`${hp+1} מתוך ${HOT.length}`}
 $('pNext').onclick=()=>{hp=(hp+1)%HOT.length;poster()};$('pPrev').onclick=()=>{hp=(hp-1+HOT.length)%HOT.length;poster()};
 (function(){const P=$('poster');let x0=null,y0=0,dx=0,lock=null,moved=false;
