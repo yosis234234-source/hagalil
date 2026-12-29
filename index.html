@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הגליל – כל האירועים בצפון</title>
+<meta name="claude:search" content="סקיצה חדשה לאתר אירועים בצפון ישראל: הופעות, מסיבות, סטנדאפ, טבע וקהילה בגליל העליון ובגולן, מסודרים לפי יום עם מרחק מהמשתמש. עיצוב בירוק יער וצהוב הדרים עם כותרות פוסטר גדולות, תמונת שקיעה, פס ימים ולוח חודשי. דומה ללוח מודעות או תוכניית פסטיבל.">
+<style>
+@font-face{font-family:Karantina;src:url(fonts/karantina-hebrew-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Karantina;src:url(fonts/karantina-latin-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0000-00FF}
+@font-face{font-family:Karantina;src:url(fonts/karantina-hebrew-400-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0590-05FF}
+@font-face{font-family:Heebo;src:url(fonts/heebo-hebrew-400-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;src:url(fonts/heebo-hebrew-500-normal.woff2) format('woff2');font-weight:500;unicode-range:U+0590-05FF}
+@font-face{font-family:Heebo;src:url(fonts/heebo-hebrew-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0590-05FF}
+@font-face{font-family:Heebo;src:url(fonts/heebo-latin-400-normal.woff2) format('woff2');font-weight:400 500;unicode-range:U+0000-00FF}
+@font-face{font-family:Heebo;src:url(fonts/heebo-latin-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0000-00FF}
+
+:root{
+  --pine:#13322A;   /* יער הגליל */
+  --pine2:#1B4237;
+  --snow:#F4F6F1;   /* שלג החרמון */
+  --lake:#3D7F8C;   /* החולה */
+  --citrus:#F0B43C; /* פרדס */
+  --ink:#0F1F1A;
+  --mute:#9DB5AA;
+  --line:rgba(244,246,241,.14);
+  --bg:var(--pine); --fg:var(--snow); --sub:var(--mute); --row:var(--pine2);
+  --disp:Karantina,'Arial Narrow',sans-serif; --body:Heebo,system-ui,sans-serif;
+}
+html[data-mode=light]{--bg:#F4F6F1;--fg:#13322A;--sub:#4E6A60;--row:#E6ECE5;--line:rgba(19,50,42,.14)}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}html,body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--citrus);outline-offset:2px;border-radius:6px}
+.w{max-width:760px;margin:0 auto;padding:0 18px}
+img{display:block}
+
+/* top bar */
+.top{position:sticky;top:0;padding-top:env(safe-area-inset-top);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:12px;height:52px}
+.brand{font:700 32px/1 var(--disp);text-decoration:none;letter-spacing:.5px}
+.brand b{color:var(--citrus)}
+.top .sp{flex:1}
+.talk{font-weight:500;font-size:14px;text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+.mode{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.mode svg{width:18px;height:18px}
+
+/* hero: the one loud thing */
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;overflow:hidden;color:#F4F6F1}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,50,42,.15) 0%,rgba(19,50,42,.25) 45%,rgba(19,50,42,.92) 88%,var(--pine) 100%)}
+html[data-mode=light] .hero::after{background:linear-gradient(180deg,rgba(19,50,42,.1) 0%,rgba(19,50,42,.3) 50%,rgba(19,50,42,.9) 92%,rgba(19,50,42,.95) 100%)}
+.hero .w{position:relative;z-index:1;padding-bottom:26px;width:100%}
+.hero h1{font:700 clamp(84px,25vw,176px)/.8 var(--disp);margin:0 0 14px;letter-spacing:-1px}
+.hero h1 span{display:block}
+.hero h1 span:last-child{color:var(--citrus)}
+.hero p{margin:0;max-width:30em;font-size:17px;color:#DCE6E0}
+.hero .today{font:700 19px/1.2 var(--body);margin-bottom:10px;color:#F4F6F1}
+
+/* ticker */
+.tick{overflow:hidden;border-block:1px solid var(--line);padding:9px 0;white-space:nowrap}
+.tick div{display:inline-flex;gap:26px;padding-inline-start:26px;font:700 24px/1 var(--disp);color:var(--sub)}
+.tick i{font-style:normal;color:var(--citrus)}
+@media (prefers-reduced-motion:no-preference){.tick div{animation:tk 45s linear infinite}}
+@keyframes tk{to{transform:translateX(50%)}}
+
+/* day ribbon */
+.days{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:18px 18px 6px;max-width:760px;margin:0 auto}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;min-width:62px;padding:8px 6px 10px;border-radius:14px;text-align:center;border:1px solid transparent}
+.day small{display:block;font-size:13px;color:var(--sub)}
+.day b{display:block;font:700 46px/.9 var(--disp)}
+.day em{display:block;font-style:normal;font-size:12px;color:var(--sub)}
+.day[aria-pressed=true]{background:var(--citrus);color:var(--ink)}
+.day[aria-pressed=true] small,.day[aria-pressed=true] em{color:var(--ink)}
+.day.all b{font-size:30px;line-height:1.4}
+
+section{padding:26px 0}
+h2{font:700 46px/1 var(--disp);margin:0 0 6px}
+.lead{margin:0 0 16px;color:var(--sub)}
+
+/* hot poster */
+.poster{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-height:560px;width:100%;background:#0d241e}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(10,28,22,.92) 100%)}
+.poster .in{position:absolute;z-index:1;inset:auto 0 0 0;padding:20px;color:#F4F6F1}
+.poster .when{font-weight:700;color:var(--citrus);font-size:15px}
+.poster h3{font:700 clamp(44px,11vw,72px)/.9 var(--disp);margin:6px 0 8px}
+.poster .where{color:#D5E0DA;font-size:15px}
+.poster a.go{display:inline-block;margin-top:14px;background:var(--citrus);color:var(--ink);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px}
+.pnav{display:flex;align-items:center;gap:10px;margin-top:12px}
+.pnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:20px}
+.pnav span{color:var(--sub);font-size:14px}
+
+/* program list */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:6px}
+.seg button{padding:7px 16px;border-radius:999px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.dayblock{display:grid;grid-template-columns:64px 1fr;gap:0 14px;padding-top:22px}
+.dayhead{position:sticky;top:60px;align-self:start;text-align:center}
+.dayhead b{display:block;font:700 64px/.8 var(--disp)}
+.dayhead small{display:block;color:var(--sub);font-size:13px;margin-top:4px}
+.dayhead.is-today b{color:var(--citrus)}
+.rows{border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.ev .ph{position:relative;width:76px;height:76px;border-radius:12px;overflow:hidden;background:var(--row)}
+.ev .ph img{width:100%;height:100%;object-fit:cover}
+.ev .t{font-weight:700;font-size:14px;color:var(--citrus)}
+html[data-mode=light] .ev .t{color:#A8650E}
+.ev h4{margin:1px 0 3px;font-size:17px;line-height:1.3;font-weight:700}
+.ev .meta{font-size:14px;color:var(--sub)}
+.ev .hot{color:var(--citrus);font-weight:700}
+.more{display:block;margin:20px auto 0;padding:11px 22px;border:1px solid var(--line);border-radius:999px;font-weight:500}
+.empty{padding:24px 0;color:var(--sub)}
+
+/* near me over Hermon */
+.near{position:relative;background:url(img/hermon.jpg) 32% 100%/cover;color:#F4F6F1}
+.near::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(19,50,42,.55) 20%,rgba(19,50,42,.55) 75%,var(--bg) 100%)}
+.near .w{position:relative;padding-block:40px}
+.near h2{color:#F4F6F1}
+.near .lead{color:#E2EBE6}
+.loc{display:flex;flex-wrap:wrap;gap:8px}
+.loc input,.loc select{font:inherit;padding:11px 14px;border-radius:12px;border:0;background:#F4F6F1;color:var(--ink)}
+.loc input{flex:1 1 180px}
+.loc button{padding:11px 18px;border-radius:12px;background:var(--citrus);color:var(--ink);font-weight:700}
+.locmsg{margin:10px 0 0;font-size:14px;color:#E2EBE6}
+
+/* calendar */
+.cal{border:1px solid var(--line);border-radius:18px;padding:14px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calh b{font:700 34px/1 var(--disp)}
+.calh button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid .wd{font-size:12px;color:var(--sub);padding-bottom:4px}
+.grid button{aspect-ratio:1;border-radius:10px;font:700 22px/1 var(--disp);position:relative}
+.grid button:disabled{opacity:.3;cursor:default}
+.grid button i{position:absolute;bottom:5px;inset-inline:0;margin:auto;width:5px;height:5px;border-radius:50%;background:var(--citrus)}
+.grid button[aria-pressed=true]{background:var(--citrus);color:var(--ink)}
+.grid button.now{outline:1px solid var(--citrus)}
+
+/* app block with phone */
+.app{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.stores{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stores span{border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px}
+.stores b{display:block;font-size:16px}
+.phone{width:150px;height:300px;border-radius:30px;border:7px solid #08150f;background:#0b1f18;overflow:hidden;position:relative;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.phone .bar{font:700 22px/1 var(--disp);color:#F4F6F1;text-align:center;padding:22px 0 8px;background:#0b1f18;position:relative;z-index:2}
+.phone .bar b{color:var(--citrus)}
+.ptrack{display:grid;gap:6px;padding:6px}
+@media (prefers-reduced-motion:no-preference){.ptrack{animation:pr 60s linear infinite}}
+@keyframes pr{to{transform:translateY(-50%)}}
+.pc{border-radius:10px;overflow:hidden;background:#F4F6F1;color:var(--ink)}
+.pc img{width:100%;height:58px;object-fit:cover}
+.pc p{margin:0;padding:5px 7px 6px;font-size:10px;font-weight:700;line-height:1.25}
+
+/* about + footer */
+.about p{max-width:36em;margin:0 0 12px}
+.about h3{font:700 30px/1 var(--disp);margin:18px 0 4px;color:var(--citrus)}
+footer{border-top:1px solid var(--line);padding:28px 0 120px;color:var(--sub);font-size:14px}
+footer h3{color:var(--fg);font-size:16px;margin:18px 0 6px}
+footer ul{padding-inline-start:18px;margin:0;columns:2;column-gap:20px}
+footer li{break-inside:avoid}
+
+/* tab bar */
+.tabs{position:fixed;inset:auto 0 0 0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .w{display:grid;grid-template-columns:repeat(4,1fr);height:62px}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--sub)}
+.tabs svg{width:22px;height:22px}
+.tabs button[aria-current=page]{color:var(--fg)}
+.tabs button[aria-current=page] svg{color:var(--citrus)}
+
+[hidden]{display:none!important}
+@media (min-width:720px){.hero{min-height:72vh}.poster{aspect-ratio:16/10}.phone{width:180px;height:360px}}
+
+/* data: the north in numbers */
+.stats{--bar:#C88E22;--grid:rgba(244,246,241,.12)}
+html[data-mode=light] .stats{--bar:#B07812;--grid:rgba(19,50,42,.12)}
+.stats h3{font:700 30px/1 var(--disp);margin:26px 0 4px}
+.stats .note{margin:0 0 12px;color:var(--sub);font-size:14px}
+.cols{position:relative;height:190px;display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;align-items:end;border-bottom:1px solid var(--grid);padding-top:22px}
+.cols .g{position:absolute;inset-inline:0;border-top:1px solid var(--grid);pointer-events:none}
+.cols .g span{position:absolute;inset-inline-end:0;top:-9px;font-size:12px;color:var(--sub);background:var(--bg);padding-inline-start:4px;font-variant-numeric:tabular-nums}
+.col{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:0;border-radius:0}
+.col i{display:block;width:100%;max-width:24px;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px}
+.col:hover i,.col:focus-visible i,.col[aria-pressed=true] i{filter:brightness(1.25)}
+.col[aria-pressed=true] i{outline:2px solid var(--fg);outline-offset:1px}
+.col b{position:absolute;font-size:12px;font-weight:700;color:var(--fg);transform:translateY(-18px)}
+.xax{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;font-size:12px;color:var(--sub);margin-top:4px;text-align:center;font-variant-numeric:tabular-nums}
+.tip{position:absolute;z-index:5;pointer-events:none;background:var(--fg);color:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px;white-space:nowrap;transform:translate(50%,-110%)}
+.tip strong{display:block;font-size:16px}
+.hb{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:6px 10px;align-items:center}
+.hb .n{font-size:14px;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .tr{display:flex;align-items:center;gap:6px;min-height:24px}
+.hb .tr i{display:block;height:16px;background:var(--bar);border-radius:0;border-start-end-radius:4px;border-end-end-radius:4px;min-width:2px}
+.hb .tr span{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}
+.stats details{margin-top:18px;font-size:14px}
+.stats summary{cursor:pointer;color:var(--sub);padding:8px 0}
+.stats table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.stats td,.stats th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:start}
+
+/* ===== palette v2: brown night / bright day, colourful categories ===== */
+:root{--bg:#3F2C20;--fg:#F7EFE5;--sub:#CDBCA9;--row:#FFFFFF;--line:rgba(247,239,229,.16);--citrus:#F2B766;--card:#FFFFFF;--cardfg:#2B1D14;--cardsub:#6E5C4D;--wash:rgba(63,44,32,1)}
+html[data-mode=light]{--bg:#FBF6EF;--fg:#2B1D14;--sub:#6E5C4D;--line:rgba(43,29,20,.14);--citrus:#D98A1E;--card:#2A1D15;--cardfg:#F7EFE5;--cardsub:#CDBCA9;--wash:rgba(251,246,239,1)}
+.c-מוזיקה{--c:#7b5cff}.c-מסיבות{--c:#e6467a}.c-אוכלוטבע{--c:#1f9d55}.c-קהילהוסדנאות{--c:#0e9aa7}.c-תיאטרון{--c:#ff7a3d}.c-סטנדאפ{--c:#d99a00}.c-הרצאות{--c:#2b8fd6}.c-ילדיםומשפחה{--c:#ec7fb0}.c-שירה{--c:#b5734a}
+.hero::after{background:linear-gradient(180deg,rgba(43,29,20,.12) 0%,rgba(43,29,20,.22) 45%,rgba(43,29,20,.9) 88%,#3F2C20 100%)}
+html[data-mode=light] .hero::after{background:linear-gradient(180deg,rgba(43,29,20,.1) 0%,rgba(43,29,20,.3) 50%,rgba(43,29,20,.85) 92%,rgba(43,29,20,.92) 100%)}
+.hero h1 span:last-child{color:#F2B766}
+.rows{border-top:0;display:grid;gap:10px}
+.ev{background:var(--card);color:var(--cardfg);border:0;border-radius:18px;padding:10px;border-inline-start:6px solid var(--c,#F2B766);box-shadow:0 6px 18px rgba(30,15,5,.18)}
+.ev .meta{color:var(--cardsub)}
+.ev .t{color:var(--c,#B07812)}
+html[data-mode=light] .ev .t{color:var(--c,#F2B766);filter:brightness(1.25)}
+.ev .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--c,#B07812);border-radius:999px;padding:1px 9px;margin-inline-start:6px;vertical-align:1px}
+.ev .hot{color:#e6467a}
+.dayhead.is-today b{color:var(--citrus)}
+.day[aria-pressed=true]{background:#F2B766;color:#2B1D14}
+.seg button[aria-pressed=true]{background:#F2B766;color:#2B1D14}
+.poster .when{color:#F2B766}.poster a.go{background:#F2B766}
+.near::before{background:linear-gradient(180deg,var(--bg) 0%,rgba(43,29,20,.5) 20%,rgba(43,29,20,.5) 75%,var(--bg) 100%)}
+.loc button{background:#F2B766}
+.phone{border-color:#1e140e;background:#2a1d15}.phone .bar{background:#2a1d15}.phone .bar b{color:#F2B766}
+.pc{border-inline-start:4px solid var(--c,#F2B766)}
+.tick i{color:#F2B766}
+.tick span:nth-of-type(5n+1){color:#9c8cff}.tick span:nth-of-type(5n+2){color:#ff7fa6}.tick span:nth-of-type(5n+3){color:#4cc38a}.tick span:nth-of-type(5n+4){color:#4fc9d3}.tick span:nth-of-type(5n){color:#ffa36e}
+html[data-mode=light] .tick span:nth-of-type(5n+1){color:#5b3fe0}html[data-mode=light] .tick span:nth-of-type(5n+2){color:#c42c5f}html[data-mode=light] .tick span:nth-of-type(5n+3){color:#14804a}html[data-mode=light] .tick span:nth-of-type(5n+4){color:#0b7d87}html[data-mode=light] .tick span:nth-of-type(5n){color:#c8561e}
+.stats{--bar:#C88E22;--grid:rgba(247,239,229,.14)}
+html[data-mode=light] .stats{--bar:#B07812;--grid:rgba(43,29,20,.12)}
+.cal{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.grid button[aria-pressed=true]{background:#F2B766;color:#2B1D14}
+.about h3{color:var(--citrus)}
+.brand b{color:#F2B766}
+.tabs button[aria-current=page] svg{color:#F2B766}
+.dayhead b{color:var(--fg)}
+.cols .g span{background:var(--bg)}
+
+/* compact hero */
+.hero{min-height:50vh}
+.hero h1{font-size:clamp(58px,16vw,118px);margin-bottom:8px}
+.hero p{font-size:15px}
+.hero .today{font-size:16px;margin-bottom:6px}
+.hero .w{padding-bottom:16px}
+@media (min-width:720px){.hero{min-height:48vh}}
+
+.nearin{margin:8px 0 4px;padding:10px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--fg) 5%,transparent);max-width:520px}
+.nearin label{display:block;font-weight:700;font-size:13px;margin-bottom:5px}
+.nearin .nr{display:flex;gap:6px;flex-wrap:nowrap}
+.nearin input,.nearin select{font:inherit;font-size:16px;padding:9px 12px;border-radius:10px;border:0;background:var(--card);color:var(--cardfg)}
+html[data-mode=light] .nearin input,html[data-mode=light] .nearin select{background:#fff;color:#2B1D14;border:1px solid var(--line)}
+.nearin input{flex:1 1 auto;min-width:0;width:100%}.nearin select{flex:0 0 auto;padding-inline:8px}.nearin button{flex:0 0 auto}
+.nearin button{padding:9px 16px;border-radius:10px;background:#F2B766;color:#2B1D14;font-weight:700}
+.nearin p{margin:6px 0 0;font-size:13px;color:var(--sub)}
+.nearin p:empty{display:none}
+.seg{flex-wrap:wrap}
+
+/* legal cards */
+.legal{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:8px 0 6px;align-items:start}
+.legal details{background:color-mix(in srgb,var(--fg) 6%,transparent);border:1px solid var(--line);border-radius:18px;padding:0 14px;color:var(--fg)}
+.legal details[open]{grid-column:1/-1;background:color-mix(in srgb,var(--fg) 9%,transparent)}
+.legal summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:56px;font-weight:700;font-size:16px}
+.legal summary::-webkit-details-marker{display:none}
+.legal summary::after{content:"+";margin-inline-start:auto;font-size:22px;color:#F2B766;transition:transform .2s}
+.legal details[open] summary::after{transform:rotate(45deg)}
+.legal .li{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#F2B766;color:#2B1D14;flex:0 0 auto}
+.legal .li svg{width:19px;height:19px}
+.legal details p{margin:0 0 10px;max-width:62ch;color:var(--sub);line-height:1.65}
+.legal details p b{color:var(--fg)}
+.legal .upd{font-size:13px}
+.legal details[open]>p:last-child{padding-bottom:6px}
+@media (prefers-reduced-motion:no-preference){.legal details[open]>p{animation:lg .25s ease-out}}
+@keyframes lg{from{opacity:0;transform:translateY(-4px)}}
+/* a11y */
+.a11y-btn{position:fixed;z-index:31;inset-inline-start:auto;left:14px;bottom:calc(76px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;background:#2b8fd6;color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.a11y-btn svg{width:26px;height:26px}
+.a11y-panel{position:fixed;z-index:31;left:14px;bottom:calc(130px + env(safe-area-inset-bottom));width:210px;background:var(--card);color:var(--cardfg);border-radius:16px;padding:12px;display:grid;gap:6px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.a11y-panel b{font-size:15px}
+.a11y-panel button{text-align:start;padding:9px 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--cardfg) 20%,transparent);font-size:14px}
+.a11y-panel button[aria-pressed=true]{background:#2b8fd6;color:#fff;border-color:#2b8fd6}
+.a11y-panel a{font-size:13px;color:inherit;padding:4px 2px}
+html.a-big body{zoom:1.15}
+html.a-contrast{--sub:var(--fg);--cardsub:var(--cardfg);--line:color-mix(in srgb,var(--fg) 45%,transparent)}
+html.a-contrast .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.88))}
+html.a-links a{text-decoration:underline!important;text-underline-offset:3px}
+html.a-links a,html.a-links button{outline-offset:2px}
+html.a-links .ev{outline:2px solid #2b8fd6}
+html.a-still *,html.a-still *::before,html.a-still *::after{animation:none!important;transition:none!important}
+
+.here{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 10px;border-radius:999px;background:#F2B766;color:#2B1D14;font-weight:700;font-size:14px;max-width:38vw}
+.here svg{width:16px;height:16px;flex:0 0 auto}
+.here span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero p.mine{margin-top:10px;display:inline-block;background:rgba(242,183,102,.92);color:#2B1D14;font-weight:700;border-radius:999px;padding:6px 14px;font-size:15px}
+.nearin p.saved{color:var(--fg)}
+@media (max-width:400px){.talk{padding:6px 9px;font-size:13px}}
+
+footer .fintro{margin:6px 0 14px;font-size:15px}
+.disc{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,#F2B766 12%,transparent);border:1px solid color-mix(in srgb,#F2B766 45%,transparent);border-radius:18px;padding:14px 14px 4px;margin:0 0 18px}
+.disc .di{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#F2B766;color:#2B1D14;display:grid;place-items:center}
+.disc .di svg{width:20px;height:20px}
+.disc b{display:block;color:var(--fg);font-size:16px;margin:5px 0 6px}
+.disc p{margin:0 0 10px;color:var(--sub);line-height:1.65;font-size:14.5px;max-width:62ch}
+
+.poster .ext{display:block;margin-top:8px;font-size:12.5px;color:#D5E0DA;opacity:.9}
+.ev .meta+.ext{display:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <a class="brand" href="#" data-go="home">הגליל<b>.</b></a>
+  <span class="sp"></span>
+  <button class="here" id="here" hidden aria-label="המקום שלך"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="hereName"></span></button>
+  <a class="talk" href="#contact" id="talk">דברו איתנו</a>
+  <button class="mode" id="mode" aria-label="מצב יום/לילה"></button>
+</div></header>
+
+<main>
+<div data-tab="home">
+  <section class="hero" style="padding:0">
+    <img src="img/hero.jpg" alt="שקיעה מעל הגליל העליון">
+    <div class="w">
+      <div class="today" id="today"></div>
+      <h1><span>מה קורה</span><span>בגליל</span></h1>
+      <p id="heroLine"></p><p class="mine" id="heroMine" hidden></p>
+    </div>
+  </section>
+  <div class="tick" aria-hidden="true"><div id="tick"></div></div>
+</div>
+
+<nav class="days" id="days" aria-label="בחירת יום" data-tab="home"></nav>
+
+<section data-tab="home"><div class="w">
+  <h2>שווה לצאת</h2>
+  <p class="lead">סטנדאפ, מסיבות ומופעים שלא קורים כל שבוע בצפון.</p>
+  <div class="poster" id="poster"></div>
+  <div class="pnav"><button id="pPrev" aria-label="הקודם">›</button><button id="pNext" aria-label="הבא">‹</button><span id="pCount"></span></div>
+</div></section>
+
+<section data-tab="cal" hidden><div class="w">
+  <h2>לוח חודשי</h2>
+  <p class="lead">בוחרים תאריך ורואים מה יש בו.</p>
+  <div class="cal"><div class="calh"><button id="cPrev" aria-label="חודש קודם">›</button><b id="cMon"></b><button id="cNext" aria-label="חודש הבא">‹</button></div><div class="grid" id="cGrid"></div></div>
+</div></section>
+
+<div class="near" data-tab="near" hidden><div class="w">
+  <h2>קרוב אליי</h2>
+  <p class="lead">כותבים איפה אתם, ואנחנו מסדרים לפי מרחק.</p>
+  <form class="loc" id="locf">
+    <input id="place" list="places" placeholder="למשל: ראש פינה" aria-label="איפה אתם">
+    <datalist id="places"></datalist>
+    <select id="rad" aria-label="מרחק"><option value="10">עד 10 ק״מ</option><option value="20">עד 20 ק״מ</option><option value="30" selected>עד 30 ק״מ</option><option value="50">עד 50 ק״מ</option></select>
+    <button>חיפוש</button>
+  </form>
+  <p class="locmsg" id="locMsg"></p>
+</div></div>
+
+<section id="prog"><div class="w">
+  <h2 id="pTitle">היום</h2>
+  <div class="seg" id="seg" role="group" aria-label="טווח"><button data-v="today" aria-pressed="true">היום</button><button data-v="tomorrow">מחר</button><button data-v="all">הכל</button><button data-v="near">קרוב אליי</button></div>
+  <form class="nearin" id="nearIn" hidden><label for="place2">מאיפה אתם?</label><div class="nr"><input id="place2" list="places" placeholder="למשל: צפת" autocomplete="off"><select id="rad2" aria-label="מרחק"><option value="10">10 ק״מ</option><option value="20">20 ק״מ</option><option value="30">30 ק״מ</option><option value="50">50 ק״מ</option></select><button>הצג</button></div><p id="nearMsg"></p></form>
+  <div id="list"></div>
+  <button class="more" id="more" hidden>עוד אירועים</button>
+</div></section>
+
+
+<section class="stats" data-tab="home" id="numbers"><div class="w">
+  <h2>הצפון במספרים</h2>
+  <p class="lead">כמה קורה, מתי ואיפה, בחודש הקרוב.</p>
+  <h3>אירועים בכל יום</h3>
+  <p class="note">לוחצים על עמודה כדי לראות את האירועים של אותו יום.</p>
+  <div class="cols" id="chDays" role="group" aria-label="מספר האירועים בכל יום, 30 הימים הקרובים"></div>
+  <div class="xax" id="chX" aria-hidden="true"></div>
+  <div class="two">
+    <div><h3>לפי סוג</h3><p class="note">אירועים ב־30 הימים הקרובים.</p><div class="hb" id="chCat"></div></div>
+    <div><h3>לפי אזור</h3><p class="note">אירועים ב־30 הימים הקרובים.</p><div class="hb" id="chTown"></div></div>
+  </div>
+  <details><summary>הצג את המספרים כטבלה</summary><table><thead><tr><th>תאריך</th><th>יום</th><th>אירועים</th></tr></thead><tbody id="chTab"></tbody></table></details>
+</div></section>
+
+<section data-tab="home"><div class="w app">
+  <div>
+    <h2>בקרוב גם כאפליקציה</h2>
+    <p class="lead" style="margin:0">כל האירועים של הצפון, בכיס.</p>
+    <div class="stores"><span>בקרוב ב־<b>App Store</b></span><span>בקרוב ב־<b>Google Play</b></span></div>
+  </div>
+  <div class="phone" aria-hidden="true"><div class="bar">הגליל<b>.</b></div><div class="ptrack" id="ptrack"></div></div>
+</div></section>
+
+<section class="about" data-tab="home" id="about"><div class="w">
+  <h2>קצת עלינו</h2>
+  <h3>מי אנחנו</h3>
+  <p>אנחנו מהצפון ורוצים לעשות פה טוב. לעשות את זה קל לגלות מה קורה, להכיר לעומק את המקום שאנחנו חיים בו, ולחבר בין האנשים שלו. הצפון רק מתחזק, ואנחנו כאן כדי שכולם יהיו חלק מזה.</p>
+  <h3>הצפון חי ובועט</h3>
+  <p>בגולן, בקריית שמונה, בגליל ובעמק החולה: הופעות, מסיבות, טבע, אוכל וקהילה. הכל קורה כאן, צריך רק לדעת איפה.</p>
+  <h3>זה הזמן לצאת ולהכיר</h3>
+  <p>להכיר אנשים חדשים, לגלות מקומות ולחדש את הצפון ביחד. נתראה בחוץ.</p>
+</div></section>
+</main>
+
+<footer data-tab="home"><div class="w">
+  <div class="brand">הגליל<b>.</b></div>
+  <p class="fintro">כל האירועים בגליל העליון ובגולן במקום אחד, מתעדכן אוטומטית כל בוקר.</p>
+  <div class="disc" role="note">
+    <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg></span>
+    <div>
+      <b>חשוב לדעת לפני שיוצאים</b>
+      <p>הגליל הוא לוח מידע בלבד. אנחנו לא מארגנים את האירועים, לא מוכרים כרטיסים ולא גובים כסף. כל אירוע שייך למפיק או למקום שמארגן אותו, והאחריות עליו, על הכרטיסים, על המחירים, על השינויים ועל הביטולים היא שלהם בלבד.</p>
+      <p>לחיצה על "לפרטים וכרטיסים" מעבירה לאתר חיצוני שאינו בשליטתנו. התנאים, המחירים ומדיניות הפרטיות שם הם של אותו אתר.</p>
+    </div>
+  </div>
+  <h3 id="contact">מארגנים? אנחנו כאן בשבילכם</h3>
+  <p>מציגים רק את הפרטים הבסיסיים של כל אירוע: שם, תאריך, שעה ומקום, ותמיד מפנים לאתר המקורי. לא מעתיקים תיאורים, תמונות או פוסטרים. רוצים להסיר אירוע, לתקן פרט או להוסיף אירוע חדש? פנו אלינו. אירוע שביקשתם להסיר יורד ולא יחזור.</p>
+  <p id="contactLine">כתובת ליצירת קשר תפורסם כאן בקרוב.</p>
+  <h3>מידע משפטי ונגישות</h3>
+  <div class="legal">
+    <details id="access"><summary><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></svg></span>הצהרת נגישות</summary>
+      <p>אנחנו רוצים שכל אחד ואחת יוכלו למצוא כאן אירועים בקלות. האתר נבנה מתוך כוונה לעמוד בתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ובתקן הישראלי 5568 המבוסס על הנחיות WCAG 2.1 ברמה AA.</p>
+      <p><b>מה עשינו:</b> ניווט מלא במקלדת עם סימון ברור של המיקוד, טקסט חלופי לתמונות, ניגודיות צבעים גבוהה במצב יום ובמצב לילה, תמיכה בהגדלת טקסט ובקוראי מסך, כתיבה מימין לשמאל, ועצירת תנועה למי שהגדיר זאת במכשיר. בכפתור הנגישות בפינת המסך אפשר להגדיל טקסט, להגביר ניגודיות, להדגיש קישורים ולעצור אנימציות.</p>
+      <p><b>מה עוד לא מושלם:</b> הקישורים לאתרי המפיקים מובילים לאתרים חיצוניים שאיננו אחראים לנגישותם. ייתכן שחלקים מסוימים עדיין לא נגישים במלואם, ואנחנו ממשיכים לשפר.</p>
+      <p><b>נתקלתם בבעיה?</b> פנו אלינו דרך פרטי הקשר שלמעלה וספרו מה לא עבד ובאיזה מכשיר. נשתדל לחזור אליכם ולתקן.</p>
+      <p class="upd">ההצהרה עודכנה ב־29 בדצמבר 2026.</p>
+    </details>
+    <details id="privacy"><summary><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>מדיניות פרטיות</summary>
+      <p>אנחנו לא מבקשים מכם שם, טלפון, מייל או כל פרט אישי, ואין באתר הרשמה.</p>
+      <p><b>מה נשמר אצלכם במכשיר:</b> אם בחרתם מקום ב"קרוב אליי", מצב יום או לילה, או מרחק, הבחירה נשמרת רק בדפדפן שלכם, כדי שבפעם הבאה האתר ייפתח כמו שהשארתם אותו. המידע לא נשלח אלינו. אפשר למחוק אותו בכל רגע דרך הגדרות הדפדפן.</p>
+      <p><b>מיקום:</b> האתר לא מבקש גישה למיקום שלכם. המרחקים מחושבים רק לפי היישוב שכתבתם.</p>
+      <p><b>קישורים חיצוניים:</b> לחיצה על אירוע מעבירה לאתר של המפיק, שיש לו מדיניות פרטיות משלו.</p>
+      <p>אם בעתיד נוסיף מדידת כניסות, היא תהיה אנונימית, בלי עוגיות ובלי פרטים מזהים, והמדיניות הזו תתעדכן. הכל בהתאם לחוק הגנת הפרטיות, התשמ״א–1981.</p>
+    </details>
+    <details id="terms"><summary><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg></span>תנאי שימוש</summary>
+      <p>האתר מרכז מידע על אירועים בצפון מתוך אתרים פומביים של מועצות, מתנ״סים, מקומות בילוי ומפיקים. אנחנו עושים מאמץ שהמידע יהיה מדויק ומעודכן, אבל שעות, מחירים ומקומות יכולים להשתנות.</p>
+      <p>לפני שיוצאים או קונים כרטיס, בדקו את הפרטים באתר המקורי של האירוע. האחריות לאירוע עצמו, לכרטיסים ולביטולים היא של המפיק.</p>
+      <p>השימוש באתר חינם. אין להעתיק את מאגר האירועים באופן אוטומטי או לעשות בו שימוש מסחרי בלי רשות.</p>
+    </details>
+    <details id="rights"><summary><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5"/></svg></span>זכויות יוצרים ותמונות</summary>
+      <p>שמות האירועים, התאריכים והמקומות הם פרטים עובדתיים, ואנחנו תמיד מפנים לאתר המקורי. איננו מעתיקים תיאורים, פוסטרים או תמונות של מפיקים או של אמנים.</p>
+      <p>התמונות באתר הן תמונות אווירה כלליות מאתר Pexels, ברישיון חינמי לשימוש, ותמונות שצילמנו בעצמנו. הן לא מצלמות את האירוע עצמו.</p>
+      <p>חושבים שמשהו באתר פוגע בזכויות שלכם? פנו אלינו ונטפל בזה מהר.</p>
+    </details>
+  </div>
+
+  <h3>מאיפה המידע</h3>
+  <ul id="srcs"></ul>
+</div></footer>
+
+
+<button class="a11y-btn" id="a11yBtn" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></svg></button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="הגדרות נגישות" hidden>
+  <b>נגישות</b>
+  <button data-a="big" aria-pressed="false">הגדלת טקסט</button>
+  <button data-a="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+  <button data-a="links" aria-pressed="false">הדגשת קישורים</button>
+  <button data-a="still" aria-pressed="false">עצירת אנימציות</button>
+  <button data-a="reset">איפוס</button>
+  <a href="#access" id="a11yStmt">הצהרת נגישות</a>
+</div>
+<nav class="tabs" aria-label="ניווט"><div class="w" id="tabs"></div></nav>
+
+<script id="data" type="application/json">{"updated":"2026-12-29","home":null,"sources":[{"name":"תרבות גליל עליון (המועצה האזורית)","url":"https://galil-elion.smarticket.co.il/"},{"name":"מלון פסטורל כפר בלום – אירועי תרבות","url":"https://www.kfarblum-hotel.co.il/"},{"name":"טיקצ'אק – קריית שמונה","url":"https://live.tickchak.co.il/city/kiryat-shmona"},{"name":"טיקצ'אק – צפת","url":"https://live.tickchak.co.il/city/zefat"},{"name":"טיקצ'אק – ראש פינה","url":"https://live.tickchak.co.il/city/rosh-pina"},{"name":"טיקצ'אק – קצרין","url":"https://live.tickchak.co.il/city/katzrin"},{"name":"טיולי – אירועים בגליל העליון והגולן","url":"https://www.tiuli.com/events?dests=5"},{"name":"ice – אירועי סוף השנה","url":"https://www.ice.co.il/local-news/news/article/1141662"},{"name":"מתנ\"ס גולן – אירועים","url":"https://forms.golan.org.il/he/events/"},{"name":"תיירות גולן – אירועים","url":"https://tourgolan.org.il/eventsgolan/"},{"name":"היכל התרבות צפת","url":"https://zfatarbut.smarticket.co.il/"},{"name":"גלילו\"ז – כל מה שקורה בצפון","url":"https://app.galiluz.co.il/events/discover"},{"name":"מתנ\"ס קצרין – כרטיסים","url":"https://matnaskazrin.smarticket.co.il/"},{"name":"רשת מתנ\"סים קריית שמונה","url":"https://matnas8.smarticket.co.il/"},{"name":"OGO – קריית שמונה והסביבה","url":"https://www.ogo.co.il/he/city/kiryat-shmona"},{"name":"OGO – כפר בלום","url":"https://www.ogo.co.il/he/city/kfar-blum"},{"name":"OGO – קצרין","url":"https://www.ogo.co.il/he/city/katzrin"},{"name":"OGO – ראש פינה","url":"https://www.ogo.co.il/he/city/rosh-pinna"},{"name":"OGO – חצור הגלילית","url":"https://www.ogo.co.il/he/city/hatzor-haglilit"},{"name":"OGO – חולתה","url":"https://www.ogo.co.il/he/city/hulata"},{"name":"OGO – מירון","url":"https://www.ogo.co.il/he/city/meron"},{"name":"סינמטק ראש פינה","url":"https://roshpinacine.com/"},{"name":"muzi – ראש פינה","url":"https://muzi.co.il/events-by-city/%D7%A8%D7%90%D7%A9-%D7%A4%D7%99%D7%A0%D7%94/"},{"name":"muzi – פאב הפטריה, דן","url":"https://muzi.co.il/events-by-hall/%D7%A4%D7%90%D7%91-%D7%94%D7%A4%D7%98%D7%A8%D7%99%D7%94-%D7%A7%D7%99%D7%91%D7%95%D7%A5-%D7%93%D7%9F/"},{"name":"מתנ\"ס חצור הגלילית","url":"https://www.hatzorhaglilit.atarix.co.il/page.php?type=events"},{"name":"Makore – ראש פינה","url":"https://www.makore.co.il/browse/city/%D7%A8%D7%90%D7%A9-%D7%A4%D7%99%D7%A0%D7%94"},{"name":"החברה להגנת הטבע – פעילויות","url":"https://www.teva.org.il/activities"},{"name":"מה קורה – קריית שמונה","url":"https://www.makore.co.il/browse/city/%D7%A7%D7%A8%D7%99%D7%99%D7%AA-%D7%A9%D7%9E%D7%95%D7%A0%D7%94"},{"name":"מתנ\"ס גולן – mkgolan","url":"https://mkgolan.co.il/events/"},{"name":"סינמטק ראש פינה – כרטיסים","url":"https://roshpinacine.smarticket.co.il/"},{"name":"Makore – קצרין","url":"https://www.makore.co.il/browse/city/%D7%A7%D7%A6%D7%A8%D7%99%D7%9F"},{"name":"Makore – צפת","url":"https://www.makore.co.il/browse/city/%D7%A6%D7%A4%D7%AA"}],"events":[{"d":"2026-12-21","end":"2026-12-31","t":"17:00","title":"תערוכת מיפ: השלם גדול מסך חלקיו – קווים לנפש","venue":"מועדון לחבר, קיבוץ אפיק","town":"גולן","cat":"קהילה וסדנאות","url":"https://tourgolan.org.il/events/%d7%9e%d7%99%d7%a4-%d7%94%d7%a9%d7%9c%d7%9d-%d7%92%d7%93%d7%95%d7%9c-%d7%9e%d7%a1%d7%9a-%d7%97%d7%9c%d7%a7%d7%99%d7%95-%d7%a7%d7%95%d7%95%d7%99%d7%9d-%d7%9c%d7%a0%d7%a4%d7%a9/","lat":32.78,"lng":35.7},{"d":"2026-12-24","end":"2027-01-28","t":"16:00","title":"סדנת יצירה בבטון פולימרי (בימי חמישי)","venue":"בני יהודה","town":"גולן","lat":32.795,"lng":35.69,"cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-24"},{"d":"2026-12-24","end":"2027-08-19","t":"20:30","title":"שירה מדוברת ברפת – בלילות ירח מלא (מועדים באתר)","venue":"משק דויטש, מושב נוב","town":"גולן","lat":32.8297,"lng":35.7814,"cat":"שירה","url":"https://tourgolan.org.il/events/%d7%a9%d7%99%d7%a8%d7%94-%d7%9e%d7%93%d7%95%d7%91%d7%a8%d7%aa-%d7%91%d7%a8%d7%a4%d7%aa/"},{"d":"2026-12-25","end":"2027-01-02","t":"10:00","title":"שישי שמח בגלריה אומן (שישי-שבת)","venue":"אומן גלריה, כפר אמנים אניעם","town":"גולן","lat":32.957,"lng":35.744,"cat":"קהילה וסדנאות","url":"https://tourgolan.org.il/events/%d7%a9%d7%99%d7%a9%d7%99-%d7%a9%d7%9e%d7%97/"},{"d":"2026-12-25","end":"2027-01-30","t":"10:30","title":"סופ\"ש מורשת בבית אוסישקין (שישי-שבת)","venue":"בית אוסישקין, קיבוץ דן","town":"גליל עליון","lat":33.237,"lng":35.652,"cat":"ילדים ומשפחה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-09"},{"d":"2026-12-29","title":"שביל ישראל, מקטע 5: מגשר עלמה לבית ספר שדה מירון","venue":"הגליל העליון","town":"גליל עליון","cat":"אוכל וטבע","url":"https://www.ogo.co.il/he/event/il/hulata/2026/12/29/tour-israel-trail-section-5-from-alma-bridge-meron-field-aUpJAmTTLHtrW4HWtCvYcJ","lat":33.08,"lng":35.52},{"d":"2026-12-29","t":"15:00","title":"יריד חקלאות ותוצרת מקומית","venue":"חצור הגלילית","town":"גליל עליון","lat":32.98,"lng":35.545,"cat":"אוכל וטבע","fest":true,"url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-29"},{"d":"2026-12-29","t":"17:00","title":"סדנת לוחמי האור לילדים","venue":"מועדון ד-ו, כפר הנשיא","town":"גליל עליון","cat":"ילדים ומשפחה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-29","lat":32.973,"lng":35.605},{"d":"2026-12-29","t":"17:30","title":"סדנה: עובדים חכם עם AI","venue":"מרכז צעירים קצרין","town":"גולן","cat":"קהילה וסדנאות","url":"https://matnaskazrin.smarticket.co.il/עובדים_חכם_עם_AI/?id=581","lat":32.992,"lng":35.69},{"d":"2026-12-29","t":"18:00","title":"ערב ראמן בעבודת יד","venue":"הגלריה, נאות מרדכי","town":"גליל עליון","cat":"אוכל וטבע","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-29","lat":33.155,"lng":35.601},{"d":"2026-12-29","t":"18:00","title":"סיור עששיות ביער אודם","venue":"יער אודם","town":"גולן","cat":"אוכל וטבע","url":"https://tourgolan.org.il/events/%d7%a1%d7%99%d7%95%d7%a8-%d7%a2%d7%a9%d7%a9%d7%99%d7%95%d7%aa-%d7%97%d7%95%d7%95%d7%99%d7%aa%d7%99-%d7%91%d7%99%d7%a2%d7%a8-%d7%90%d7%95%d7%93%d7%9d/","lat":33.19,"lng":35.75},{"d":"2026-12-29","t":"19:00","title":"סדנת גיוזה יפנית","venue":"על קצה המקלות, שאר ישוב","town":"גליל עליון","cat":"אוכל וטבע","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-29","lat":33.226,"lng":35.645},{"d":"2026-12-29","t":"19:00","title":"אורי דוידוב – הופעה אתנית בליבר במשק","venue":"ליבר במשק, בית הלל","town":"גליל עליון","lat":33.21,"lng":35.607,"cat":"מוזיקה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-29"},{"d":"2026-12-29","t":"19:15","title":"שעת אושר – מפגש פילוסופי: \"אושר... לא מה שחשבנו\"","venue":"מעיין ברוך","town":"גליל עליון","lat":33.236,"lng":35.608,"cat":"הרצאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-29"},{"d":"2026-12-29","t":"19:30","title":"סדנת סודות המוזיקה","venue":"בית הג'אם, ראש פינה","town":"ראש פינה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-29"},{"d":"2026-12-29","t":"19:30","title":"מעגל גברים בראש פינה","venue":"ראש פינה","town":"ראש פינה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-29"},{"d":"2026-12-29","t":"19:30","title":"ג׳אם קונטקט אימפרוביזציה","venue":"דפנה","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-29","lat":33.233,"lng":35.635},{"d":"2026-12-29","t":"20:00","title":"מדרשת הגולן – ערב לימוד","venue":"חספין","town":"גולן","lat":32.8467,"lng":35.7944,"cat":"הרצאות","url":"https://tourgolan.org.il/events/%d7%9e%d7%93%d7%a8%d7%a9%d7%aa-%d7%94%d7%92%d7%95%d7%9c%d7%9f/"},{"d":"2026-12-29","t":"20:30","title":"ירון אברהם: גלגולו של ספין – פסטורליה במילים","venue":"אולם אופרה, מלון פסטורל, כפר בלום","town":"גליל עליון","cat":"הרצאות","url":"https://galil-elion.smarticket.co.il/ירון_אברהם__גלגולו_של_ספין_-_מערכות_הבחירות_בישראל_%7C_פסטורליה_במילים"},{"d":"2026-12-29","t":"20:30","title":"גיא הוכמן – סטנדאפ","venue":"היכל התרבות קצרין","town":"גולן","cat":"סטנדאפ","url":"https://matnaskazrin.smarticket.co.il/גיא_הוכמן_/?id=531","lat":32.992,"lng":35.69},{"d":"2026-12-29","t":"20:30","title":"הרצאה: אדווה דדון","venue":"תיאטרון מראה, קריית שמונה","town":"קריית שמונה","cat":"הרצאות","url":"https://www.makore.co.il/event/הרצאה-אדווה-דדון--8e86ead4"},{"d":"2026-12-29","t":"20:30","title":"ג'אם סשן בקריית שמונה","venue":"קריית שמונה","town":"קריית שמונה","cat":"מוזיקה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-29"},{"d":"2026-12-30","t":"16:00","title":"Snow Market – שוק חורף במג'דל שמס","venue":"הרחבה מול מגדל שמס","town":"גולן","cat":"אוכל וטבע","fest":true,"url":"https://tourgolan.org.il/events/snow-market/","lat":33.2697,"lng":35.77},{"d":"2026-12-30","t":"16:30","title":"הזמן שלנו – מרחב חוסן להורה ולילד","venue":"מרכז צעירים קצרין","town":"גולן","cat":"קהילה וסדנאות","url":"https://matnaskazrin.smarticket.co.il/הזמן_שלנו_-_מרחב_חוסן_משפחתי_להורה_ולילד.ה/?id=534","lat":32.992,"lng":35.69},{"d":"2026-12-30","t":"17:00","title":"סדנת ריקוד ותנועה לנשים","venue":"מתנ״ס ארתור פוקס, קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://matnas8.smarticket.co.il/סדנת_ריקוד_ותנועה_לנשים_1382"},{"d":"2026-12-30","t":"18:30","title":"מדיטציה פעילה: סוד המיינד השקט","venue":"אמירים","town":"צפון – אחר","lat":32.937,"lng":35.45,"cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-30"},{"d":"2026-12-30","t":"19:00","title":"ערב משחקי קופסא וטוסטים","venue":"בית החאן, קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-30"},{"d":"2026-12-30","t":"19:00","title":"סדנת סושי – על קצה המקלות","venue":"על קצה המקלות, שאר ישוב","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-30","lat":33.226,"lng":35.649},{"d":"2026-12-30","t":"19:30","title":"רגע בשבילך – סדנה לאמהות","venue":"צנובר","town":"גולן","cat":"קהילה וסדנאות","url":"https://mkgolan.co.il/events/1091/","lat":32.84,"lng":35.79},{"d":"2026-12-30","t":"20:00","title":"הקיבוצית 360 – מופע מחול משפחתי","venue":"בית העם כפר בלום","town":"גליל עליון","cat":"ילדים ומשפחה","url":"https://galil-elion.smarticket.co.il/הקיבוצית_360_d8eec474f4"},{"d":"2026-12-30","t":"20:00","title":"אלייצור – מופע מוזיקה","venue":"אשכולות פיס, רח' הירדן 25","town":"קריית שמונה","cat":"מוזיקה","url":"https://www.makore.co.il/event/%D7%90%D7%9C%D7%99%D7%99%D7%A6%D7%95%D7%A8-%D7%91%D7%9E%D7%95%D7%A4%D7%A2-%D7%9E%D7%95%D7%A1%D7%99%D7%A7%D7%94--61013fce"},{"d":"2026-12-30","t":"20:00","title":"סדנת קולאז'","venue":"קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-30"},{"d":"2026-12-30","t":"20:30","title":"את היחידה – הצגה","venue":"היכל התרבות קריית שמונה","town":"קריית שמונה","cat":"תיאטרון","url":"https://matnas8.smarticket.co.il/את_היחידה"},{"d":"2026-12-30","t":"20:30","title":"להקת ארקדש","venue":"הגושרים","town":"גליל עליון","cat":"מוזיקה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-30","lat":33.2215,"lng":35.623},{"d":"2026-12-30","t":"21:00","title":"מסיבת פיג'מות עשורים עם DJ ORGAD","venue":"קריית שמונה","town":"קריית שמונה","cat":"מסיבות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-30"},{"d":"2026-12-30","t":"21:30","title":"סילבסטר ב-OAKS: LUMA LIVE BAND והילה פלג","venue":"OAKS HOTEL & SPA, בוקעאתא","town":"גולן","lat":33.2,"lng":35.78,"cat":"מוזיקה","hot":true,"url":"https://tourgolan.org.il/events/%d7%97%d7%95%d7%92%d7%92%d7%99%d7%9d-%d7%90%d7%aa-%d7%94%d7%a9%d7%a0%d7%94-%d7%94%d7%97%d7%93%d7%a9%d7%94-%d7%91-oaks-hotel-spa-luma-live-band-%d7%95%d7%94%d7%99%d7%9c%d7%94-%d7%a4%d7%9c%d7%92/"},{"d":"2026-12-31","end":"2027-01-02","title":"ריטריט Restart לפתיחת השנה","venue":"מלון רות צפת (דן)","town":"צפת","cat":"קהילה וסדנאות","url":"https://www.ice.co.il/local-news/news/article/1141662"},{"d":"2026-12-31","t":"09:00","title":"סדנת נשים: תמונת כבשת צמר","venue":"בית הלל","town":"גליל עליון","lat":33.21,"lng":35.607,"cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-31"},{"d":"2026-12-31","end":"2027-01-02","t":"14:00","title":"חופשת סילבסטר זוגית באורטל","venue":"אורטל","town":"גולן","cat":"אוכל וטבע","url":"https://tourgolan.org.il/events/%d7%97%d7%95%d7%a4%d7%a9%d7%aa-%d7%a1%d7%99%d7%9c%d7%91%d7%a1%d7%98%d7%a8-%d7%96%d7%95%d7%92%d7%99%d7%aa-%d7%91%d7%90%d7%95%d7%a8%d7%98%d7%9c/","lat":33.093,"lng":35.763,"hot":true},{"d":"2026-12-31","t":"16:30","title":"פסטיבל סולם יעקב","venue":"מלון פסטורל, כפר בלום","town":"גליל עליון","cat":"מוזיקה","url":"https://www.ogo.co.il/he/event/il/kfar-blum/2026/12/31/jacobs-ladder-festival-2026-tZgfEg9o9zuZ2rVgkQWXRH","lat":33.172,"lng":35.61,"hot":true,"end":"2027-01-02","fest":true},{"d":"2026-12-31","t":"17:00","title":"סיור עששיות בראש פינה","venue":"ראש פינה","town":"ראש פינה","cat":"אוכל וטבע","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-31"},{"d":"2026-12-31","t":"17:00","title":"סילבסטר: ערב השנה האזרחית במסעדת דג על הדן","venue":"דג על הדן, שניר","town":"גליל עליון","cat":"אוכל וטבע","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-31","lat":33.24,"lng":35.66,"hot":true},{"d":"2026-12-31","t":"18:30","title":"סילבסטר: ערב NEW YEAR בבר היין של יקב אסף","venue":"יקב אסף, כפר היין קדם","town":"גולן","lat":32.97,"lng":35.74,"cat":"אוכל וטבע","url":"https://tourgolan.org.il/events/%d7%91%d7%a8-%d7%99%d7%99%d7%9f-%d7%91%d7%99%d7%a7%d7%91-%d7%90%d7%a1%d7%a3-%d7%a2%d7%a8%d7%91-new-year-%d7%97%d7%9e%d7%99%d7%a9%d7%99-31-12-26/"},{"d":"2026-12-31","t":"19:00","title":"\"אם יש אלוהים בליבי אז למה הוא בורח\" – ישי לוינגר","venue":"נאות מרדכי","town":"גליל עליון","cat":"הרצאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-31","lat":33.155,"lng":35.601},{"d":"2026-12-31","t":"19:30","title":"סדנת רוקחות ושיח","venue":"אשכול אל על, חספין","town":"גולן","cat":"קהילה וסדנאות","url":"https://mkgolan.co.il/events/1036/","lat":32.85,"lng":35.79},{"d":"2026-12-31","t":"20:00","title":"ערב סילבסטר ביקב תל שיפון","venue":"יקב תל שיפון","town":"גולן","cat":"מסיבות","url":"https://tourgolan.org.il/events/new-years-eve-%d7%a2%d7%a8%d7%91-%d7%a9%d7%a3-%d7%91%d7%99%d7%a7%d7%91-%d7%aa%d7%9c-%d7%a9%d7%99%d7%a4%d7%95%d7%9f/","lat":32.9,"lng":35.7,"hot":true},{"d":"2026-12-31","t":"20:00","title":"סילבסטר עם להקת סחביבנד","venue":"פול בר, גבעת יואב","town":"גולן","cat":"מסיבות","url":"https://tourgolan.org.il/events/%d7%97%d7%92%d7%99%d7%92%d7%95%d7%aa-%d7%a1%d7%99%d7%9c%d7%91%d7%a1%d7%98%d7%a8-%d7%a2%d7%9d-%d7%9c%d7%94%d7%a7%d7%aa-%d7%a1%d7%97%d7%91%d7%99%d7%91%d7%a0%d7%93/","lat":32.8,"lng":35.67,"hot":true},{"d":"2026-12-31","end":"2027-01-02","t":"20:00","title":"סופ\"ש סילבסטר במלון הגושרים – מסיבת ירח מלא משפחתית ומסיבת מבוגרים (לאורחי המלון)","venue":"מלון הגושרים","town":"גליל עליון","lat":33.2203,"lng":35.6211,"cat":"מסיבות","hot":true,"url":"https://www.ias.co.il/%D7%9E%D7%9C%D7%95%D7%A0%D7%95%D7%AA/%D7%A4%D7%95%D7%AA%D7%97%D7%99%D7%9D-%D7%90%D7%AA-2027-%D7%91%D7%98%D7%91%D7%A2-%D7%A1%D7%95%D7%A4%D7%A9-%D7%A1%D7%99%D7%9C%D7%91%D7%A1%D7%98%D7%A8-%D7%91%D7%92%D7%9C%D7%99%D7%9C/"},{"d":"2026-12-31","t":"20:30","title":"שירה בציבור: ברוח טובה – שירים לשנה החדשה","venue":"מחניים","town":"גליל עליון","cat":"שירה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-31","lat":32.985,"lng":35.575},{"d":"2026-12-31","t":"20:30","title":"מסיבת סילבסטר עם טל אלדגם","venue":"אמירים","town":"צפון – אחר","cat":"מסיבות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-31","lat":32.94,"lng":35.45,"hot":true},{"d":"2026-12-31","t":"21:00","title":"מסיבת סילבסטר בבלאק הול","venue":"החור השחור, כפר חרוב","town":"גולן","cat":"מסיבות","url":"https://tourgolan.org.il/events/%d7%9e%d7%a1%d7%99%d7%91%d7%aa-%d7%a4%d7%95%d7%a8%d7%99%d7%9d-%d7%91%d7%a7%d7%99%d7%91%d7%95%d7%a5-%d7%a4%d7%90%d7%91-%d7%94%d7%97%d7%95%d7%a8-%d7%94%d7%a9%d7%97%d7%95%d7%a8-204/","lat":32.76,"lng":35.66,"hot":true},{"d":"2026-12-31","t":"21:00","title":"ג'יין בורדו – ערב השנה החדשה","venue":"יקב רמת הגולן, קצרין","town":"גולן","cat":"מסיבות","url":"https://tourgolan.org.il/events/%d7%92%d7%99%d7%99%d7%9f-%d7%91%d7%95%d7%a8%d7%93%d7%95-%d7%a2%d7%a8%d7%91-%d7%94%d7%a9%d7%a0%d7%94-%d7%94%d7%97%d7%93%d7%a9%d7%94/","lat":32.992,"lng":35.69,"hot":true},{"d":"2026-12-31","t":"21:00","title":"מסיבת נובי גוד בסאשאדה","venue":"סאשאדה, נווה אטי\"ב","town":"גולן","cat":"מסיבות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-31","lat":33.264,"lng":35.738,"hot":true},{"d":"2026-12-31","t":"21:00","title":"סדנת בישול יפני בערב השנה החדשה","venue":"על קצה המקלות, שאר ישוב","town":"גליל עליון","cat":"אוכל וטבע","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-31","lat":33.226,"lng":35.645},{"d":"2026-12-31","t":"21:00","title":"מסיבת סילבסטר ביסוד המעלה","venue":"יסוד המעלה","town":"גליל עליון","cat":"מסיבות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-31","lat":33.057,"lng":35.605,"hot":true},{"d":"2026-12-31","t":"21:30","title":"פסטיבל יין חופשי ביקב רקנאטי","venue":"יקב רקנאטי, דלתון","town":"גליל עליון","cat":"מסיבות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-31","lat":33.02,"lng":35.49,"hot":true},{"d":"2026-12-31","t":"21:30","title":"מסיבת סילבסטר בקרומביין","venue":"קרומביין, נאות מרדכי","town":"גליל עליון","cat":"מסיבות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-31","lat":33.155,"lng":35.6,"hot":true},{"d":"2026-12-31","t":"22:00","title":"שגיב פרידמן – סטנדאפ","venue":"פאב הדורבן, אל רום","town":"גולן","cat":"סטנדאפ","url":"https://www.ogo.co.il/he/event/il/kfar-blum/2026/12/31/sagiv-friedman-k4mrJpYnW7e7UFxnmkV46o","lat":33.168,"lng":35.77},{"d":"2026-12-31","t":"22:00","title":"מסיבת סילבסטר בחצר של צ'יז – ACID-DON ו-OMAO","venue":"בית הלל","town":"גליל עליון","cat":"מסיבות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2026-12-31","lat":33.215,"lng":35.606,"hot":true},{"d":"2027-01-01","t":"09:00","title":"חורש בעננים – סיור בהר מירון (לחברי החברה להגנת הטבע)","venue":"הר מירון","town":"גליל עליון","cat":"אוכל וטבע","url":"https://www.teva.org.il/product/friends-galil-roy","lat":32.99,"lng":35.42},{"d":"2027-01-01","t":"09:00","title":"חקלאימרקט פותח את 2027 – שוק, DJ ומסיבה","venue":"מבואות החרמון","town":"גליל עליון","cat":"אוכל וטבע","fest":true,"url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-01"},{"d":"2027-01-01","end":"2027-01-02","t":"10:00","title":"יריד פופ-אפ גלילי","venue":"יסוד המעלה","town":"גליל עליון","lat":33.058,"lng":35.6,"cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-01","fest":true},{"d":"2027-01-01","end":"2027-01-02","t":"10:00","title":"סופ\"ש מחמם ביואבה","venue":"כפר הנוער יואבה","town":"גולן","cat":"ילדים ומשפחה","url":"https://tourgolan.org.il/events/%d7%a1%d7%95%d7%a4%d7%a9-%d7%9e%d7%97%d7%9e%d7%9d-%d7%91%d7%99%d7%95%d7%90%d7%91%d7%94%e2%98%80%ef%b8%8f-2/","lat":32.77,"lng":35.69},{"d":"2027-01-01","t":"10:00","title":"סופ\"ש מורשת: סיור מודרך בחצר תל חי","venue":"מוזיאון חצר תל חי","town":"גליל עליון","lat":33.235,"lng":35.58,"cat":"ילדים ומשפחה","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/01/01/heritage-weekend-tour-tel-hai-courtyard-museum-5Y1Qmc7F2gi8ssVtqmhQKp"},{"d":"2027-01-01","t":"10:00","title":"סופ\"ש מורשת: חצר הראשונים והסליק בכפר גלעדי","venue":"כפר גלעדי","town":"גליל עליון","lat":33.2447,"lng":35.5748,"cat":"ילדים ומשפחה","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/01/01/heritage-weekend-tour-first-settlers-courtyard-haganah-hideout-in-kfar-kjWx9FP8KjKSawJrTz7qmS"},{"d":"2027-01-01","t":"10:30","title":"בשביל היער – FOREST BEING","venue":"הג'ובה הגדולה, יער אודם","town":"גולן","lat":33.19,"lng":35.75,"cat":"אוכל וטבע","url":"https://tourgolan.org.il/events/beshvil-hayaar-forest-being/"},{"d":"2027-01-01","t":"11:00","title":"שישי ישראלי בגן בירה","venue":"גן בירה, עין זיוון","town":"גולן","cat":"מוזיקה","url":"https://tourgolan.org.il/events/%d7%a9%d7%99%d7%a9%d7%99-%d7%99%d7%a9%d7%a8%d7%90%d7%9c%d7%99-%d7%91%d7%92%d7%9f-%d7%91%d7%99%d7%a8%d7%94/","lat":33.09,"lng":35.79},{"d":"2027-01-01","t":"12:00","title":"שישי משפחתי בבירה פס","venue":"בירה פס, גשור","town":"גולן","cat":"ילדים ומשפחה","url":"https://tourgolan.org.il/events/%d7%a9%d7%99%d7%a9%d7%99-%d7%9e%d7%a9%d7%a4%d7%97%d7%aa%d7%99-%d7%91%d7%91%d7%99%d7%a8%d7%94-%d7%a4%d7%a1-%d7%92%d7%a9%d7%95%d7%a8/","lat":32.82,"lng":35.72},{"d":"2027-01-01","t":"12:00","title":"סדנת ריקוד אפרוביטס לנשים","venue":"עמיעד","town":"צפון – אחר","lat":32.93,"lng":35.54,"cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-01"},{"d":"2027-01-01","t":"12:00","title":"ג'אם אמני ראש פינה באתר השחזור","venue":"אתר השחזור, ראש פינה","town":"ראש פינה","cat":"מוזיקה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-01"},{"d":"2027-01-01","t":"13:30","title":"MITZI – מסיבת צהריים","venue":"פאב הפטריה, קיבוץ דן","town":"גליל עליון","cat":"מסיבות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-01","lat":33.238,"lng":35.653},{"d":"2027-01-01","t":"21:00","title":"נובי גוד קצרינאי","venue":"בלנדר, קצרין","town":"גולן","cat":"מסיבות","url":"https://matnaskazrin.smarticket.co.il/נובי_גוד_קצרינאי/?id=607","lat":32.992,"lng":35.69,"hot":true},{"d":"2027-01-01","t":"21:30","title":"סילבסטר: חוגגים את השנה החדשה במלון OAKS","venue":"OAKS HOTEL & SPA, בוקעאתא","town":"גולן","cat":"מסיבות","url":"https://tourgolan.org.il/events/%d7%97%d7%95%d7%92%d7%92%d7%99%d7%9d-%d7%90%d7%aa-%d7%94%d7%a9%d7%a0%d7%94-%d7%94%d7%97%d7%93%d7%a9%d7%94-%d7%91-oaks-hotel-spa-%d7%90%d7%9e%d7%9f-%d7%94%d7%97%d7%95%d7%a9%d7%99%d7%9d-%d7%95/","lat":33.2,"lng":35.78,"hot":true},{"d":"2027-01-02","t":"09:30","title":"יום ריטריט לשנה החדשה","venue":"שאר ישוב","town":"גליל עליון","lat":33.226,"lng":35.645,"cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-02"},{"d":"2027-01-02","t":"11:00","title":"ד\"ר דוליטל – תיאטרון המדיטק","venue":"בית העם כפר בלום","town":"גליל עליון","cat":"תיאטרון","url":"https://galil-elion.smarticket.co.il/ד_ר_דוליטל_%7C_תיאטרון_המדיטק_"},{"d":"2027-01-02","t":"18:00","title":"סיור עששיות ביער אודם","venue":"יער אודם","town":"גולן","cat":"אוכל וטבע","url":"https://tourgolan.org.il/events/%d7%a1%d7%99%d7%95%d7%a8-%d7%a2%d7%a9%d7%a9%d7%99%d7%95%d7%aa-%d7%97%d7%95%d7%95%d7%99%d7%aa%d7%99-%d7%91%d7%99%d7%a2%d7%a8-%d7%90%d7%95%d7%93%d7%9d/","lat":33.19,"lng":35.75},{"d":"2027-01-02","t":"18:30","title":"סדנת נשימה מעגלית","venue":"ראש פינה","town":"ראש פינה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-02"},{"d":"2027-01-02","t":"20:00","title":"הקרנת הסרט \"הבדחן\"","venue":"היכל התרבות קצרין","town":"גולן","lat":32.992,"lng":35.69,"cat":"קהילה וסדנאות","url":"https://matnaskazrin.smarticket.co.il/סרט__הבדחן_/?id=608"},{"d":"2027-01-02","t":"20:30","title":"יושי","venue":"הפילוסופ, הגושרים","town":"גליל עליון","cat":"מוזיקה","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/01/02/yoshi-in-philosophy-bEvkeD5GsZFcScBXetrQvG","lat":33.2215,"lng":35.623},{"d":"2027-01-02","t":"21:00","title":"במה פתוחה בבירה פס","venue":"בירה פס, גשור","town":"גולן","cat":"מוזיקה","url":"https://tourgolan.org.il/events/%d7%91%d7%9e%d7%94-%d7%a4%d7%aa%d7%95%d7%97%d7%94-%d7%91%d7%91%d7%99%d7%a8%d7%94-%d7%a4%d7%a1-%d7%92%d7%a9%d7%95%d7%a8/","lat":32.82,"lng":35.72},{"d":"2027-01-03","t":"18:30","title":"כדורסל: הפועל גליל עליון – בני הרצליה","venue":"כפר בלום","town":"גליל עליון","lat":33.172,"lng":35.61,"cat":"ילדים ומשפחה","url":"https://www.ogo.co.il/he/event/il/kfar-blum/2027/01/03/hapoel-galil-elyon-bnei-herzliya-ovkQQ2hoWsn6KUTnVRfNzz"},{"d":"2027-01-03","t":"19:30","title":"הורות לילד עם הפרעת קשב – מפגש להורים","venue":"בית החאן, קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-03"},{"d":"2027-01-04","t":"09:00","title":"שיח, חוסן ומלאכה – מפגש ותיקים","venue":"מועדון ותיקים, קשת","town":"גולן","cat":"קהילה וסדנאות","url":"https://mkgolan.co.il/events/1039/","lat":32.98,"lng":35.8},{"d":"2027-01-04","t":"16:00","title":"פתיחת התערוכה \"נופים\" ושיח גלריה","venue":"קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-04"},{"d":"2027-01-04","t":"18:00","title":"ג'אם אקרו בלאנס, פלואו ותנועה","venue":"אולם הספורט, כפר יובל","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-04","lat":33.243,"lng":35.598},{"d":"2027-01-04","t":"19:45","title":"מפגש סופרת עם שרה אהרוני","venue":"ספריית אל על, חספין","town":"גולן","cat":"הרצאות","url":"https://mkgolan.co.il/events/1102/","lat":32.85,"lng":35.79},{"d":"2027-01-05","t":"09:30","title":"בואי אמא – סדנה לנשים ותינוקות","venue":"מרכז צעירים קצרין","town":"גולן","cat":"קהילה וסדנאות","url":"https://matnaskazrin.smarticket.co.il/בואי_אמא_-_סדנה_דיאדית_לנשים_ותינוקת_/?id=595","lat":32.992,"lng":35.69},{"d":"2027-01-05","t":"19:30","title":"סדנת סודות המוזיקה","venue":"בית הג'אם, ראש פינה","town":"ראש פינה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-05"},{"d":"2027-01-05","t":"19:30","title":"מעגל גברים בראש פינה","venue":"ראש פינה","town":"ראש פינה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-05"},{"d":"2027-01-05","t":"21:00","title":"אמדורסקי אלקטרוני","venue":"פאב הפטריה, קיבוץ דן","town":"גליל עליון","cat":"מוזיקה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-05","lat":33.238,"lng":35.653},{"d":"2027-01-06","t":"17:00","title":"פינוקיו – שעת סיפור לילדים","venue":"הספרייה העירונית, קריית שמונה","town":"קריית שמונה","cat":"ילדים ומשפחה","url":"https://matnas8.smarticket.co.il/פינוקיו_1387"},{"d":"2027-01-06","t":"19:00","title":"ערב משחקי קופסא וטוסטים","venue":"בית החאן, קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-06"},{"d":"2027-01-06","t":"19:00","title":"ערב פתיחת שנה של השראה בבית לעסקים","venue":"קריית שמונה","town":"קריית שמונה","cat":"הרצאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-06"},{"d":"2027-01-06","t":"19:30","title":"רגע בשבילך – סדנה לאמהות","venue":"צנובר","town":"גולן","cat":"קהילה וסדנאות","url":"https://mkgolan.co.il/events/1091/","lat":32.84,"lng":35.79},{"d":"2027-01-06","t":"20:30","title":"קרניבנד – מחווה ללהקת קווין","venue":"היכל התרבות קצרין","town":"גולן","cat":"מוזיקה","url":"https://matnaskazrin.smarticket.co.il/קרניבנד_-_מופע_מחווה_ללהקת_קווין_/?id=530","lat":32.992,"lng":35.69},{"d":"2027-01-07","end":"2027-01-09","title":"פסטורל אקסטרא: מירי מסיקה / גידי גוב","venue":"מלון פסטורל, כפר בלום","town":"גליל עליון","cat":"מוזיקה","url":"https://www.kfarblum-hotel.co.il/Deal?s=5264&ro=10088_1&lang=heb"},{"d":"2027-01-07","t":"16:15","title":"קונטקידס – הורים וילדים","venue":"קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-07"},{"d":"2027-01-07","t":"17:00","title":"האי הנעלם – סרט מדובב לילדים","venue":"אולם המופעים מטולה","town":"מטולה","cat":"ילדים ומשפחה","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/01/07/mysterious-island-film-dubbed-into-hebrew-qyf4BZDTmmC7AD2uJr7DwG"},{"d":"2027-01-07","t":"17:30","title":"הצגת ילדים: אח מפח – תיאטרון המדיטק","venue":"ברעם","town":"גליל עליון","cat":"ילדים ומשפחה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-07","lat":33.06,"lng":35.43},{"d":"2027-01-07","t":"19:30","title":"סדנת נשימה תהליכית בשישה מפגשים","venue":"מעלה גמלא","town":"גולן","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-07","lat":32.902,"lng":35.673},{"d":"2027-01-07","t":"19:30","title":"קירטן ושירה משותפת","venue":"אמירים","town":"צפון – אחר","cat":"שירה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-07","lat":32.937,"lng":35.454},{"d":"2027-01-07","t":"20:00","title":"אמריקה הלטינית – ארץ המרדפים (הרצאה)","venue":"ספריית אביטל, מרום גולן","town":"גולן","cat":"הרצאות","url":"https://mkgolan.co.il/events/1049/","lat":33.13,"lng":35.77},{"d":"2027-01-07","t":"20:30","title":"אמי הגנרלית – המחזמר","venue":"היכל התרבות צפת","town":"צפת","cat":"תיאטרון","url":"https://zfatarbut.smarticket.co.il/אימי_הגנרלית_-_המחזמר/?id=865"},{"d":"2027-01-07","t":"20:30","title":"אבנר טואג","venue":"הפילוסופ, הגושרים","town":"גליל עליון","cat":"מוזיקה","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/01/07/avner-tuag-at-philosophy-heNmyxNkhNKnMUAJ51y5dz","lat":33.2215,"lng":35.623},{"d":"2027-01-07","t":"22:00","title":"יואב כהן – סטנדאפ","venue":"פאב הדורבן, אל רום","town":"גולן","cat":"סטנדאפ","url":"https://www.ogo.co.il/he/event/il/kfar-blum/2027/01/07/yoav-cohen-in-stand-up-comedy-show-aKeFiQW4HEm1u94M9tY7a8","lat":33.168,"lng":35.77},{"d":"2027-01-08","title":"שביל ישראל, מקטע 5: מגשר עלמה לבית ספר שדה מירון (כולל אוטובוס)","venue":"הגליל העליון","town":"גליל עליון","cat":"אוכל וטבע","url":"https://www.ogo.co.il/he/event/il/hulata/2027/01/08/israel-trail-section-5-from-alma-bridge-meron-field-school-sRdhQX73fKTMrK34EVTpG4","lat":33.08,"lng":35.52},{"d":"2027-01-08","t":"05:00","title":"סדנת צילום עגורים בזריחה, בעגלת מסתור","venue":"אגמון החולה","town":"גליל עליון","cat":"אוכל וטבע","url":"https://www.phototips.co.il/event-details/sdnt-zylwm-bglt-mstwr-bgmwn-hhwlh-lwn-myr-wwyqtwr-zyslyn-1-3","lat":33.1,"lng":35.61},{"d":"2027-01-08","t":"09:30","title":"מאלה: אנסמבל איתי ארמון","venue":"מאלה, עין קשתות","town":"גולן","lat":32.88,"lng":35.68,"cat":"מוזיקה","url":"https://tourgolan.org.il/events/mala-itay-armon-ein-keshatot/"},{"d":"2027-01-08","t":"11:00","title":"\"אנו\" – הקרנה ומפגש עם הבמאי","venue":"סינמטק ראש פינה","town":"ראש פינה","cat":"הרצאות","url":"https://roshpinacine.smarticket.co.il/אנו_%7C_מפגש_עם_במאי/?id=7856"},{"d":"2027-01-08","t":"21:00","title":"מאור כהן – סטנד רוק","venue":"סינמטק ראש פינה","town":"ראש פינה","cat":"מוזיקה","url":"https://muzi.co.il/event/%d7%9e%d7%90%d7%95%d7%a8-%d7%9b%d7%94%d7%9f-%d7%a1%d7%98%d7%a0%d7%93-%d7%a8%d7%95%d7%a7/"},{"d":"2027-01-09","t":"20:30","title":"יובל גולד","venue":"הפילוסופ, הגושרים","town":"גליל עליון","cat":"מוזיקה","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/01/09/yuval-gold-at-filosof-tk3BGmAAySg55YfFBnjXPe","lat":33.2215,"lng":35.623},{"d":"2027-01-09","t":"21:00","title":"אלי פיניש – סטנדאפ","venue":"מועדון מעלה גמלא","town":"גולן","cat":"סטנדאפ","url":"https://mkgolan.co.il/events/1086/","lat":32.9,"lng":35.67},{"d":"2027-01-10","t":"10:00","title":"סדנת צמחי מרפא לפעוטות","venue":"יסוד המעלה","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-10","lat":33.055,"lng":35.606},{"d":"2027-01-10","t":"16:30","title":"אריה במזוודה – הצגת ילדים","venue":"אולם ספיר, חצור הגלילית","town":"גליל עליון","cat":"ילדים ומשפחה","url":"https://www.hatzorhaglilit.atarix.co.il/page.php?type=event&id=142171&ht=%D7%90%D7%A8%D7%99%D7%94%20%D7%91%D7%9E%D7%96%D7%95%D7%95%D7%93%D7%94","lat":32.983,"lng":35.545},{"d":"2027-01-10","t":"16:30","title":"סדנת הורה וילד: עץ של נתינה","venue":"בית החאן, קריית שמונה","town":"קריית שמונה","cat":"ילדים ומשפחה","url":"https://matnas8.smarticket.co.il/סדנה_הורה_וילד_עץ_של_נתינה"},{"d":"2027-01-10","t":"17:00","title":"מופע מחול אינטימי \"המשחק הגדול\"","venue":"יסוד המעלה","town":"גליל עליון","cat":"תיאטרון","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-10","lat":33.057,"lng":35.605},{"d":"2027-01-10","t":"17:00","title":"סדנת ריקוד ותנועה לנשים","venue":"מתנ\"ס בית וונקובר, קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://matnas8.smarticket.co.il/סדנת_ריקוד_ותנועה_לנשים_בבית_וונוקבר"},{"d":"2027-01-10","t":"19:30","title":"הורות לילד עם הפרעת קשב – מפגש להורים","venue":"בית החאן, קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-10"},{"d":"2027-01-10","t":"21:00","title":"אלי פיניש – סטנדאפ (מופע נוסף)","venue":"מועדון מעלה גמלא","town":"גולן","cat":"סטנדאפ","url":"https://mkgolan.co.il/events/1099/","lat":32.9,"lng":35.67},{"d":"2027-01-11","t":"09:00","title":"RESTART RETREAT – יום קריירה לבוגרי תל-חי","venue":"בית הלל","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-11","lat":33.215,"lng":35.606},{"d":"2027-01-11","t":"09:00","title":"שיח, חוסן ומלאכה – מפגש ותיקים","venue":"מועדון ותיקים, קשת","town":"גולן","cat":"קהילה וסדנאות","url":"https://mkgolan.co.il/events/1039/","lat":32.98,"lng":35.8},{"d":"2027-01-11","t":"18:00","title":"ג'אם אקרו בלאנס, פלואו ותנועה","venue":"אולם הספורט, כפר יובל","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-11","lat":33.243,"lng":35.598},{"d":"2027-01-11","t":"18:30","title":"שני-נשי – סדנת נשים באורטל","venue":"אורטל","town":"גולן","cat":"קהילה וסדנאות","url":"https://tourgolan.org.il/eventsgolan/","lat":33.09,"lng":35.75},{"d":"2027-01-12","t":"19:30","title":"סדנת סודות המוזיקה","venue":"בית הג'אם, ראש פינה","town":"ראש פינה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-12"},{"d":"2027-01-13","t":"19:00","title":"ערב משחקי קופסא וטוסטים","venue":"בית החאן, קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-13"},{"d":"2027-01-13","t":"19:00","title":"סדנה זוגית לבישול ואפייה","venue":"מתנ\"ס ארתור פוקס, קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://matnas8.smarticket.co.il/סדנה_זוגית_לבישול_ואפיה"},{"d":"2027-01-13","t":"19:30","title":"רגע בשבילך – סדנה לאמהות","venue":"צנובר","town":"גולן","cat":"קהילה וסדנאות","url":"https://mkgolan.co.il/events/1091/","lat":32.84,"lng":35.79},{"d":"2027-01-13","t":"20:30","title":"עדי אשכנזי – סטנדאפ","venue":"בית העם כפר בלום","town":"גליל עליון","cat":"סטנדאפ","url":"https://galil-elion.smarticket.co.il/עדי_אשכנזי"},{"d":"2027-01-13","t":"20:30","title":"דניאל כהן – סטנדאפ","venue":"מועדון בני יהודה","town":"גולן","cat":"סטנדאפ","url":"https://mkgolan.co.il/events/1087/","lat":32.8,"lng":35.69},{"d":"2027-01-13","t":"20:30","title":"יום המזל שלי – הצגה","venue":"היכל התרבות קריית שמונה","town":"קריית שמונה","cat":"תיאטרון","url":"https://matnas8.smarticket.co.il/יום_המזל_שלי"},{"d":"2027-01-13","t":"20:30","title":"משפחה חמה – התיאטרון הקאמרי","venue":"ברעם","town":"גליל עליון","cat":"תיאטרון","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-13","lat":33.06,"lng":35.43},{"d":"2027-01-14","end":"2027-01-16","title":"יוון, סיפור אהבה – סוף שבוע מוזיקלי","venue":"מלון פסטורל, כפר בלום","town":"גליל עליון","cat":"מוזיקה","url":"https://www.kfarblum-hotel.co.il/Event?id=1308&order=5221&s=5221&hotel=10088_1&in=2027-01-14&out=2027-01-16&rooms=1&ad1=2&ch1=0&inf1=0"},{"d":"2027-01-14","title":"שביל ישראל, מקטע 5: מגשר עלמה לבית ספר שדה מירון","venue":"הגליל העליון","town":"גליל עליון","cat":"אוכל וטבע","url":"https://www.ogo.co.il/he/event/il/hulata/2027/01/14/tour-israel-trail-section-5-from-alma-bridge-meron-field-iFinivWYn82EdiC2gfmvKU","lat":33.08,"lng":35.52},{"d":"2027-01-14","end":"2027-01-15","t":"08:00","title":"פועמות חורף – ריטריט וטיול נשי ביער צבעון","venue":"יער צבעון","town":"גליל עליון","cat":"אוכל וטבע","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-14","lat":33.028,"lng":35.42},{"d":"2027-01-14","t":"16:30","title":"סופ\"ש תרבות – סדנת דחלילים","venue":"רמות","town":"גולן","cat":"ילדים ומשפחה","url":"https://mkgolan.co.il/events/1100/","lat":32.85,"lng":35.67},{"d":"2027-01-14","t":"16:30","title":"מופע תיפוף וריקוד אפריקאי לילדים","venue":"יסוד המעלה","town":"גליל עליון","cat":"ילדים ומשפחה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-14","lat":33.057,"lng":35.605},{"d":"2027-01-14","t":"17:00","title":"סדנת קומיקס","venue":"הספרייה, חצור הגלילית","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://www.hatzorhaglilit.atarix.co.il/page.php?type=event&id=141987","lat":32.983,"lng":35.545},{"d":"2027-01-14","t":"20:30","title":"אמיר מויאל – סטנדאפ","venue":"היכל התרבות קצרין","town":"גולן","cat":"סטנדאפ","url":"https://matnaskazrin.smarticket.co.il/אמיר_מויאל_-_מופע_סטנדאפ/?id=606","lat":32.992,"lng":35.69},{"d":"2027-01-14","t":"20:30","title":"ציקי – מופע בידור מוגזם","venue":"אולם המופעים מטולה","town":"מטולה","cat":"סטנדאפ","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/01/14/play-tziki-over-top-comedy-show-4dWPo4aL6zPwDNYBaSdnaB"},{"d":"2027-01-14","t":"20:30","title":"דרור קרן – סטנדאפ","venue":"הפילוסופ, הגושרים","town":"גליל עליון","cat":"סטנדאפ","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/01/14/dror-keren-stand-up-at-filosof-qG8zqUemtPfjzLmHVBioEd","lat":33.2215,"lng":35.623},{"d":"2027-01-14","t":"20:30","title":"עלמה גוב ביקב הרי גליל","venue":"יקב הרי גליל, יראון","town":"גליל עליון","cat":"מוזיקה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-14","lat":33.077,"lng":35.455},{"d":"2027-01-14","t":"20:30","title":"מופע ט\"ו בשבט המרכזי לתושבי העמק והסביבה","venue":"כפר בלום","town":"גליל עליון","lat":33.172,"lng":35.61,"cat":"מוזיקה","url":"https://www.ogo.co.il/he/event/il/kfar-blum/2027/01/14/tu-bishvat-main-show-residents-valley-surrounding-area-with-amichai-fnLA9wZge5Con9j8RHFLuV","hot":true},{"d":"2027-01-15","t":"10:00","title":"יום קהילה לנשים ו-2 סדנאות ריקוד","venue":"מעיין ברוך","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-15","lat":33.24,"lng":35.607},{"d":"2027-01-15","t":"11:00","title":"סיור ליקוט וארוחה פתוחה עם הלל גרדי","venue":"מעיין ברוך","town":"גליל עליון","cat":"אוכל וטבע","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-15","lat":33.24,"lng":35.607},{"d":"2027-01-15","t":"12:00","title":"קומזיץ – קבלת שבת בעין קשתות","venue":"עין קשתות, נטור","town":"גולן","lat":32.85,"lng":35.73,"cat":"מוזיקה","url":"https://tourgolan.org.il/events/kumzitz-ein-keshatot/"},{"d":"2027-01-15","t":"16:00","title":"DROP – מסיבה","venue":"נאות מרדכי","town":"גליל עליון","cat":"מסיבות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-15","lat":33.155,"lng":35.601},{"d":"2027-01-16","t":"16:00","title":"\"הקס: עולם מכושף\" – סרט לילדים","venue":"סינמטק ראש פינה","town":"ראש פינה","cat":"ילדים ומשפחה","url":"https://roshpinacine.smarticket.co.il/הקס_עולם_מכושף/?id=7860"},{"d":"2027-01-16","t":"20:00","title":"סדנת ריקוד אפרוביטס לנשים","venue":"עמיעד","town":"צפון – אחר","lat":32.93,"lng":35.54,"cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-16"},{"d":"2027-01-16","t":"23:30","title":"מייק ראוס","venue":"הפילוסופ, הגושרים","town":"גליל עליון","cat":"מוזיקה","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/01/16/mike-rauss-in-philosophy-jqZUXC19WGE7UBpoG57bM7","lat":33.2215,"lng":35.623},{"d":"2027-01-17","t":"15:45","title":"מותק FOREVER – מופע לילדים","venue":"בית העם כפר בלום","town":"גליל עליון","cat":"ילדים ומשפחה","url":"https://www.ogo.co.il/he/event/il/kfar-blum/2027/01/17/sweetheart-forever-saXxP8Q4CY2tMEbH717fCS","lat":33.172,"lng":35.61},{"d":"2027-01-17","t":"16:30","title":"דוקטור דוליטל – הצגת ילדים","venue":"אולם ספיר, חצור הגלילית","town":"גליל עליון","cat":"ילדים ומשפחה","url":"https://www.hatzorhaglilit.atarix.co.il/page.php?type=event&id=142173&ht=%D7%93%D7%95%D7%A7%D7%98%D7%95%D7%A8%20%D7%93%D7%95%D7%9C%D7%99%D7%98%D7%9C","lat":32.983,"lng":35.545},{"d":"2027-01-17","t":"17:30","title":"סדנת בישול הורים וילדים: איטליה","venue":"יסוד המעלה","town":"גליל עליון","cat":"ילדים ומשפחה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-17","lat":33.055,"lng":35.606},{"d":"2027-01-17","t":"17:30","title":"הרצאה מוזיקלית: חווה אלברשטיין","venue":"סינמטק ראש פינה","town":"ראש פינה","cat":"הרצאות","url":"https://roshpinacine.smarticket.co.il/הרצאה_מוסיקלית_%7C_חווה_אלברשטיין_/?id=7864"},{"d":"2027-01-17","t":"19:30","title":"הורות לילד עם הפרעת קשב – מפגש להורים","venue":"בית החאן, קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-17"},{"d":"2027-01-18","t":"09:00","title":"שיח, חוסן ומלאכה – מפגש ותיקים","venue":"מועדון ותיקים, קשת","town":"גולן","cat":"קהילה וסדנאות","url":"https://mkgolan.co.il/events/1039/","lat":32.98,"lng":35.8},{"d":"2027-01-18","t":"18:00","title":"ג'אם אקרו בלאנס, פלואו ותנועה","venue":"אולם הספורט, כפר יובל","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-18","lat":33.243,"lng":35.598},{"d":"2027-01-18","t":"20:30","title":"אלי יצפאן – מופע בידור חדש","venue":"חצור הגלילית","town":"גליל עליון","cat":"סטנדאפ","url":"https://www.ogo.co.il/he/event/il/hatzor-haglilit/2027/01/18/eli-yitzpan-in-new-comedy-show-vDbiNPtChe1juy4rhmbrkb","lat":32.983,"lng":35.545},{"d":"2027-01-19","t":"10:00","title":"מפגש טעימה והתנסות בפלייבק לנשים","venue":"קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-19"},{"d":"2027-01-19","t":"16:30","title":"האקתון ליזמות חברתית למען צעירים בגליל","venue":"קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-19"},{"d":"2027-01-19","t":"17:00","title":"האי הנעלם – סרט מדובב לילדים","venue":"FRIENDS קריית שמונה","town":"קריית שמונה","cat":"ילדים ומשפחה","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/01/19/mysterious-island-film-dubbed-into-hebrew-dGJ75E3hGPwoyn58n4t2P9"},{"d":"2027-01-19","t":"20:00","title":"אור לגויים – בית ליסין","venue":"בית העם כפר בלום","town":"גליל עליון","cat":"תיאטרון","url":"https://galil-elion.smarticket.co.il/אור_לגויים_%7C_בית_ליסין"},{"d":"2027-01-19","t":"20:00","title":"מרצה וקפה: נעמי שמר","venue":"קריית שמונה","town":"קריית שמונה","cat":"שירה","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/01/19/lecture-coffee-naomi-shemer-7xdtKaszsRKTrxCrE6DAZF"},{"d":"2027-01-19","t":"20:00","title":"איה כורם – עלינו לא שרים שירים: ערב שירה עם נתן אלתרמן","venue":"בית העם כפר בלום","town":"גליל עליון","cat":"שירה","url":"https://galil-elion.smarticket.co.il/"},{"d":"2027-01-20","t":"11:00","title":"סיור ליקוט וארוחה פתוחה עם הלל גרדי","venue":"מעיין ברוך","town":"גליל עליון","cat":"אוכל וטבע","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-20","lat":33.24,"lng":35.607},{"d":"2027-01-20","t":"16:30","title":"הצגת ילדים: האורן שלא שמח בחלקו","venue":"ספריית אל על, חספין","town":"גולן","cat":"ילדים ומשפחה","url":"https://mkgolan.co.il/events/1101/","lat":32.85,"lng":35.79},{"d":"2027-01-20","t":"16:30","title":"סיפור, קריאה ודמיון עם מיריק שניר","venue":"הספרייה העירונית, קריית שמונה","town":"קריית שמונה","cat":"ילדים ומשפחה","url":"https://matnas8.smarticket.co.il/סיפור__קריאה_ודמיון_מיריק_שניר"},{"d":"2027-01-20","t":"19:00","title":"ערב משחקי קופסא וטוסטים","venue":"בית החאן, קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-20"},{"d":"2027-01-20","t":"19:30","title":"רגע בשבילך – סדנה לאמהות","venue":"צנובר","town":"גולן","cat":"קהילה וסדנאות","url":"https://mkgolan.co.il/events/1091/","lat":32.99,"lng":35.69},{"d":"2027-01-20","t":"20:00","title":"בדרך לסביליה","venue":"היכל התרבות קצרין","town":"גולן","cat":"מוזיקה","url":"https://www.makore.co.il/event/בדרך-לסביליה--83d2809f","lat":32.992,"lng":35.69},{"d":"2027-01-20","t":"20:30","title":"גיא הוכמן – סטנדאפ","venue":"FRIENDS קריית שמונה","town":"קריית שמונה","cat":"סטנדאפ","url":"https://live.tickchak.co.il/standup/event/edxgWrBPx"},{"d":"2027-01-20","t":"20:30","title":"אסף מור יוסף – סטנדאפ","venue":"אשכול אל על, חספין","town":"גולן","cat":"סטנדאפ","url":"https://mkgolan.co.il/events/1088/","lat":32.85,"lng":35.79},{"d":"2027-01-21","end":"2027-01-22","title":"פודיז בגליל: החוויה הדרוזית","venue":"יוצאים ממלון פסטורל, כפר בלום, לכפרים הדרוזיים בגולן","town":"גולן","lat":33.17,"lng":35.61,"cat":"אוכל וטבע","url":"https://www.kfarblum-hotel.co.il/Event?id=1314&order=5251&s=5251&hotel=10088_1&in=2027-01-21&out=2027-01-22&rooms=1&ad1=2&ch1=0&inf1=0"},{"d":"2027-01-21","t":"17:00","title":"הצגת ילדים: מלך הטבע","venue":"ספריית אביטל, מרום גולן","town":"גולן","cat":"ילדים ומשפחה","url":"https://mkgolan.co.il/events/1050/","lat":33.13,"lng":35.77},{"d":"2027-01-21","t":"17:00","title":"קצפת ותות – סטנדאפ וקסמים לכל המשפחה","venue":"פאב הדורבן, אל רום","town":"גולן","lat":33.168,"lng":35.77,"cat":"ילדים ומשפחה","url":"https://www.ogo.co.il/he/event/il/kfar-blum/2027/01/21/whipped-cream-strawberry-roFvchEcfMHw5XM3nx8LNW"},{"d":"2027-01-21","t":"19:30","title":"סדר ט\"ו בשבט עם עינת שרוף","venue":"אגמון החולה","town":"גליל עליון","cat":"אוכל וטבע","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-21","lat":33.105,"lng":35.61},{"d":"2027-01-21","t":"20:30","title":"הילה רוח","venue":"הפילוסופ, הגושרים","town":"גליל עליון","cat":"מוזיקה","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/01/21/hila-ruach-at-philosof-vBt7MYjUXp7cUKdAd4Fwz4","lat":33.2215,"lng":35.623},{"d":"2027-01-22","t":"07:45","title":"קהילה מטיילת: פריחה והתחדשות בגולן","venue":"הגולן","town":"גולן","cat":"אוכל וטבע","url":"https://mkgolan.co.il/events/1095/","lat":32.99,"lng":35.69},{"d":"2027-01-22","t":"11:00","title":"\"חיי שרה\" – מפגש עם הבמאית שיר חורי אבו","venue":"סינמטק ראש פינה","town":"ראש פינה","cat":"הרצאות","url":"https://roshpinacine.smarticket.co.il/חיי_שרה_%7C_מפגש_עם_הבמאית_שיר_חורי_אבו/?id=7846"},{"d":"2027-01-22","t":"14:00","title":"ליעם חכמון – צהרי שישי","venue":"פאב הפטריה, קיבוץ דן","town":"גליל עליון","cat":"מוזיקה","url":"https://muzi.co.il/event/%d7%9c%d7%99%d7%a2%d7%9d-%d7%97%d7%9b%d7%9e%d7%95%d7%9f-%d7%a6%d7%94%d7%a8%d7%99-%d7%a9%d7%99%d7%a9%d7%99-%d7%91%d7%a4%d7%90%d7%91-%d7%94%d7%a4%d7%98%d7%a8%d7%99%d7%94/","lat":33.238,"lng":35.653},{"d":"2027-01-23","t":"08:30","title":"פסטיבל הרקפות בדוגה","venue":"כפר נופש חוף דוגה","town":"גולן","lat":32.857,"lng":35.645,"cat":"אוכל וטבע","url":"https://tourgolan.org.il/events/rakafot-duga/","hot":true,"fest":true},{"d":"2027-01-23","t":"16:00","title":"\"חתול תעלול\" – סרט לילדים","venue":"סינמטק ראש פינה","town":"ראש פינה","cat":"ילדים ומשפחה","url":"https://roshpinacine.smarticket.co.il/חתול_תעלול/?id=7857"},{"d":"2027-01-23","t":"19:00","title":"הקרנת פרק 5 של 'ירח חדש' ומעגל שיח","venue":"ראש פינה","town":"ראש פינה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-23"},{"d":"2027-01-25","t":"09:00","title":"שיח, חוסן ומלאכה – מפגש ותיקים","venue":"מועדון ותיקים, קשת","town":"גולן","cat":"קהילה וסדנאות","url":"https://mkgolan.co.il/events/1039/","lat":32.98,"lng":35.8},{"d":"2027-01-25","t":"18:00","title":"ג'אם אקרו בלאנס, פלואו ותנועה","venue":"אולם הספורט, כפר יובל","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-25","lat":33.243,"lng":35.598},{"d":"2027-01-25","t":"19:00","title":"לב הרומנטיקה – ביקורים קאמריים","venue":"אולם מרכז קלור, כפר בלום","town":"גליל עליון","cat":"מוזיקה","url":"https://galil-elion.smarticket.co.il/לב_הרומנטיקה_%7C_ביקורים_קאמריים"},{"d":"2027-01-25","t":"20:30","title":"אהוד בנאי","venue":"בית העם כפר בלום","town":"גליל עליון","cat":"מוזיקה","url":"https://www.ogo.co.il/he/event/il/kfar-blum/2027/01/25/ehud-banai-gLrxxhji6PtrhpnfnAhVGv","lat":33.172,"lng":35.61},{"d":"2027-01-26","title":"שביל ישראל, מקטע 6: מבית ספר שדה מירון לחניון הפיתול","venue":"הר מירון","town":"גליל עליון","cat":"אוכל וטבע","url":"https://www.ogo.co.il/he/event/il/meron/2027/01/26/tour-israel-national-trail-section-6-from-meron-field-school-tGWsLd3kLLGWYunkAvUuEK","lat":32.99,"lng":35.42},{"d":"2027-01-26","t":"17:00","title":"הצגת ילדים: הסנדלר והגמדים","venue":"מועדון כפר חרוב","town":"גולן","cat":"ילדים ומשפחה","url":"https://mkgolan.co.il/events/1016/","lat":32.76,"lng":35.66},{"d":"2027-01-26","t":"17:00","title":"הצגת ילדים: הענק וגנו","venue":"היכל התרבות, חצור הגלילית","town":"גליל עליון","cat":"ילדים ומשפחה","url":"https://www.hatzorhaglilit.atarix.co.il/page.php?type=event&id=81970","lat":32.983,"lng":35.545},{"d":"2027-01-26","t":"20:30","title":"נורית גפן ולירון זייד: סיפורי סבתא","venue":"אולם אופרה, מלון פסטורל, כפר בלום","town":"גליל עליון","cat":"הרצאות","url":"https://galil-elion.smarticket.co.il/נורית_גפן_ולירון_זייד__סיפורי_סבתא_%7C_פסטורליה_במילים"},{"d":"2027-01-27","t":"19:00","title":"ערב משחקי קופסא וטוסטים","venue":"בית החאן, קריית שמונה","town":"קריית שמונה","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-27"},{"d":"2027-01-27","t":"20:00","title":"בדרך לסביליה","venue":"היכל התרבות קצרין","town":"גולן","cat":"מוזיקה","url":"https://matnaskazrin.smarticket.co.il/בדרך_לסביליה/?id=465","lat":32.992,"lng":35.69},{"d":"2027-01-27","t":"20:00","title":"אסף אשתר – כל המילים השמחות","venue":"אשכול אל על, חספין","town":"גולן","cat":"מוזיקה","url":"https://mkgolan.co.il/events/1103/","lat":32.85,"lng":35.79},{"d":"2027-01-27","t":"20:30","title":"ארקדי דוכין","venue":"אורטל","town":"גולן","cat":"מוזיקה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-27","lat":33.093,"lng":35.763},{"d":"2027-01-28","end":"2027-01-30","title":"אביר וקיסר – סוף שבוע עם התזמורת הקאמרית הישראלית","venue":"מלון פסטורל, כפר בלום","town":"גליל עליון","cat":"מוזיקה","url":"https://www.kfarblum-hotel.co.il/Event?id=1309&order=5227&s=5227&hotel=10088_1&in=2027-01-28&out=2027-01-30&rooms=1&ad1=2&ch1=0&inf1=0"},{"d":"2027-01-28","t":"20:00","title":"אורי ברויר – סטנדאפ","venue":"תיירות מרום גולן","town":"גולן","cat":"סטנדאפ","url":"https://mkgolan.co.il/events/1089/","lat":33.13,"lng":35.77},{"d":"2027-01-28","t":"20:00","title":"הטריוויה המשוגעת של יותם חוגגת שנה","venue":"יסוד המעלה","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-28","lat":33.055,"lng":35.606},{"d":"2027-01-28","t":"20:30","title":"ערב היכרויות סביב המדורה","venue":"שאר ישוב","town":"גליל עליון","lat":33.226,"lng":35.645,"cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-28"},{"d":"2027-01-29","t":"09:00","title":"סדנת גילוף כף עץ למתחילים","venue":"עמק החולה","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-29"},{"d":"2027-01-29","t":"11:00","title":"סיור ליקוט וארוחה פתוחה עם הלל גרדי","venue":"מעיין ברוך","town":"גליל עליון","cat":"אוכל וטבע","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-29","lat":33.24,"lng":35.607},{"d":"2027-01-29","t":"12:00","title":"גיא מנגן ושר – קבלת שבת בפארק הירדן","venue":"חאן פארק הירדן","town":"גולן","lat":32.91,"lng":35.63,"cat":"מוזיקה","url":"https://tourgolan.org.il/events/guy-kabalat-shabbat-park-hayarden/"},{"d":"2027-01-29","t":"12:00","title":"סדנת ריקוד אפרוביטס לנשים","venue":"עמיעד","town":"צפון – אחר","lat":32.93,"lng":35.54,"cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-01-23"},{"d":"2027-01-30","t":"20:00","title":"יהלי סובול","venue":"הפילוסופ, הגושרים","town":"גליל עליון","cat":"מוזיקה","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/01/30/yehali-sobol-in-philosophe-qgm2A3nTo38R7FA4gSyhoQ","lat":33.2215,"lng":35.623},{"d":"2027-01-31","t":"17:30","title":"סוניק, הקיפוד שכבש את העולם – מופע ילדים","venue":"כפר בלום","town":"גליל עליון","cat":"תיאטרון","url":"https://www.ogo.co.il/he/event/il/kfar-blum/2027/01/31/musical-show-sonic-hedgehog-who-conquered-world-7LBeC9aSXxctM56E3Wyzxz","lat":33.172,"lng":35.61},{"d":"2027-01-31","t":"17:30","title":"סדנת המשך כתיבה עם עמיר לב","venue":"בית הג'אם, ראש פינה","town":"ראש פינה","cat":"קהילה וסדנאות","url":"https://muzi.co.il/event/סדנת-המשך-כתיבה-עם-עמיר-לב/"},{"d":"2027-01-31","t":"21:00","title":"מופע שירה מדוברת","venue":"פאב אנשו, מתחם יוסף, קריית שמונה","town":"קריית שמונה","cat":"שירה","url":"https://www.makore.co.il/event/מופע-שירה-מדוברת--046a1b5a"},{"d":"2027-02-01","t":"09:00","title":"שיח, חוסן ומלאכה","venue":"מועדון ותיקים, קשת","town":"גולן","cat":"קהילה וסדנאות","url":"https://mkgolan.co.il/events/1039/","lat":32.98,"lng":35.82},{"d":"2027-02-01","t":"18:00","title":"ג'אם אקרו בלאנס, פלואו ותנועה","venue":"אולם הספורט, כפר יובל","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-02-01","lat":33.243,"lng":35.598},{"d":"2027-02-02","t":"20:00","title":"להוריד את הכלב – קומדיה רומנטית","venue":"אולם מרכז קלור, כפר בלום","town":"גליל עליון","cat":"תיאטרון","url":"https://galil-elion.smarticket.co.il/להוריד_את_הכלב"},{"d":"2027-02-03","t":"20:30","title":"להתראות ותודה על הקרמשניט – הצגה","venue":"היכל התרבות קריית שמונה","town":"קריית שמונה","cat":"תיאטרון","url":"https://matnas8.smarticket.co.il/להתראות_ותודה_על_הקרמשניט"},{"d":"2027-02-04","end":"2027-02-06","title":"פסטורל אקסטרא: אביהו פנחסוב / דודו טסה","venue":"מלון פסטורל, כפר בלום","town":"גליל עליון","cat":"מוזיקה","url":"https://www.kfarblum-hotel.co.il/Deal?s=5276&ro=10088_1&lang=heb"},{"d":"2027-02-04","t":"20:30","title":"שלומי קוריאט – סטנדאפ","venue":"היכל התרבות צפת","town":"צפת","cat":"סטנדאפ","url":"https://live.tickchak.co.il/standup/event/edngWWQyn"},{"d":"2027-02-04","t":"20:30","title":"קרניבנד – מחווה ללאונרד כהן","venue":"בית העם כפר בלום","town":"גליל עליון","cat":"מוזיקה","url":"https://www.ogo.co.il/he/event/il/kfar-blum/2027/02/04/tribute-show-leonard-cohen-carniband-q8u4S6x7SjUpyX7DGcaeop","lat":33.172,"lng":35.61},{"d":"2027-02-04","t":"20:30","title":"מועדון הקצב של אביהו פנחסוב","venue":"המנפטה, לב החולה","town":"גליל עליון","cat":"מוזיקה","url":"https://www.ogo.co.il/he/event/il/hulata/2027/02/04/avihu-pinhasovs-rhythm-club-vKgaMd7JJoyRXZUQygSnqs","lat":33.1,"lng":35.6},{"d":"2027-02-04","t":"21:00","title":"החצר האחורית","venue":"פאב הפטריה, קיבוץ דן","town":"גליל עליון","cat":"מוזיקה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-02-04","lat":33.238,"lng":35.653},{"d":"2027-02-05","title":"שביל ישראל, מקטע 6: מבית ספר שדה מירון לחניון הפיתול (כולל אוטובוס)","venue":"הר מירון","town":"גליל עליון","cat":"אוכל וטבע","url":"https://www.ogo.co.il/he/event/il/meron/2027/02/05/israel-national-trail-section-6-from-meron-field-school-hapitoul-uU4MSJrGw1yxDsTt1h7o3z","lat":32.99,"lng":35.42},{"d":"2027-02-05","t":"21:00","title":"דניאל סלומון ודנה עדיני – דואטים של אהבה","venue":"סינמטק ראש פינה","town":"ראש פינה","cat":"מוזיקה","url":"https://muzi.co.il/event/%d7%93%d7%a0%d7%99%d7%90%d7%9c-%d7%a1%d7%9c%d7%95%d7%9e%d7%95%d7%9f-%d7%95%d7%93%d7%a0%d7%94-%d7%a2%d7%93%d7%99%d7%a0%d7%99-%d7%93%d7%95%d7%90%d7%98%d7%99%d7%9d-%d7%a9%d7%9c-%d7%90%d7%94%d7%91%d7%94-5/"},{"d":"2027-02-08","t":"18:00","title":"ג'אם אקרו בלאנס, פלואו ותנועה","venue":"אולם הספורט, כפר יובל","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-02-08","lat":33.243,"lng":35.598},{"d":"2027-02-09","t":"16:00","title":"סדנת תכשיטי כסף בטכניקת השעווה הנעלמת","venue":"שאר ישוב","town":"גליל עליון","lat":33.226,"lng":35.645,"cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-02-09"},{"d":"2027-02-09","t":"20:00","title":"מרצה וקפה: יערה זרד","venue":"הספרייה העירונית, קריית שמונה","town":"קריית שמונה","cat":"הרצאות","url":"https://matnas8.smarticket.co.il/מרצה_וקפה-_יערה_זרד"},{"d":"2027-02-11","end":"2027-02-13","title":"על אופרה ואגדות – סוף שבוע מוזיקלי","venue":"מלון פסטורל, כפר בלום","town":"גליל עליון","cat":"מוזיקה","url":"https://www.kfarblum-hotel.co.il/Event?id=1311&order=5239&s=5239&hotel=10088_1&in=2027-02-11&out=2027-02-13&rooms=1&ad1=2&ch1=0&inf1=0"},{"d":"2027-02-11","title":"שביל ישראל, מקטע 6: מבית ספר שדה מירון לחניון הפיתול","venue":"הר מירון","town":"גליל עליון","cat":"אוכל וטבע","url":"https://www.ogo.co.il/he/event/il/meron/2027/02/11/tour-israel-national-trail-section-6-from-meron-field-school-kevrcqhbuxdJgzD9LkVXzr","lat":32.99,"lng":35.42},{"d":"2027-02-11","t":"20:30","title":"\"מה שקרה לנו\" – שירי ארצי ויפתח קליין","venue":"בית העם כפר בלום","town":"גליל עליון","cat":"תיאטרון","url":"https://galil-elion.smarticket.co.il/_מה_שקרה_לנו_"},{"d":"2027-02-11","t":"20:30","title":"ארז שלם – סטנדאפ","venue":"קצרין","town":"גולן","cat":"סטנדאפ","url":"https://www.ogo.co.il/he/event/il/katzrin/2027/02/11/erez-shalem-stand-up-comedy-show-ctUAEUxxPwqYvL1xToFeuP","lat":32.992,"lng":35.69},{"d":"2027-02-11","t":"20:30","title":"כוכבים לנצח – מחווה לעפרה חזה ולזוהר ארגוב","venue":"אולם המופעים מטולה","town":"מטולה","cat":"מוזיקה","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/02/11/concert-stars-forever-m44RdmRo2PhF5qutscCoN3"},{"d":"2027-02-11","t":"20:30","title":"יעל דקלבאום – מופע אקוסטי","venue":"יקב הרי גליל, יראון","town":"גליל עליון","cat":"מוזיקה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-02-11","lat":33.077,"lng":35.455},{"d":"2027-02-11","t":"20:30","title":"מחווה לאהוד בנאי וברי סחרוף","venue":"פאב האש-בר, מושב כנף","town":"גולן","lat":32.87,"lng":35.69,"cat":"מוזיקה","url":"https://tourgolan.org.il/events/mechva-banai-sakharof-ashbar/"},{"d":"2027-02-11","t":"21:00","title":"מרסדס בנד","venue":"פאב הפטריה, קיבוץ דן","town":"גליל עליון","cat":"מוזיקה","url":"https://muzi.co.il/event/%d7%9e%d7%a8%d7%a1%d7%93%d7%a1-%d7%91%d7%a0%d7%93-11/","lat":33.238,"lng":35.653},{"d":"2027-02-11","t":"22:00","title":"עמרי סמדר – BAGALIL X NORTHSTAR","venue":"אגמון החולה","town":"גליל עליון","cat":"מסיבות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-02-11","lat":33.1,"lng":35.61},{"d":"2027-02-12","t":"07:45","title":"קהילה מטיילת: ירוק בעיניים","venue":"הגולן","town":"גולן","cat":"אוכל וטבע","url":"https://mkgolan.co.il/events/1096/","lat":32.99,"lng":35.69},{"d":"2027-02-12","t":"13:00","title":"שביל הגולן לילדים – פתיחת סדרת חופשות","venue":"בית ספר שדה גולן, קצרין","town":"גולן","cat":"ילדים ומשפחה","url":"https://www.teva.org.il/product/nofesh-chug-golan","lat":32.992,"lng":35.69},{"d":"2027-02-12","t":"15:00","title":"מרסדס בנד – מופע עמידה, צהרי שישי","venue":"פאב הפטריה, קיבוץ דן","town":"גליל עליון","cat":"מוזיקה","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-02-12","lat":33.238,"lng":35.653},{"d":"2027-02-15","t":"18:00","title":"ג'אם אקרו בלאנס, פלואו ותנועה","venue":"אולם הספורט, כפר יובל","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-02-15","lat":33.243,"lng":35.598},{"d":"2027-02-15","t":"19:00","title":"ברודווי פינת ווסט אנד – ביקורים קאמריים","venue":"אולם מרכז קלור, כפר בלום","town":"גליל עליון","cat":"מוזיקה","url":"https://galil-elion.smarticket.co.il/ברודווי_פינת_ווסט_אנד_%7C_ביקורים_קאמריים"},{"d":"2027-02-16","t":"17:00","title":"הצגת ילדים: דרקון? אין דבר כזה","venue":"מועדון מיצר","town":"גולן","cat":"ילדים ומשפחה","url":"https://mkgolan.co.il/events/1017/","lat":32.74,"lng":35.79},{"d":"2027-02-16","t":"20:00","title":"מישהו לרוץ איתו – תיאטרון גשר","venue":"בית העם כפר בלום","town":"גליל עליון","cat":"תיאטרון","url":"https://galil-elion.smarticket.co.il/מישהו_לרוץ_איתו__%7C_גשר"},{"d":"2027-02-17","end":"2027-02-18","t":"10:00","title":"מסע כמהין ויין – משתה כמהין ביקב אסף","venue":"יקב אסף, כפר היין קדם","town":"גולן","lat":32.97,"lng":35.74,"cat":"אוכל וטבע","url":"https://tourgolan.org.il/events/%d7%9e%d7%a1%d7%a2-%d7%9b%d7%9e%d7%94%d7%99%d7%9f-%d7%95%d7%99%d7%99%d7%9f-%d7%9e%d7%a9%d7%aa%d7%94-%d7%9b%d7%9e%d7%94%d7%99%d7%9f-%d7%91%d7%99%d7%a7%d7%91-%d7%90%d7%9e%d7%a6%d7%a2-%d7%a9%d7%91/"},{"d":"2027-02-17","t":"11:00","title":"סדנת תכשיטי כסף בטכניקת השעווה הנעלמת","venue":"שאר ישוב","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-02-17"},{"d":"2027-02-17","t":"20:00","title":"מר גרין – הצגה","venue":"קצרין","town":"גולן","cat":"תיאטרון","url":"https://www.ogo.co.il/he/event/il/katzrin/2027/02/17/play-mr-green-bjRmpcjwZYhLdzsAdXuMzY","lat":32.992,"lng":35.69},{"d":"2027-02-17","t":"20:00","title":"משפחה חמה – התיאטרון העברי","venue":"היכל התרבות קצרין","town":"גולן","cat":"תיאטרון","url":"https://www.makore.co.il/event/משפחה-חמה--3cf2e4c6","lat":32.992,"lng":35.69},{"d":"2027-02-18","end":"2027-02-19","title":"פודיז בגליל: החוויה הדרוזית","venue":"יוצאים ממלון פסטורל, כפר בלום, לכפרים הדרוזיים בגולן","town":"גולן","lat":33.17,"lng":35.61,"cat":"אוכל וטבע","url":"https://www.kfarblum-hotel.co.il/Event?id=1316&order=5289&s=5289&hotel=10088_1&in=2027-02-18&out=2027-02-19&rooms=1&ad1=2&ch1=0&inf1=0"},{"d":"2027-02-18","t":"10:00","title":"מתחברות – ריטריט לאמא ובת מעל גיל 14","venue":"נטור","town":"גולן","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-02-18","lat":32.86,"lng":35.72},{"d":"2027-02-18","t":"20:30","title":"יואב קוטנר מספר על אריק איינשטיין (חלק א')","venue":"מרכז קלור, כפר בלום","town":"גליל עליון","cat":"הרצאות","url":"https://www.ogo.co.il/he/event/il/kfar-blum/2027/02/18/little-man-from-radio-yoav-kutner-tells-about-arik-einstein-vjMwRC3DpkvLdaZedFCogb","lat":33.172,"lng":35.61},{"d":"2027-02-19","t":"10:00","title":"סיור טעימות בסמטאות צפת העתיקה","venue":"העיר העתיקה, צפת","town":"צפת","cat":"אוכל וטבע","url":"https://www.makore.co.il/event/%D7%97%D7%95%D7%95%D7%99%D7%94-%D7%9C%D7%9B%D7%9C-%D7%94%D7%97%D7%95%D7%A9%D7%99%D7%9D-%D7%A1%D7%99%D7%95%D7%A8-%D7%98%D7%A2%D7%99%D7%9E%D7%95%D7%AA-%D7%91%D7%A1%D7%9E%D7%98%D7%90%D7%95%D7%AA-%D7%A6%D7%A4%D7%AA-%D7%94%D7%A2%D7%AA%D7%99%D7%A7%D7%94--a1769597"},{"d":"2027-02-19","t":"15:00","title":"תמיר בר – מופע להקה, צהרי שישי","venue":"פאב הפטריה, קיבוץ דן","town":"גליל עליון","cat":"מוזיקה","url":"https://muzi.co.il/event/%d7%aa%d7%9e%d7%99%d7%a8-%d7%91%d7%a8-%d7%9e%d7%95%d7%a4%d7%a2-%d7%9c%d7%94%d7%a7%d7%94-%d7%a9%d7%99%d7%a9%d7%99-%d7%a6%d7%94%d7%a8%d7%99%d7%9d/","lat":33.238,"lng":35.653},{"d":"2027-02-23","t":"20:30","title":"אביחי אדרעי: להתכתב עם האויב","venue":"אולם אופרה, מלון פסטורל, כפר בלום","town":"גליל עליון","cat":"הרצאות","url":"https://galil-elion.smarticket.co.il/אביחי_אדרעי__להתכתב_עם_האויב_%7C_פסטורליה_במילים"},{"d":"2027-02-24","t":"20:30","title":"שבלול – בחזרה לעונת התפוזים","venue":"FRIENDS קריית שמונה","town":"קריית שמונה","cat":"מוזיקה","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/02/24/snail-back-orange-season-dTks2TS4ZMCMWTSEB3uPw7"},{"d":"2027-02-25","end":"2027-02-27","title":"דור הרוקנרול – סוף שבוע מוזיקלי","venue":"מלון פסטורל, כפר בלום","town":"גליל עליון","cat":"מוזיקה","url":"https://www.kfarblum-hotel.co.il/Event?id=1312&order=5233&s=5233&hotel=10088_1&in=2027-02-25&out=2027-02-27&rooms=1&ad1=2&ch1=0&inf1=0"},{"d":"2027-02-25","t":"16:00","title":"סדנת תכשיטי כסף בטכניקת השעווה הנעלמת","venue":"שאר ישוב","town":"גליל עליון","cat":"קהילה וסדנאות","url":"https://app.galiluz.co.il/events/schedule/daily?date=2027-02-25"},{"d":"2027-02-25","t":"20:30","title":"ניר כנען","venue":"הפילוסופ, הגושרים","town":"גליל עליון","cat":"מוזיקה","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/02/25/nir-canaan-at-philosophie-msoPJJnGtFxfX1ZJ3ojnsY","lat":33.2215,"lng":35.623},{"d":"2027-02-25","t":"20:30","title":"לשחרר את נחמה","venue":"היכל התרבות צפת","town":"צפת","cat":"תיאטרון","url":"https://zfatarbut.smarticket.co.il/לשחרר_את_נחמה/?id=871"},{"d":"2027-02-25","t":"20:30","title":"מסיבת רגאיי בבירה פס","venue":"בית הבירה פס, גשור","town":"גולן","lat":32.81,"lng":35.72,"cat":"מסיבות","url":"https://tourgolan.org.il/events/reggae-party-beer-pas/"},{"d":"2027-02-27","t":"11:00","title":"לאסי – תיאטרון המדיטק","venue":"בית העם כפר בלום","town":"גליל עליון","cat":"תיאטרון","url":"https://galil-elion.smarticket.co.il/לאסי_%7C_תיאטרו_המדיטק"},{"d":"2027-03-02","t":"20:00","title":"מרצה וקפה: איריס חיים","venue":"קריית שמונה","town":"קריית שמונה","cat":"הרצאות","url":"https://www.ogo.co.il/he/event/il/kiryat-shmona/2027/03/02/lecturer-coffee-iris-haim-k4bqcXUWCerW8FdmHqDacU"},{"d":"2027-03-03","t":"20:30","title":"קיר זכוכית – הצגה","venue":"היכל התרבות קריית שמונה","town":"קריית שמונה","cat":"תיאטרון","url":"https://matnas8.smarticket.co.il/קיר_זכוכית_3f7f1bf53e"},{"d":"2027-03-04","t":"20:30","title":"בוא לא נדבר על זה – יעל בר זוהר וגיא זו-ארץ","venue":"חצור הגלילית","town":"גליל עליון","cat":"תיאטרון","url":"https://www.ogo.co.il/he/event/il/hatzor-haglilit/2027/03/04/lets-not-talk-about-it-performance-by-yael-bar-zohar-pMsnny7SA2ZDvPKUN7cyB8","lat":32.983,"lng":35.545},{"d":"2027-03-04","t":"20:30","title":"אורקה – מופע סולו","venue":"סינמטק ראש פינה","town":"ראש פינה","cat":"מוזיקה","url":"https://muzi.co.il/event/%d7%90%d7%95%d7%a8%d7%a7%d7%94-%d7%9e%d7%95%d7%a4%d7%a2-%d7%a1%d7%95%d7%9c%d7%95/","hot":true},{"d":"2027-03-07","t":"20:00","title":"מלכת היופי של ירושלים – בית ליסין","venue":"בית העם כפר בלום","town":"גליל עליון","cat":"תיאטרון","url":"https://galil-elion.smarticket.co.il/מלכת_היופי_של_ירושלים_%7C_בית_ליסין_"},{"d":"2027-03-09","t":"20:30","title":"ד\"ר חיים שפירא: בעקבות הנסיך הקטן","venue":"אולם אופרה, מלון פסטורל, כפר בלום","town":"גליל עליון","cat":"הרצאות","url":"https://galil-elion.smarticket.co.il/ד_ר_חיים_שפירא__בעקבות_הנסיך_הקטן_%7C_פסטורליה_במילים"},{"d":"2027-03-09","t":"20:30","title":"מרינה אקילוב – סטנדאפ","venue":"FRIENDS קריית שמונה","town":"קריית שמונה","cat":"סטנדאפ","url":"https://live.tickchak.co.il/standup/event/ewxXYEPMj"},{"d":"2027-03-15","t":"19:00","title":"כלים שלובים – ביקורים קאמריים","venue":"אולם מרכז קלור, כפר בלום","town":"גליל עליון","cat":"מוזיקה","url":"https://galil-elion.smarticket.co.il/_כלים_שלובים_%7C_ביקורים_קאמריים"},{"d":"2027-03-16","t":"17:00","title":"הצגת ילדים: חבר קיפוד","venue":"מועדון נאות גולן","town":"גולן","cat":"ילדים ומשפחה","url":"https://mkgolan.co.il/events/1018/","lat":32.787,"lng":35.695},{"d":"2027-03-18","end":"2027-03-20","title":"קרנבל החיות – סופ\"ש מוזיקלי משפחתי","venue":"מלון פסטורל, כפר בלום","town":"גליל עליון","cat":"ילדים ומשפחה","url":"https://www.kfarblum-hotel.co.il/Deal?s=5058&ro=10088_1&lang=heb"},{"d":"2027-03-18","t":"17:00","title":"תיאטרון נודד: פיטר פן","venue":"מועדון קדמת צבי","town":"גולן","cat":"תיאטרון","url":"https://mkgolan.co.il/events/1045/","lat":33.033,"lng":35.697},{"d":"2027-03-18","t":"20:30","title":"שושנה – בכיכובה של גל דה פז","venue":"היכל התרבות צפת","town":"צפת","cat":"תיאטרון","url":"https://live.tickchak.co.il/musical/event/eYjGgbzZj"},{"d":"2027-03-19","t":"07:45","title":"קהילה מטיילת: צועדים אל האביב","venue":"הגולן","town":"גולן","cat":"אוכל וטבע","url":"https://mkgolan.co.il/events/1097/","lat":32.99,"lng":35.69},{"d":"2027-03-20","t":"21:00","title":"רביד פלוטניק – אללה בקיצור","venue":"בית העם כפר בלום","town":"גליל עליון","cat":"מוזיקה","url":"https://galil-elion.smarticket.co.il/רביד_פלוטניק-_אללה_בקיצור_סיבוב_הופעות"},{"d":"2027-03-22","t":"22:00","title":"PURIM NIGHT – מסיבת פורים בכפר קצרין","venue":"פארק קצרין העתיקה","town":"גולן","lat":32.99,"lng":35.7,"cat":"מסיבות","url":"https://tourgolan.org.il/events/purim-night-%d7%91%d7%9b%d7%a4%d7%a8-%d7%a7%d7%a6%d7%a8%d7%99%d7%9f/","hot":true},{"d":"2027-03-24","t":"20:30","title":"כבוד! – מופע קומדיה מוזיקלי","venue":"כפר בלום","town":"גליל עליון","lat":33.172,"lng":35.61,"cat":"סטנדאפ","url":"https://www.ogo.co.il/he/event/il/kfar-blum/2027/03/24/musical-comedy-show-respect-gpRZkzsQeSK9KtrZGDqBmf"},{"d":"2027-03-27","t":"21:00","title":"דניאל סטיופין – צ'ק אאוט, סטנדאפ","venue":"כפר בלום","town":"גליל עליון","lat":33.172,"lng":35.61,"cat":"סטנדאפ","url":"https://www.ogo.co.il/he/event/il/kfar-blum/2027/03/27/daniel-styopin-checkout-stand-up-comedy-show-amUc8orwwuXfMkJxBGhhPw"},{"d":"2027-03-29","t":"20:30","title":"מרינה אקילוב – סטנדאפ","venue":"קצרין","town":"גולן","cat":"סטנדאפ","url":"https://www.ogo.co.il/he/event/il/katzrin/2027/03/29/marina-akilov-in-stand-up-comedy-show-h3WcoQ7uiR6T224EUnhRPT","lat":32.992,"lng":35.69},{"d":"2027-04-06","t":"20:00","title":"שם פרטי – תיאטרון השעה הישראלי ותיאטרון חיפה","venue":"בית העם כפר בלום","town":"גליל עליון","cat":"תיאטרון","url":"https://galil-elion.smarticket.co.il/שם_פרטי_%7C_תיאטרון_השעה_הישראלי_ותיאטרון_חיפה"},{"d":"2027-04-07","t":"17:00","title":"תיאטרון נודד: החתול במגפי הפלא","venue":"מועדון אודם","town":"גולן","cat":"תיאטרון","url":"https://mkgolan.co.il/events/1046/","lat":33.196,"lng":35.755},{"d":"2027-04-13","t":"20:30","title":"מאיה קוסובר: מהפכת ההסכתים","venue":"אולם אופרה, מלון פסטורל, כפר בלום","town":"גליל עליון","cat":"הרצאות","url":"https://galil-elion.smarticket.co.il/מאיה_קוסובר__מהפכת_ההסכתים_%7C_פסטורליה_במילים"},{"d":"2027-04-16","t":"22:00","title":"יונתן ברק – העז | מופע מספר 9","venue":"בית העם כפר בלום","town":"גליל עליון","cat":"סטנדאפ","url":"https://galil-elion.smarticket.co.il/יונתן_ברק_-_העז_%7C_מופע_מספר_9"},{"d":"2027-04-19","t":"19:00","title":"מסורת מתחדשת – ביקורים קאמריים","venue":"אולם מרכז קלור, כפר בלום","town":"גליל עליון","cat":"מוזיקה","url":"https://galil-elion.smarticket.co.il/מסורת_מתחדשת_%7C_ביקורים_קאמריים"},{"d":"2027-05-17","t":"20:30","title":"האחים אסנר מארחים את ששי קשת","venue":"FRIENDS קריית שמונה","town":"קריית שמונה","cat":"מוזיקה","url":"https://live.tickchak.co.il/shows/event/erLEJPekx"},{"d":"2027-06-03","t":"20:30","title":"ישראל קטורזה – סטנדאפ","venue":"היכל התרבות צפת","town":"צפת","cat":"סטנדאפ","url":"https://zfatarbut.smarticket.co.il/ישראל_קטורזה_-_מופע_סטנד_אפ/?id=867"}],"contact":"","blocked":[]}</script>
+<script>
+const PLACES={'כפר גלעדי':[33.2447,35.5748],'קריית שמונה':[33.207,35.571],'מטולה':[33.277,35.578],'תל חי':[33.235,35.580],'משגב עם':[33.249,35.548],'מרגליות':[33.219,35.546],'כפר יובל':[33.243,35.598],'מעיין ברוך':[33.240,35.607],'בית הלל':[33.215,35.606],'הגושרים':[33.220,35.622],'דפנה':[33.231,35.637],'דן':[33.238,35.653],'שאר ישוב':[33.226,35.645],'כפר סאלד':[33.188,35.637],'שדה נחמיה':[33.188,35.622],'עמיר':[33.180,35.615],'כפר בלום':[33.172,35.610],'נאות מרדכי':[33.155,35.601],'להבות הבשן':[33.143,35.640],'גונן':[33.122,35.640],'שמיר':[33.164,35.656],'יסוד המעלה':[33.055,35.606],'איילת השחר':[33.023,35.580],'מחניים':[32.985,35.575],'כפר הנשיא':[32.973,35.605],'חצור הגלילית':[32.983,35.545],'ראש פינה':[32.969,35.542],'צפת':[32.965,35.496],'עמוקה':[33.000,35.520],'מירון':[32.990,35.440],'ג׳יש':[33.023,35.447],'דלתון':[33.020,35.490],'קצרין':[32.992,35.690],'מרום גולן':[33.130,35.775],'אל רום':[33.168,35.770],'עין זיוון':[33.093,35.796],'אורטל':[33.093,35.763],'קדמת צבי':[33.033,35.797],'מסעדה':[33.234,35.754],'בוקעתא':[33.200,35.778],'מג׳דל שמס':[33.268,35.770],'עין קיניא':[33.247,35.724],'נווה אטי״ב':[33.264,35.738],'נמרוד':[33.244,35.749],'חד נס':[32.930,35.640],'מעלה גמלא':[32.902,35.673],'נטור':[32.860,35.720],'חספין':[32.848,35.795],'ראמות':[32.850,35.660],'גבעת יואב':[32.800,35.667],'בני יהודה':[32.799,35.690],'אפיק':[32.780,35.700],'כפר חרוב':[32.764,35.659],'טבריה':[32.795,35.531]};
+
+const PICS={'מוזיקה':['music1','music2','party3','music3'],'מסיבות':['party1','party2','party3'],'תיאטרון':['stage1'],'הרצאות':['tour1'],'קהילה וסדנאות':['community1','workshop1'],'סטנדאפ':['mic1','mic2','mic3','mic4'],'שירה':['poem1','poem2','poem3','poem4','poem5'],'ילדים ומשפחה':['kids1','kids2','kids3','kids4','kids5'],'אוכל וטבע':['food1','food2','nature1','nature2','nature5'],'טבע':['nature1','nature2','nature3','nature4','nature5'],'פסטיבל':['fest1','fest2','fest3'],'סילבסטר':['nye1','nye2','nye3','nye4','nye5','nye6']};
+
+const PKW=[[/סילבסטר|ניו ?יר|new year|NYE/i,'סילבסטר'],[/טיול|נחל|מפל|הליכ|מסלול|תצפית|פריחה|שמורה|טבע/i,'טבע'],[/סטנד[- ]?אפ|סטנדאפ|קומדי/i,'סטנדאפ'],[/שירה|שירים|הקראה|משורר|ספרות/i,'שירה'],[/מסיב|טראנס|DJ|טכנו|חפלה|רייב|דאנס/i,'מסיבות'],[/יוונ|ג['׳]אז|ג['׳]ם|גיטר|אקוסטי|להקה|מחווה|הופע/i,'מוזיקה'],[/מחול|ריקוד|תיאטרון|הצגה(?! ילדים)/i,'תיאטרון'],[/סיור|הרצא/i,'הרצאות'],[/ציור|יצירה|קרמיקה/i,'קהילה וסדנאות'],[/יין|טעימ|ארוח|אוכל|פיקניק|שוק/i,'אוכל וטבע'],[/מעגל|סדנ|קהילה|נשים|הורה/i,'קהילה וסדנאות']];
+
+const PPOS={kids3:'center 45%',kids4:'center 40%',kids5:'center 40%',kids2:'center 35%',workshop1:'center 70%',kids1:'center 40%',poem1:'center 60%',poem3:'center 55%',mic1:'60% 35%',party2:'center 70%',food1:'center 65%',food2:'center 65%',community1:'40% 72%',music2:'center 45%',stage1:'center 30%',tour1:'center 60%',music1:'center 55%'};
+
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const safe=u=>/^https?:\/\//.test(u||'')?u:'#';
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const NOW=new Date(); const TODAY=iso(NOW);
+const addD=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const TOMORROW=addD(TODAY,1);
+const WD=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const WDS=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const MON=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const dobj=s=>new Date(s+'T12:00');
+const blocked=new Set(D.blocked||[]);
+const EV=D.events.filter(e=>!blocked.has(e.url)).map(e=>({...e,last:e.end||e.d})).filter(e=>e.last>=TODAY).sort((a,b)=>(a.d+(a.t||'99')).localeCompare(b.d+(b.t||'99')));
+const on=(e,day)=>e.d<=day&&e.last>=day;
+
+/* photos: same library as the live site, neighbours never repeat */
+const HSH=s=>{let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619);return x>>>0};
+let pc={},lastPic='';
+function pic(e){let k=e.fest?'פסטיבל':null;if(e.cat!=='ילדים ומשפחה'){for(const [re,c] of PKW){if(re.test(e.title)&&!(k&&c!=='סילבסטר')){k=c;break}}}
+  const list=PICS[k]||PICS[e.cat]||PICS['טבע'];const kk=k||e.cat;let n=(pc[kk]=(pc[kk]||0)+1);let f=list[n%list.length];
+  if(f===lastPic&&list.length>1){f=list[(n+1)%list.length];pc[kk]++}lastPic=f;
+  return `<img src="img/cat/${f}.jpg" alt="" loading="lazy" style="object-position:${PPOS[f]||'center'}">`}
+
+/* distance */
+let HOME=null;try{HOME=JSON.parse(localStorage.getItem('hgHome')||'null')}catch(e){}
+
+let RAD=30;try{RAD=+localStorage.getItem('hgRad')||30}catch(e){}
+const km=(e)=>{if(!HOME||e.lat==null)return null;const R=6371,t=Math.PI/180,dl=(e.lat-HOME.lat)*t,dn=(e.lng-HOME.lng)*t;const a=Math.sin(dl/2)**2+Math.cos(HOME.lat*t)*Math.cos(e.lat*t)*Math.sin(dn/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(a)))};
+const dayLabel=s=>s===TODAY?'היום':s===TOMORROW?'מחר':`יום ${WD[dobj(s).getDay()]}, ${dobj(s).getDate()} ב${MON[dobj(s).getMonth()]}`;
+
+/* hero + ticker */
+$('today').textContent=`יום ${WD[NOW.getDay()]}, ${NOW.getDate()} ב${MON[NOW.getMonth()]}`;
+const in2m=EV.filter(e=>e.d<=addD(TODAY,61)).length;
+$('heroLine').textContent=`${in2m} אירועים בחודשיים הקרובים, מ־${D.sources.length} אתרים של מועצות, מתנ״סים ומקומות בילוי. מתעדכן כל בוקר.`;
+const TK=['הופעות','סטנדאפ','מסיבות','טבע וטיולים','ילדים ומשפחה','ערבי שירה','סדנאות','פסטיבלים','אוכל ויין','תיאטרון'];
+const tk=TK.map(w=>`<span>${w}</span><i>•</i>`).join('');$('tick').innerHTML=tk+tk;
+
+/* view state */
+let VIEW='today',PAGE=1,TAB='home';
+const PER=20;
+function evsFor(v){if(v==='today')return EV.filter(e=>on(e,TODAY));if(v==='tomorrow')return EV.filter(e=>on(e,TOMORROW));
+  if(v==='near'){return EV.filter(e=>{const k=km(e);return k!=null&&k<=RAD}).filter(e=>e.d<=addD(TODAY,30))}
+  if(v.startsWith('d:')){const d=v.slice(2);return EV.filter(e=>on(e,d))}return EV}
+function row(e,day){const k=km(e);const multi=e.end&&e.end!==e.d;
+  const cc="c-"+String(e.cat||"").replace(/\s/g,"");return `<a class="ev ${cc}" href="${esc(safe(e.url))}" target="_blank" rel="noopener"><div class="ph">${pic(e)}</div><div>
+  <div class="t">${e.hot?'<span class="hot">חם · </span>':''}${e.t?esc(e.t):(multi?'כל היום':'')}</div>
+  <h4>${esc(e.title)}</h4><div class="meta"><span class="tag">${esc(e.cat)}</span> ${esc(e.venue||e.town)}${e.venue&&e.town&&!e.venue.includes(e.town)?', '+esc(e.town):''}${k!=null?`, ${k} ק״מ מ${esc(HOME.name)}`:''}${multi?`, עד ${dobj(e.end).getDate()}.${dobj(e.end).getMonth()+1}`:''}</div></div></a>`}
+function render(){
+  pc={};lastPic='';
+  const L=evsFor(VIEW);let html='';
+  const titles={today:'היום',tomorrow:'מחר',all:'כל האירועים',near:HOME?`קרוב ל${HOME.name}`:'קרוב אליי'};
+  $('pTitle').textContent=titles[VIEW]||dayLabel(VIEW.slice(2));
+  $('seg').hidden=!(TAB==='home'||TAB==='all');if(TAB==='near')$('nearIn').hidden=true;else $('nearIn').hidden=VIEW!=='near';
+  [...$('seg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===VIEW));
+  if(!L.length){html=`<p class="empty">${VIEW==='near'&&!HOME?'כתבו למעלה איפה אתם כדי לראות מה קרוב.':'אין אירועים ביום הזה. אפשר לבחור יום אחר או לעבור ל"הכל".'}</p>`}
+  else if(VIEW==='all'||VIEW==='near'){
+    const shown=L.slice(0,PAGE*PER);const by={};
+    shown.forEach(e=>{const d=e.d<TODAY?TODAY:e.d;(by[d]=by[d]||[]).push(e)});
+    for(const d of Object.keys(by).sort()){const o=dobj(d);
+      html+=`<div class="dayblock"><div class="dayhead${d===TODAY?' is-today':''}"><b>${o.getDate()}</b><small>${d===TODAY?'היום':d===TOMORROW?'מחר':WD[o.getDay()]}</small></div><div class="rows">${by[d].sort((a,b)=>(a.t||'99').localeCompare(b.t||'99')).map(e=>row(e)).join('')}</div></div>`}
+    $('more').hidden=L.length<=PAGE*PER;
+  } else {const S=[...L].sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));html=`<div class="rows">${S.map(e=>row(e)).join('')}</div>`;$('more').hidden=true}
+  $('list').innerHTML=html;
+  document.querySelectorAll('.day').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===VIEW||(VIEW==='today'&&b.dataset.v==='d:'+TODAY)));
+}
+$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;VIEW=b.dataset.v;PAGE=1;$('nearIn').hidden=VIEW!=='near';
+  if(VIEW==='near'){syncNear();if(!HOME)$('place2').focus()}render()};
+$('nearIn').onsubmit=e=>{e.preventDefault();const m=setPlace($('place2').value.trim(),$('rad2').value);if(m){$('nearMsg').textContent=m;return}VIEW='near';PAGE=1;render();poster()};
+$('more').onclick=()=>{PAGE++;render()};
+
+/* day ribbon */
+(function(){let h='';for(let i=0;i<14;i++){const d=addD(TODAY,i),o=dobj(d),n=EV.filter(e=>on(e,d)).length;
+  h+=`<button class="day" data-v="${i===0?'today':i===1?'tomorrow':'d:'+d}"><small>${i===0?'היום':i===1?'מחר':WDS[o.getDay()]}</small><b>${o.getDate()}</b><em>${n} אירועים</em></button>`}
+  h+=`<button class="day all" data-v="all"><small>חודשיים</small><b>הכל</b><em>${EV.length}</em></button>`;
+  $('days').innerHTML=h;
+  $('days').onclick=e=>{const b=e.target.closest('.day');if(!b)return;VIEW=b.dataset.v;PAGE=1;render();
+    document.querySelectorAll('.day').forEach(x=>x.setAttribute('aria-pressed',x===b));$('prog').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+})();
+
+/* hot poster */
+const HOT=(()=>{const a=EV.filter(e=>e.hot&&e.d<=addD(TODAY,45));return (a.length?a:EV.filter(e=>/סטנדאפ|מסיבות|מוזיקה/.test(e.cat))).slice(0,30)})();
+let hp=0;
+function poster(){if(!HOT.length){$('poster').innerHTML='';return}const e=HOT[hp];pc={};lastPic='';
+  $('poster').innerHTML=`${pic(e)}<div class="in"><div class="when">${dayLabel(e.d<TODAY?TODAY:e.d)}${e.t?', '+esc(e.t):''}</div><h3>${esc(e.title)}</h3><div class="where">${esc(e.venue||e.town)}${km(e)!=null?`, ${km(e)} ק״מ מ${esc(HOME.name)}`:''}</div><a class="go" href="${esc(safe(e.url))}" target="_blank" rel="noopener">לפרטים וכרטיסים</a><small class="ext">מעבר לאתר המפיק. האחריות על האירוע והכרטיסים היא שלו.</small></div>`;
+  $('pCount').textContent=`${hp+1} מתוך ${HOT.length}`}
+$('pNext').onclick=()=>{hp=(hp+1)%HOT.length;poster()};$('pPrev').onclick=()=>{hp=(hp-1+HOT.length)%HOT.length;poster()};
+
+/* phone feed */
+(function(){pc={};lastPic='';const s=EV.filter(e=>e.d<=addD(TODAY,7)).slice(0,14).map(e=>`<div class="pc c-${String(e.cat||'').replace(/\s/g,'')}">${pic(e)}<p>${esc(e.title)}</p></div>`).join('');$('ptrack').innerHTML=s+s})();
+
+/* calendar */
+let cOff=0,cSel=null;
+function cal(){const base=dobj(TODAY);base.setDate(1);base.setMonth(base.getMonth()+cOff);const y=base.getFullYear(),m=base.getMonth();
+  $('cMon').textContent=`${MON[m]} ${y}`;let h=WDS.map(w=>`<div class="wd">${w}</div>`).join('');
+  const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();for(let i=0;i<first;i++)h+='<div></div>';
+  for(let d=1;d<=n;d++){const s=y+'-'+pad(m+1)+'-'+pad(d),c=EV.filter(e=>on(e,s)).length,past=s<TODAY;
+    h+=`<button data-d="${s}" ${past?'disabled':''} class="${s===TODAY?'now':''}" aria-pressed="${cSel===s}" aria-label="${d} ב${MON[m]}, ${c} אירועים">${d}${c&&!past?'<i></i>':''}</button>`}
+  $('cGrid').innerHTML=h;$('cPrev').disabled=cOff<=0;$('cNext').disabled=cOff>=2}
+$('cPrev').onclick=()=>{cOff--;cal()};$('cNext').onclick=()=>{cOff++;cal()};
+$('cGrid').onclick=e=>{const b=e.target.closest('button[data-d]');if(!b)return;cSel=b.dataset.d;VIEW='d:'+cSel;PAGE=1;cal();render();$('prog').scrollIntoView({behavior:'smooth'})};
+
+/* near me */
+$('places').innerHTML=Object.keys(PLACES).map(p=>`<option value="${esc(p)}">`).join('');
+$('rad').value=String(RAD);
+function setPlace(v,rad){RAD=+rad;try{localStorage.setItem('hgRad',RAD)}catch(x){}
+  const k=Object.keys(PLACES).find(p=>p===v)||Object.keys(PLACES).find(p=>v&&(p.includes(v)||v.includes(p)));
+  if(v&&!k)return `לא מצאנו את "${v}". נסו שם של יישוב בצפון, למשל צפת או קריית שמונה.`;
+  if(k){HOME={name:k,lat:PLACES[k][0],lng:PLACES[k][1]};try{localStorage.setItem('hgHome',JSON.stringify(HOME))}catch(x){}}
+  syncNear();return ''}
+function syncNear(){if(HOME){$('place').value=$('place2').value=HOME.name}$('rad').value=$('rad2').value=String(RAD);
+  $('nearMsg').textContent=HOME?`שמרנו את ${HOME.name}. מעכשיו, בכל מקום באתר ובכל פעם שתחזרו, תראו מרחקים מ${HOME.name}.`:'';
+  $('nearMsg').className=HOME?'saved':'';
+  $('here').hidden=!HOME;if(HOME)$('hereName').textContent=HOME.name;
+  const nT=HOME?EV.filter(e=>on(e,TODAY)&&(km(e)??999)<=RAD).length:0;
+  $('heroMine').hidden=!HOME;if(HOME)$('heroMine').textContent=nT?`היום ${nT} אירועים עד ${RAD} ק״מ מ${HOME.name}`:`ברוכים השבים! השבוע יש אירועים קרוב ל${HOME.name}`;
+  locMsg()}
+function locMsg(){$('locMsg').textContent=HOME?`שמרנו את ${HOME.name}. בכל האתר תראו מרחקים מ${HOME.name}, גם בפעם הבאה.`:'עוד לא בחרתם מקום.'}
+$('locf').onsubmit=e=>{e.preventDefault();const m=setPlace($('place').value.trim(),$('rad').value);if(m){$('locMsg').textContent=m;return}VIEW='near';PAGE=1;render();poster()};
+
+/* tabs */
+const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',all:'<path d="M3 19l6-10 4 6 3-4 5 8z"/>',near:'<path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'};
+const TB=[['home','בית'],['cal','לוח'],['all','הכל'],['near','קרוב אליי']];
+$('tabs').innerHTML=TB.map(([k,l])=>`<button data-t="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${IC[k]}</svg>${l}</button>`).join('');
+function go(t){TAB=t;document.querySelectorAll('[data-tab]').forEach(el=>{const tabs=el.dataset.tab.split(' ');el.hidden=!tabs.includes(t)});
+  document.querySelectorAll('#tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.t===t)||b.dataset.t===t&&b.setAttribute('aria-current','page'));
+  document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.t===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(t==='home'){VIEW='today'}else if(t==='all'){VIEW='all'}else if(t==='near'){VIEW='near'}else if(t==='cal'){VIEW=cSel?'d:'+cSel:'today';cal()}
+  PAGE=1;render();scrollTo(0,0)}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
+document.querySelector('.brand').onclick=e=>{e.preventDefault();go('home')};
+$('talk').onclick=e=>{e.preventDefault();if(TAB!=='home')go('home');setTimeout(()=>document.querySelector('footer').scrollIntoView({behavior:'smooth',block:'start'}),50)};
+
+/* mode */
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+function setMode(m){document.documentElement.dataset.mode=m;$('mode').innerHTML=m==='light'?MOON:SUN;try{localStorage.setItem('hgMode',m)}catch(e){}}
+let M='dark';try{M=localStorage.getItem('hgMode')||'dark'}catch(e){}setMode(M);
+$('mode').onclick=()=>setMode(document.documentElement.dataset.mode==='light'?'dark':'light');
+
+/* footer */
+$('srcs').innerHTML=D.sources.map(s=>`<li><a href="${esc(safe(s.url))}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join('');
+if(D.contact)$('contactLine').textContent=D.contact;
+
+/* charts */
+(function(){
+  const days=[...Array(30)].map((_,i)=>{const d=addD(TODAY,i);return {d,n:EV.filter(e=>on(e,d)).length}});
+  const max=Math.max(1,...days.map(x=>x.n));const step=max>40?20:max>20?10:5;const top=Math.ceil(max/step)*step;
+  const box=$('chDays');let g='';for(let v=step;v<=top;v+=step)g+=`<div class="g" style="bottom:${v/top*100*168/190}px;bottom:calc(${v/top} * (100% - 22px))"><span>${v}</span></div>`;
+  const mi=days.findIndex(x=>x.n===max);
+  box.innerHTML=g+days.map((x,i)=>{const o=dobj(x.d);return `<button class="col" data-i="${i}" aria-label="${dayLabel(x.d)}: ${x.n} אירועים" aria-pressed="false"><i style="height:${x.n/top*100}%"></i>${i===mi?`<b style="bottom:${x.n/top*100}%">${x.n}</b>`:''}</button>`}).join('');
+  $('chX').innerHTML=days.map((x,i)=>{const o=dobj(x.d);return `<span>${i%7===0?o.getDate()+'.'+(o.getMonth()+1):''}</span>`}).join('');
+  const tip=document.createElement('div');tip.className='tip';tip.hidden=true;box.appendChild(tip);
+  const show=b=>{const x=days[+b.dataset.i];tip.replaceChildren();const s=document.createElement('strong');s.textContent=x.n+' אירועים';tip.append(s,document.createTextNode(dayLabel(x.d)));tip.hidden=false;
+    const r=b.getBoundingClientRect(),R=box.getBoundingClientRect();tip.style.right=Math.min(Math.max(R.right-r.right-r.width/2,40),R.width-40)+'px';tip.style.left='auto';tip.style.top=(b.querySelector('i').getBoundingClientRect().top-R.top)+'px';tip.style.transform='translate(50%,-110%)'};
+  box.addEventListener('pointerover',e=>{const b=e.target.closest('.col');if(b)show(b)});box.addEventListener('focusin',e=>{const b=e.target.closest('.col');if(b)show(b)});
+  box.addEventListener('pointerleave',()=>tip.hidden=true);box.addEventListener('focusout',()=>tip.hidden=true);
+  box.addEventListener('click',e=>{const b=e.target.closest('.col');if(!b)return;const x=days[+b.dataset.i];box.querySelectorAll('.col').forEach(c=>c.setAttribute('aria-pressed',c===b));
+    VIEW=x.d===TODAY?'today':x.d===TOMORROW?'tomorrow':'d:'+x.d;PAGE=1;render();$('prog').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+  $('chTab').innerHTML=days.map(x=>{const o=dobj(x.d);return `<tr><td>${o.getDate()}.${o.getMonth()+1}</td><td>${WD[o.getDay()]}</td><td>${x.n}</td></tr>`}).join('');
+  const in30=EV.filter(e=>e.d<=addD(TODAY,29));
+  const hb=(id,key)=>{const c={};in30.forEach(e=>{const k=e[key]||'אחר';c[k]=(c[k]||0)+1});const a=Object.entries(c).sort((x,y)=>y[1]-x[1]).slice(0,8);const m=a[0]?a[0][1]:1;
+    $(id).innerHTML=a.map(([k,v])=>`<div class="n">${esc(k)}</div><div class="tr" title="${esc(k)}: ${v}"><i style="width:calc((100% - 3em) * ${v/m})"></i><span>${v}</span></div>`).join('')};
+  hb('chCat','cat');hb('chTown','town');
+})();
+
+
+/* accessibility menu */
+(function(){const P=$('a11yPanel'),B=$('a11yBtn');let st={};try{st=JSON.parse(localStorage.getItem('hgA11y')||'{}')}catch(e){}
+  const apply=()=>{['big','contrast','links','still'].forEach(k=>{document.documentElement.classList.toggle('a-'+k,!!st[k]);const b=P.querySelector(`[data-a=${k}]`);b&&b.setAttribute('aria-pressed',!!st[k])});try{localStorage.setItem('hgA11y',JSON.stringify(st))}catch(e){}};
+  apply();
+  B.onclick=()=>{P.hidden=!P.hidden;B.setAttribute('aria-expanded',!P.hidden);if(!P.hidden)P.querySelector('button').focus()};
+  P.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='reset')st={};else st[a]=!st[a];apply()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!P.hidden){P.hidden=true;B.setAttribute('aria-expanded','false');B.focus()}});
+  $('a11yStmt').onclick=e=>{e.preventDefault();P.hidden=true;if(TAB!=='home')go('home');const d=$('access');d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),50)};
+})();
+
+
+$('here').onclick=()=>{if(TAB!=='home')go('home');VIEW='near';PAGE=1;$('nearIn').hidden=false;syncNear();render();$('prog').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+syncNear();poster();go('home');
+</script>
+</body>
+</html>
