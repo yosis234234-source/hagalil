@@ -166,7 +166,7 @@ html[data-mode=light] .ev .t{color:#A8650E}
 #catOpen{margin:30px auto 4px}
 section:has(#catOpen){padding-bottom:12px}
 section:has(#catOpen)+section#prog,section:has(#catOpen)~#prog{padding-top:18px}
-#seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;border:0;border-radius:0;padding:0;margin:8px 0 14px}
+#seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%;border:0;border-radius:0;padding:0;margin:8px 0 14px}
 #seg button{min-height:46px;padding:6px 4px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--fg) 5%,transparent);font-weight:600;font-size:15px;line-height:1.15;color:inherit;text-align:center}
 #seg button[aria-pressed=true]{background:#F2B766;color:#2B1D14;border-color:#F2B766;box-shadow:0 4px 12px rgba(242,183,102,.25)}
 .catpics img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--bg);margin-inline-start:-12px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
@@ -671,7 +671,7 @@ function render(){
   const titles={today:'היום',tomorrow:'מחר',all:'כל האירועים',near:HOME?`קרוב ל${HOME.name}`:'קרוב אליי'};
   $('pTitle').textContent=titles[VIEW]||dayLabel(VIEW.slice(2));
   $('seg').hidden=!(TAB==='home'||TAB==='all');if(TAB==='near')$('nearIn').hidden=true;else $('nearIn').hidden=VIEW!=='near';
-  [...$('seg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===VIEW));
+  [...$('seg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===VIEW));{const cb=$('seg').querySelector('[data-v=cats]');if(cb)cb.hidden=TAB==='home';}
   if(!L.length){html=`<p class="empty">${VIEW==='near'&&!HOME?'כתבו למעלה איפה אתם כדי לראות מה קרוב.':'אין אירועים ביום הזה. אפשר לבחור יום אחר או לעבור ל"הכל".'}</p>`}
   else if(VIEW==='all'||VIEW==='near'){
     const shown=L.slice(0,PAGE*PER);const by={};
