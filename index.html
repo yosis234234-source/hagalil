@@ -117,7 +117,7 @@ h2{font:700 46px/1 var(--disp);margin:0 0 6px}
 .poster .where{color:#D5E0DA;font-size:15px}
 .poster a.go{display:inline-block;margin-top:14px;background:var(--citrus);color:var(--ink);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px}
 .pnav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
-.pnav button{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card,transparent);color:var(--ink);display:grid;place-items:center;font-size:24px;line-height:1;cursor:pointer;padding:0 0 3px;margin:0 6px}
+.pnav button{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);display:grid;place-items:center;font-size:24px;line-height:1;cursor:pointer;padding:0 0 3px;margin:0 6px}
 @media(hover:hover){.pnav button:hover{background:var(--citrus);border-color:var(--citrus);color:#2a1d14}}
 .pnav span{color:var(--sub);font-size:14px}
 .pnav .hint{font-size:13px;opacity:.75}
@@ -563,7 +563,7 @@ const PICS={'סקסופון':['sax1','sax2','sax3'],'גיטרה':['guitar1','mus
 'מוזיקה':['music1','sax1','guitar1','music2','drums1','piano1','party3','violin1','music3','sax2'],'מסיבות':['party1','party2','party3'],'תיאטרון':['stage1','mic2','music1','mic1'],'הרצאות':['tour1','poem1','stars1','nature4','poem3','mic2'],'קהילה וסדנאות':['workshop1','pottery1','kids3','community1','paint1','poem2','food1','fire1','fest1','yoga1','poem4','paint2','food2'],'סטנדאפ':['mic1','mic2','mic3','mic4'],'שירה':['poem1','poem2','poem3','poem4','poem5'],'ילדים ומשפחה':['kids1','kids2','kids3','kids4','kids5'],'אוכל וטבע':['food1','market1','wine1','nature1','food2','flowers1','nature2','fire2','nature5'],'טבע':['nature1','flowers1','nature2','bike1','nature3','stars1','nature4','nature5'],'פסטיבל':['fest1','fest2','fest3'],'סילבסטר':['nye1','nye2','nye3','nye4','nye5','nye6']};
 
 const HB='(?:^|[^א-ת])[ובלהמש]?',HE='(?:[^א-ת]|$)';
-const PKW=[[/סילבסטר|ניו ?יר|new year|NYE/i,'סילבסטר'],[/סקסופון|ג['׳]אז|בלוז|jazz|sax/i,'סקסופון'],[/גיטר|אקוסטי|פלמנקו|guitar/i,'גיטרה'],[new RegExp(HB+'(רוק|תופים|מתופף|מטאל)'+HE,'i'),'תופים'],[/פסנתר|קלאסי|רסיטל|קונצרט|piano/i,'פסנתר'],[/כינור|תזמורת|קאמרי|צ['׳]לו/i,'כינור'],[new RegExp(HB+'(יין|יינות|יקב|יקבים)'+HE+'|טעימות|wine','i'),'יין'],[new RegExp(HB+'(שוק|שווקים)'+HE+'|ירקות|חקלאי|קטיף','i'),'שוק'],[/מדורה|קמפינג|קומזיץ|על האש|מנגל/i,'מדורה'],[/יוגה|מדיטציה|פילאטיס|מיינדפולנס|yoga/i,'יוגה'],[/כוכבים|אסטרונומ|טלסקופ|שמי הלילה|ירח מלא/i,'כוכבים'],[/אופני|רכיבה/i,'אופניים'],[/פריחה|פרחים|כלניות|רקפות|נרקיס/i,'פריחה'],[/קרמיקה|חרס|קדרות|אובניים/i,'קרמיקה'],[/ציור|צבעי מים|אקוורל|גלריה|תערוכ/i,'ציור'],[/טיול|נחל|מפל|הליכ|מסלול|תצפית|פריחה|שמורה|טבע/i,'טבע'],[/סטנד[- ]?אפ|סטנדאפ|קומדי/i,'סטנדאפ'],[/שירה|שירים|הקראה|משורר|ספרות/i,'שירה'],[/מסיב|טראנס|DJ|טכנו|חפלה|רייב|דאנס/i,'מסיבות'],[/יוונ|ג['׳]אז|ג['׳]ם|גיטר|אקוסטי|להקה|מחווה|הופע/i,'מוזיקה'],[/מחול|ריקוד|תיאטרון|הצגה(?! ילדים)/i,'תיאטרון'],[/סיור|הרצא/i,'הרצאות'],[/ציור|יצירה|קרמיקה/i,'קהילה וסדנאות'],[/ארוח|אוכל|פיקניק|בישול|קולינרי/i,'אוכל וטבע'],[/מעגל|סדנ|קהילה|נשים|הורה/i,'קהילה וסדנאות']];
+const PKW=[[/סקסופון|ג['׳]אז|בלוז|jazz|sax/i,'סקסופון'],[/גיטר|אקוסטי|פלמנקו|guitar/i,'גיטרה'],[new RegExp(HB+'(רוק|תופים|מתופף|מטאל)'+HE,'i'),'תופים'],[/פסנתר|קלאסי|רסיטל|קונצרט|piano/i,'פסנתר'],[/כינור|תזמורת|קאמרי|צ['׳]לו/i,'כינור'],[new RegExp(HB+'(יין|יינות|יקב|יקבים)'+HE+'|טעימות|wine','i'),'יין'],[new RegExp(HB+'(שוק|שווקים)'+HE+'|ירקות|חקלאי|קטיף','i'),'שוק'],[/מדורה|קמפינג|קומזיץ|על האש|מנגל/i,'מדורה'],[/יוגה|מדיטציה|פילאטיס|מיינדפולנס|yoga/i,'יוגה'],[/כוכבים|אסטרונומ|טלסקופ|שמי הלילה|ירח מלא/i,'כוכבים'],[/אופני|רכיבה/i,'אופניים'],[/פריחה|פרחים|כלניות|רקפות|נרקיס/i,'פריחה'],[/קרמיקה|חרס|קדרות|אובניים/i,'קרמיקה'],[/ציור|צבעי מים|אקוורל|גלריה|תערוכ/i,'ציור'],[/טיול|נחל|מפל|הליכ|מסלול|תצפית|פריחה|שמורה|טבע/i,'טבע'],[/סטנד[- ]?אפ|סטנדאפ|קומדי/i,'סטנדאפ'],[/שירה|שירים|הקראה|משורר|ספרות/i,'שירה'],[/מסיב|טראנס|DJ|טכנו|חפלה|רייב|דאנס/i,'מסיבות'],[/יוונ|ג['׳]אז|ג['׳]ם|גיטר|אקוסטי|להק|מחווה|הופע|band|live|קונצרט|זמר/i,'מוזיקה'],[/מחול|ריקוד|תיאטרון|הצגה(?! ילדים)/i,'תיאטרון'],[/סיור|הרצא/i,'הרצאות'],[/ציור|יצירה|קרמיקה/i,'קהילה וסדנאות'],[/ארוח|אוכל|פיקניק|בישול|קולינרי/i,'אוכל וטבע'],[/מעגל|סדנ|קהילה|נשים|הורה/i,'קהילה וסדנאות'],[/סילבסטר|ניו ?יר|new year|NYE/i,'סילבסטר']];
 
 const PPOS={};
 
@@ -587,8 +587,9 @@ const on=(e,day)=>e.d<=day&&e.last>=day;
 /* photos: same library as the live site, neighbours never repeat */
 const HSH=s=>{let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619);return x>>>0};
 let pc={},lastPic='';
-let RECENT=[];
+let RECENT=[],lastKey=null;
 function pic(e){let k=e.fest?'פסטיבל':null;if(e.cat!=='ילדים ומשפחה'){for(const [re,c] of PKW){if(re.test(e.title)&&!(k&&c!=='סילבסטר')){k=c;break}}}
+  if(k==='סילבסטר'&&lastKey==='סילבסטר'&&PICS[e.cat])k=e.cat;lastKey=k||e.cat;
   const list=PICS[k]||PICS[e.cat]||PICS['טבע'];const kk=k||e.cat;if(lastPic==='')RECENT=[];const back=Math.min(3,list.length-1);let n=(pc[kk]=(kk in pc?pc[kk]+1:0));let f=list[n%list.length];
   for(let i=0;i<list.length&&RECENT.slice(-back).includes(f);i++){n=++pc[kk];f=list[n%list.length]}RECENT.push(f);if(RECENT.length>6)RECENT.shift();lastPic=f;
   return `<img src="img/cat/${f}.jpg" alt="" loading="lazy" style="object-position:${PPOS[f]||'center'}">`}
@@ -653,11 +654,12 @@ $('more').onclick=()=>{PAGE++;render()};
 const HOT=(()=>{const a=EV.filter(e=>e.hot&&e.d<=addD(TODAY,45));return (a.length?a:EV.filter(e=>/סטנדאפ|מסיבות|מוזיקה/.test(e.cat))).slice(0,30)})();
 let hp=0;
 const PCOL=[['#3d2a9e','#9b82ff'],['#8f1846','#ff6b9a'],['#9a3a0c','#ff9a5c'],['#0b5f66','#3fd3dc'],['#145f35','#4fd08a'],['#164f80','#5cb4ff'],['#6e1f7a','#d77bff'],['#7a4a00','#ffc44d']];
-function poster(){if(!HOT.length){$('poster').innerHTML='';return}const e=HOT[hp];pc=new Proxy({},{get:(t,k)=>k in t?t[k]:hp});lastPic='';
+let HPICS=null;function hotPic(i){if(!HPICS||HPICS.n!==HOT.length){const sv=[pc,RECENT,lastPic,lastKey];pc={};RECENT=[];lastPic='x';lastKey=null;HPICS={n:HOT.length,a:HOT.map(x=>pic(x))};[pc,RECENT,lastPic,lastKey]=sv}return HPICS.a[i]}
+function poster(){if(!HOT.length){$('poster').innerHTML='';return}const e=HOT[hp];
   const col=PCOL[hp%PCOL.length];$('poster').style.setProperty('--pc',col[0]);$('poster').style.setProperty('--pc2',col[1]);
-  $('poster').innerHTML=`${pic(e)}<span class="ptag">${esc(/סילבסטר|ניו ?יר|NYE/i.test(e.title)?'סילבסטר':(e.fest?'פסטיבל':(e.cat||'')))}</span><div class="in"><div class="when">${dayLabel(e.d<TODAY?TODAY:e.d)}${e.t?', '+esc(e.t):''}</div><h3>${esc(e.title)}</h3><div class="where">${esc(e.venue||e.town)}${km(e)!=null?`, ${km(e)} ק״מ מ${esc(HOME.name)}`:''}</div><a class="go" href="${esc(safe(e.url))}" target="_blank" rel="noopener">לפרטים וכרטיסים</a><small class="ext">מעבר לאתר המפיק. האחריות על האירוע והכרטיסים היא שלו.</small></div>`;
+  $('poster').innerHTML=`${hotPic(hp)}<span class="ptag">${esc(/סילבסטר|ניו ?יר|NYE/i.test(e.title)?'סילבסטר':(e.fest?'פסטיבל':(e.cat||'')))}</span><div class="in"><div class="when">${dayLabel(e.d<TODAY?TODAY:e.d)}${e.t?', '+esc(e.t):''}</div><h3>${esc(e.title)}</h3><div class="where">${esc(e.venue||e.town)}${km(e)!=null?`, ${km(e)} ק״מ מ${esc(HOME.name)}`:''}</div><a class="go" href="${esc(safe(e.url))}" target="_blank" rel="noopener">לפרטים וכרטיסים</a><small class="ext">מעבר לאתר המפיק. האחריות על האירוע והכרטיסים היא שלו.</small></div>`;
   $('pCount').textContent=`${hp+1} מתוך ${HOT.length}`;const im=$('poster').querySelector('img');if(im){im.loading='eager';im.decoding='async'}preN()}
-const PRE={};function preN(){if(HOT.length<2)return;const sv=hp,spc=pc,slp=lastPic;[1,-1,2].forEach(d=>{hp=(sv+d+HOT.length)%HOT.length;pc=new Proxy({},{get:(t,k)=>k in t?t[k]:hp});lastPic='';const m=pic(HOT[hp]).match(/src="([^"]+)"/);if(m&&!PRE[m[1]]){PRE[m[1]]=new Image();PRE[m[1]].src=m[1]}});hp=sv;pc=spc;lastPic=slp}
+const PRE={};function preN(){if(HOT.length<2)return;[1,-1,2].forEach(d=>{const m=hotPic((hp+d+HOT.length)%HOT.length).match(/src="([^"]+)"/);if(m&&!PRE[m[1]]){PRE[m[1]]=new Image();PRE[m[1]].src=m[1]}})}
 $('pNext').onclick=()=>{hp=(hp+1)%HOT.length;poster()};$('pPrev').onclick=()=>{hp=(hp-1+HOT.length)%HOT.length;poster()};
 (function(){const P=$('poster');let x0=null,y0=0,dx=0,lock=null,moved=false;
   const parts=()=>P.querySelectorAll('.in,img');
