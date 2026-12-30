@@ -260,7 +260,8 @@ html[data-mode=light] .stats{--bar:#B07812;--grid:rgba(43,29,20,.12)}
 .cols .g span{background:var(--bg)}
 
 /* compact hero */
-.hero{min-height:50vh}
+.hero{min-height:50vh;min-height:max(420px,calc(100svh - 190px))}
+.hero img{object-position:center 62%}
 .hero h1{font-size:clamp(58px,16vw,118px);margin-bottom:8px}
 .hero p{font-size:15px}
 .hero .today{font-size:16px;margin-bottom:6px}
