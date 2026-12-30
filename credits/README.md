@@ -46,6 +46,24 @@
 | `img/cat/community1.jpg` | כוסות עם ענפים | [Pexels](https://www.pexels.com/photo/9753834/) | 9753834 | Studio Naae | 2026-12-30 13:34:25 |
 | `img/cat/tour1.jpg` | שביל הליכה בהרים | [Pexels](https://www.pexels.com/photo/1649512/) | 1649512 | Moritz Böing | 2026-12-30 13:34:11 |
 | `img/cat/workshop1.jpg` | כלי עבודה בחימר | [Pexels](https://www.pexels.com/photo/5642002/) | 5642002 | Anna Shvets | 2026-12-30 13:34:11 |
+| `img/cat/sax1.jpg` | סקסופון זהב על רקע שחור | [Pexels](https://www.pexels.com/photo/28653606/) | 28653606 | Caique Araujo | 2026-12-30 13:59:35 |
+| `img/cat/sax2.jpg` | סקסופון על דף תווים | [Pexels](https://www.pexels.com/photo/28827066/) | 28827066 | Djenz Van Eysendeyk | 2026-12-30 13:59:35 |
+| `img/cat/sax3.jpg` | סקסופון כסוף | [Pexels](https://www.pexels.com/photo/9399878/) | 9399878 | Engin Akyurt | 2026-12-30 14:01:17 |
+| `img/cat/drums1.jpg` | מערכת תופים וגיטרה בס על במה | [Pexels](https://www.pexels.com/photo/14993742/) | 14993742 | Jean Marc Bonnel | 2026-12-30 13:59:35 |
+| `img/cat/piano1.jpg` | קלידי פסנתר | [Pexels](https://www.pexels.com/photo/1516903/) | 1516903 | Karyme França | 2026-12-30 13:59:35 |
+| `img/cat/violin1.jpg` | כינור על כיסא כתום | [Pexels](https://www.pexels.com/photo/28338002/) | 28338002 | PEEP THIS PHOTO | 2026-12-30 13:59:35 |
+| `img/cat/guitar1.jpg` | גיטרה קלאסית | [Pexels](https://www.pexels.com/photo/10354612/) | 10354612 | Brett Sayles | 2026-12-30 13:59:59 |
+| `img/cat/wine1.jpg` | כוסות יין לטעימה | [Pexels](https://www.pexels.com/photo/7509232/) | 7509232 | Magda Ehlers | 2026-12-30 13:59:59 |
+| `img/cat/market1.jpg` | ירקות בדוכן בשוק | [Pexels](https://www.pexels.com/photo/31930012/) | 31930012 | Magda Ehlers | 2026-12-30 13:59:59 |
+| `img/cat/fire1.jpg` | מדורה בלילה | [Pexels](https://www.pexels.com/photo/29510932/) | 29510932 | Ovais Ibn farooq | 2026-12-30 14:00:19 |
+| `img/cat/fire2.jpg` | מדורה וניצוצות | [Pexels](https://www.pexels.com/photo/34740239/) | 34740239 | Deepak Ramesha | 2026-12-30 14:01:17 |
+| `img/cat/yoga1.jpg` | מזרני יוגה על מדף | [Pexels](https://www.pexels.com/photo/8437013/) | 8437013 | Yan Krukau | 2026-12-30 14:00:19 |
+| `img/cat/stars1.jpg` | שביל החלב | [Pexels](https://www.pexels.com/photo/1205301/) | 1205301 | Felix Mittermeier | 2026-12-30 14:00:19 |
+| `img/cat/bike1.jpg` | אופניים בשביל עצים | [Pexels](https://www.pexels.com/photo/4652248/) | 4652248 | Taryn Elliott | 2026-12-30 14:00:19 |
+| `img/cat/flowers1.jpg` | פריחת פרחי בר | [Pexels](https://www.pexels.com/photo/570041/) | 570041 | Mina-Marie Michell | 2026-12-30 14:00:19 |
+| `img/cat/pottery1.jpg` | כלי קרמיקה צבעוניים | [Pexels](https://www.pexels.com/photo/4611612/) | 4611612 | zhang kaiyv | 2026-12-30 14:00:38 |
+| `img/cat/paint1.jpg` | צבעי מים ומכחולים | [Pexels](https://www.pexels.com/photo/19196318/) | 19196318 | Boris Hamer | 2026-12-30 14:00:38 |
+| `img/cat/paint2.jpg` | מכחול ופלטת צבעים | [Pexels](https://www.pexels.com/photo/102127/) | 102127 | Daian Gan | 2026-12-30 14:00:38 |
 | `img/hero.jpg` | שקיעה מעל הגליל (תמונת פתיחה) | צילום עצמי של בעל האתר |  | בעל האתר (צילום עצמי) |  |
 | `img/hermon.jpg` | החרמון | צילום עצמי של בעל האתר |  | בעל האתר (צילום עצמי) |  |
 
