@@ -370,6 +370,22 @@ input,select,textarea{font-size:16px!important}
   .rows{width:100%}
 }
 
+.getapp{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:0;border-radius:999px;background:var(--citrus);color:#2B1D14;font:700 14px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+@media(max-width:520px){.getapp span{font-size:0}.getapp span::after{content:"אפליקציה";font-size:13px}.getapp{padding:0 10px}.top .w{gap:8px}}
+.talk{white-space:nowrap}
+@media(max-width:440px){#hereName{display:inline-block;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}}
+@media(max-width:440px){.top .w:has(.here:not([hidden])) .getapp span{display:none}.top .w:has(.here:not([hidden])) .getapp{width:34px;padding:0;justify-content:center}}
+#appDlg{border:0;padding:0;width:min(420px,calc(100% - 28px));border-radius:22px;background:var(--bg);color:var(--fg);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#appDlg::backdrop{background:rgba(0,0,0,.55)}
+#appDlg .ab{position:relative;padding:24px 20px 18px;text-align:center}
+#appDlg .ax{position:absolute;top:10px;left:10px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--fg);font-size:18px;cursor:pointer}
+#appDlg .aico{width:72px;height:72px;margin:0 auto 10px;border-radius:18px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#appDlg h2{margin:0 0 6px;font-size:22px}
+#appDlg p{margin:0 0 12px;font-size:15px;line-height:1.5;opacity:.9}
+#appDlg ol{text-align:right;margin:0 0 14px;padding:0 22px 0 0;line-height:1.8;font-size:15px}
+#appDlg .kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border:1px solid var(--line);border-radius:8px;font-weight:700;vertical-align:middle}
+#appDlg .go{width:100%;min-height:48px;border-radius:14px;border:0;background:#F2B766;color:#2B1D14;font-size:16px;font-weight:700;cursor:pointer}
+.apptoast{position:fixed;inset-inline:0;bottom:90px;margin:auto;width:max-content;max-width:90%;background:#2B1D14;color:#fff;padding:12px 18px;border-radius:14px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 #subDlg{border:0;padding:0;width:min(420px,calc(100% - 28px));border-radius:22px;background:var(--bg);color:var(--fg);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 #subDlg::backdrop{background:rgba(0,0,0,.55)}
 #subDlg .sb{position:relative;padding:24px 20px 18px;text-align:center}
@@ -406,6 +422,7 @@ input,select,textarea{font-size:16px!important}
 <body>
 <header class="top"><div class="w">
   <a class="brand" href="#" data-go="home">הגליל<b>.</b></a>
+  <button class="getapp" id="getApp" hidden aria-haspopup="dialog" aria-label="להורדת האפליקציה"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>להורדת האפליקציה</span></button>
   <span class="sp"></span>
   <button class="here" id="here" hidden aria-label="המקום שלך"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="hereName"></span></button>
   <a class="talk" href="#contact" id="talk">דברו איתנו</a>
@@ -517,6 +534,15 @@ input,select,textarea{font-size:16px!important}
       <p>חושבים שמשהו באתר פוגע בזכויות שלכם? פנו אלינו ונטפל בזה מהר.</p></div>
 </div></footer>
 <dialog id="legalDlg" aria-labelledby="legalTitle"><div class="lgh"><h2 id="legalTitle"></h2><button type="button" class="lgx" aria-label="סגירה">✕</button></div><div class="lgb" id="legalBody"></div></dialog>
+<dialog id="appDlg" aria-labelledby="appT"><div class="ab">
+<button type="button" class="ax" data-close aria-label="סגירה">✕</button>
+<img class="aico" src="apple-touch-icon.png" alt="" onerror="this.remove()">
+<h2 id="appT">הגליל, כאפליקציה בטלפון</h2>
+<div data-os="ios" hidden><p>באייפון זה לוקח שתי לחיצות:</p><ol><li>לוחצים על כפתור השיתוף <span class="kbd" aria-label="שיתוף">⬆︎</span> בתחתית המסך</li><li>גוללים ובוחרים <b>"הוספה למסך הבית"</b></li><li>לוחצים <b>"הוספה"</b>. האייקון של הגליל מופיע במסך הבית</li></ol></div>
+<div data-os="android" hidden><p>באנדרואיד:</p><ol><li>לוחצים על התפריט <span class="kbd" aria-label="תפריט">⋮</span> בפינה של הדפדפן</li><li>בוחרים <b>"התקנת האפליקציה"</b> או <b>"הוספה למסך הבית"</b></li><li>מאשרים. הגליל מופיע עם שאר האפליקציות</li></ol></div>
+<div data-os="desktop" hidden><p>במחשב, בכרום או ב־Edge:</p><ol><li>לוחצים על סמל ההתקנה <span class="kbd" aria-hidden="true">⊕</span> בצד של שורת הכתובת, או בתפריט <span class="kbd">⋮</span></li><li>בוחרים <b>"התקנת הגליל"</b></li><li>הגליל נפתח בחלון משלו, ומופיע בשולחן העבודה ובתפריט התחל</li></ol></div>
+<button type="button" class="go" data-close>הבנתי</button>
+</div></dialog>
 <dialog id="subDlg" aria-labelledby="subT"><div class="sb">
 <button type="button" class="sx" id="subX" aria-label="סגירה">✕</button>
 <div class="si" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
@@ -807,6 +833,21 @@ syncNear();poster();go('home');
   D.querySelector('.subLink[data-legal]').onclick=()=>{D.close();openLegal('privacy')};
   $('subOpen').onclick=()=>show(st&&st.on?'on':st&&st.off?'off':'ask');
   const WEEK=7*864e5;if(!(st&&(st.on||st.off||(st.later&&Date.now()-st.later<WEEK))))setTimeout(()=>{if(!document.querySelector('dialog[open]'))show('ask')},2500);
+})();
+
+(function(){const B=$('getApp'),D=$('appDlg');if(!B||!D)return;let ev=null;
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const ua=navigator.userAgent,ios=/iP(hone|ad|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/i.test(ua);
+  const toast=t=>{const d=document.createElement('div');d.className='apptoast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),4000)};
+  if(!standalone)B.hidden=false;
+  if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;B.hidden=false});
+  addEventListener('appinstalled',()=>{B.hidden=true;ev=null;try{D.close()}catch(_){}toast('הגליל הותקן! אפשר לפתוח אותו מהמסך')});
+  B.onclick=async()=>{
+    if(ev){ev.prompt();let r=null;try{r=await ev.userChoice}catch(_){}ev=null;if(r&&r.outcome==='accepted'){B.hidden=true}return}
+    const os=ios?'ios':android?'android':'desktop';D.querySelectorAll('[data-os]').forEach(x=>x.hidden=x.dataset.os!==os);
+    try{D.showModal()}catch(_){D.setAttribute('open','')}};
+  D.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>D.close());D.addEventListener('click',e=>{if(e.target===D)D.close()});
 })();
 </script>
 </body>
