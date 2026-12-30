@@ -504,7 +504,7 @@ input,select,textarea{font-size:16px!important}
 
 <section id="prog" data-tab="home all near cal"><div class="w">
   <h2 id="pTitle">היום</h2>
-  <div class="seg" id="seg" role="group" aria-label="טווח"><button data-v="today" aria-pressed="true">היום</button><button data-v="tomorrow">מחר</button><button data-v="all">הכל</button><button data-v="near">קרוב אליי</button></div>
+  <div class="seg" id="seg" role="group" aria-label="טווח"><button data-v="today" aria-pressed="true">היום</button><button data-v="tomorrow">מחר</button><button data-v="all">הכל</button><button data-v="cats">קטגוריות</button></div>
   <form class="nearin" id="nearIn" hidden><label for="place2">מאיפה אתם?</label><div class="nr"><input id="place2" list="places" placeholder="למשל: צפת" autocomplete="off"><select id="rad2" aria-label="מרחק"><option value="10">10 ק״מ</option><option value="20">20 ק״מ</option><option value="30">30 ק״מ</option><option value="50">50 ק״מ</option></select><button>הצג</button></div><p id="nearMsg"></p></form>
   <div id="list"></div>
   <button class="more" id="more" hidden>עוד אירועים</button>
@@ -683,7 +683,7 @@ function render(){
   $('list').innerHTML=html;
   document.querySelectorAll('.day').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===VIEW||(VIEW==='today'&&b.dataset.v==='d:'+TODAY)));
 }
-$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;VIEW=b.dataset.v;PAGE=1;$('nearIn').hidden=VIEW!=='near';
+$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='cats'){openCats();return}VIEW=b.dataset.v;PAGE=1;$('nearIn').hidden=VIEW!=='near';
   if(VIEW==='near'){syncNear();if(!HOME)$('place2').focus()}render()};
 $('nearIn').onsubmit=e=>{e.preventDefault();const m=setPlace($('place2').value.trim(),$('rad2').value);if(m){$('nearMsg').textContent=m;return}VIEW='near';PAGE=1;render();poster()};
 $('more').onclick=()=>{PAGE++;render()};
