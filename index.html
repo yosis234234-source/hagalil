@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="כל האירועים בגליל העליון ובגולן במקום אחד: הופעות, מסיבות, סטנדאפ, טבע, ילדים וקהילה. מתעדכן כל בוקר.">
 <meta name="theme-color" content="#3F2C20">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -367,6 +369,18 @@ input,select,textarea{font-size:16px!important}
   .dayhead.is-today small{color:#F2B766}
   .rows{width:100%}
 }
+
+#extDlg{border:0;padding:0;width:min(420px,calc(100% - 28px));border-radius:22px;background:var(--bg);color:var(--fg);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#extDlg::backdrop{background:rgba(0,0,0,.55)}
+#extDlg .eb{padding:22px 20px 18px;text-align:center}
+#extDlg .ei{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:#F2B766;color:#2B1D14;display:grid;place-items:center}
+#extDlg h2{margin:0 0 6px;font-size:20px}
+#extDlg p{margin:0 0 4px;color:var(--sub);font-size:15px;line-height:1.55}
+#extDlg .ed{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--fg);word-break:break-all}
+#extDlg .ea{display:flex;gap:10px;margin-top:16px}
+#extDlg .ea button{flex:1;min-height:48px;border-radius:14px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+#extDlg .yes{background:#F2B766;color:#2B1D14;border:0}
+#extDlg .no{background:transparent;color:var(--fg);border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -495,6 +509,9 @@ input,select,textarea{font-size:16px!important}
       <p>חושבים שמשהו באתר פוגע בזכויות שלכם? פנו אלינו ונטפל בזה מהר.</p></div>
 </div></footer>
 <dialog id="legalDlg" aria-labelledby="legalTitle"><div class="lgh"><h2 id="legalTitle"></h2><button type="button" class="lgx" aria-label="סגירה">✕</button></div><div class="lgb" id="legalBody"></div></dialog>
+<dialog id="extDlg" aria-labelledby="extT"><div class="eb"><div class="ei" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></div>
+<h2 id="extT">יוצאים מאתר הגליל</h2><p>האם ברצונך לעבור לאתר חיצוני?</p><p class="ed" id="extD"></p><p>האתר הזה לא שייך לנו, והאחריות על התוכן, האירוע והכרטיסים היא של בעליו.</p>
+<div class="ea"><button type="button" class="yes" id="extY">כן, להמשיך</button><button type="button" class="no" id="extN">ביטול</button></div></div></dialog>
 
 
 <button class="a11y-btn" id="a11yBtn" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></svg></button>
@@ -727,6 +744,17 @@ syncNear();poster();go('home');
   window.openLegal=k=>{const sec=$(k);if(!sec)return;T.textContent=sec.dataset.title;B.innerHTML=sec.innerHTML;B.scrollTop=0;try{D.showModal()}catch(e){D.setAttribute('open','')}};
   document.querySelectorAll('[data-legal]').forEach(b=>b.onclick=()=>openLegal(b.dataset.legal));
   D.querySelector('.lgx').onclick=()=>D.close();
+  D.addEventListener('click',e=>{if(e.target===D)D.close()});
+})();
+
+(function(){const D=$('extDlg');let url='';
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented)return;
+    let u;try{u=new URL(a.href,location.href)}catch(_){return}
+    if(!/^https?:$/.test(u.protocol)||u.host===location.host)return;
+    e.preventDefault();url=u.href;$('extD').textContent=u.hostname.replace(/^www\./,'');
+    try{D.showModal()}catch(_){D.setAttribute('open','')} setTimeout(()=>$('extY').focus(),30)});
+  $('extY').onclick=()=>{D.close();if(url){const w=window.open(url,'_blank','noopener');if(!w)location.href=url}};
+  $('extN').onclick=()=>D.close();
   D.addEventListener('click',e=>{if(e.target===D)D.close()});
 })();
 </script>
