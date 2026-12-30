@@ -161,10 +161,12 @@ html[data-mode=light] .ev .t{color:#A8650E}
 .locmsg{margin:10px 0 0;font-size:14px;color:#E2EBE6}
 
 /* calendar */
-.catcard{display:flex;align-items:center;gap:12px;width:100%;margin-top:22px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--fg) 5%,transparent);color:inherit;font:inherit;cursor:pointer;text-align:start}
-.catcard .catico{width:48px;height:48px;flex:none;border-radius:14px;background:var(--citrus);color:#2B1D14;display:grid;place-items:center}
-.catcard .cattx{flex:1;display:flex;flex-direction:column;gap:3px}.catcard .cattx b{font:700 26px/1 var(--disp)}.catcard .cattx small{color:var(--sub);font-size:14px;line-height:1.35}
-.catcard .catar{display:grid;place-items:center;opacity:.8}
+.catcard{display:flex;align-items:center;gap:12px;width:auto;max-width:min(100%,330px);margin:22px auto 0;padding:10px 14px 10px 12px;border:1px solid color-mix(in srgb,var(--citrus) 45%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--citrus) 10%,transparent);color:inherit;font:inherit;cursor:pointer;text-align:start;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.catpics{display:flex;flex:none}
+.catpics img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--bg);margin-inline-start:-12px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.catpics img:first-child{margin-inline-start:0}
+.catcard .cattx{display:flex;flex-direction:column;gap:2px;line-height:1.1}.catcard .cattx b{font:700 22px/1 var(--disp)}.catcard .cattx small{color:var(--sub);font-size:13px}
+.catcard .catar{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--citrus);color:#2B1D14;flex:none;margin-inline-start:4px}
 .back svg{width:20px;height:20px}
 .catgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 @media(min-width:720px){.catgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -463,7 +465,7 @@ input,select,textarea{font-size:16px!important}
   <p class="lead">סטנדאפ, מסיבות ומופעים שלא קורים כל שבוע בצפון.</p>
   <div class="poster" id="poster"></div>
   <div class="pnav"><button id="pPrev" aria-label="האירוע הקודם"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><span id="pCount"></span><span class="hint" aria-hidden="true">· החליקו לצדדים</span><button id="pNext" aria-label="האירוע הבא"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></div>
-  <button type="button" class="catcard" id="catOpen"><span class="catico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span><span class="cattx"><b>קטגוריות</b><small>מוזיקה, סטנדאפ, מסיבות ועוד. כל האירועים לפי סוג</small></span><span class="catar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></span></button>
+  <button type="button" class="catcard" id="catOpen"><span class="catpics" aria-hidden="true"><img src="img/cat/kids1.jpg" alt=""><img src="img/cat/violin1.jpg" alt=""><img src="img/cat/market1.jpg" alt=""></span><span class="cattx"><b>קטגוריות</b><small id="catOpenSub">כל האירועים לפי סוג</small></span><span class="catar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></span></button>
 </div></section>
 
 <section data-tab="cal" hidden><div class="w">
@@ -753,7 +755,7 @@ function push(st){try{history.pushState(st,'',st.cat?'#categories/'+encodeURICom
 function openCats(){catPrev=TAB==='cats'?catPrev:TAB;catSel=null;go('cats');catRender();push({cats:1});setTimeout(()=>$('catBack').focus({preventScroll:true}),50)}
 function closeCats(){catSel=null;go(catPrev||'home');setTimeout(()=>{const c=$('catOpen');if(c&&!c.hidden&&c.offsetParent)c.scrollIntoView({block:'center'})},30)}
 function backCats(){if(history.state&&history.state.cats)history.back();else if(catSel){catSel=null;catRender();scrollTo(0,0)}else closeCats()}
-$('catOpen').onclick=openCats;$('catBack').onclick=backCats;
+$('catOpen').onclick=openCats;{const L=EV.filter(e=>(e.end||e.d)>=TODAY),n=new Set(L.map(e=>e.cat||'אחר')).size;$('catOpenSub').textContent=`${n} סוגים · ${L.length} אירועים`}$('catBack').onclick=backCats;
 addEventListener('popstate',e=>{if(TAB!=='cats')return;const st=e.state||{};if(st.cats){catSel=st.cat||null;catRender();scrollTo(0,0)}else closeCats()});
 $('catG').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b)return;catSel=b.dataset.c;catRender();push({cats:1,cat:catSel});scrollTo(0,0)};
 $('catM').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;catMon=b.dataset.m;catRender()};
