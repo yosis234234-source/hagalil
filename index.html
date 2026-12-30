@@ -604,7 +604,7 @@ const dayLabel=s=>s===TODAY?'היום':s===TOMORROW?'מחר':`יום ${WD[dobj(s
 /* hero + ticker */
 $('today').textContent=`יום ${WD[NOW.getDay()]}, ${NOW.getDate()} ב${MON[NOW.getMonth()]}`;
 const in2m=EV.filter(e=>e.d<=addD(TODAY,61)).length;
-$('heroLine').textContent=`${in2m} אירועים בחודשיים הקרובים, מ־${D.sources.length} אתרים של מועצות, מתנ״סים ומקומות בילוי. מתעדכן כל בוקר.`;
+$('heroLine').textContent=`כל הצפון בכף היד: ${in2m} אירועים, הופעות, מסיבות וסטנדאפ. מתעדכן כל בוקר.`;
 const TK=['הופעות','סטנדאפ','מסיבות','טבע וטיולים','ילדים ומשפחה','ערבי שירה','סדנאות','פסטיבלים','אוכל ויין','תיאטרון'];
 const tk=TK.map(w=>`<span>${w}</span><i>•</i>`).join('');$('tick').innerHTML=tk+tk;
 
