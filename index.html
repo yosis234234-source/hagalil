@@ -211,8 +211,10 @@ html[data-mode=light] .stats{--bar:#B07812;--grid:rgba(19,50,42,.12)}
 .col[aria-pressed=true] i{outline:2px solid var(--fg);outline-offset:1px}
 .col b{position:absolute;font-size:12px;font-weight:700;color:var(--fg);transform:translateY(-18px)}
 .xax{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;font-size:12px;color:var(--sub);margin-top:4px;text-align:center;font-variant-numeric:tabular-nums}
-.tip{position:absolute;z-index:5;pointer-events:none;background:var(--fg);color:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px;white-space:nowrap;transform:translate(50%,-110%)}
+.tip{position:absolute;z-index:5;pointer-events:none;cursor:pointer;background:var(--fg);color:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px;white-space:nowrap;transform:translate(50%,-110%)}
 .tip strong{display:block;font-size:16px}
+.tip.armed{pointer-events:auto}
+.tip em{display:block;font-style:normal;font-weight:700;font-size:12.5px;margin-top:5px;text-decoration:underline;text-underline-offset:3px}
 .hb{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:6px 10px;align-items:center}
 .hb .n{font-size:14px;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hb .tr{display:flex;align-items:center;gap:6px;min-height:24px}
@@ -412,7 +414,7 @@ input,select,textarea{font-size:16px!important}
   <h2>הצפון במספרים</h2>
   <p class="lead">כמה קורה, מתי ואיפה, בחודש הקרוב.</p>
   <h3>אירועים בכל יום</h3>
-  <p class="note">לוחצים על עמודה כדי לראות את האירועים של אותו יום.</p>
+  <p class="note">לוחצים על עמודה, ואז על הכרטיס, כדי לראות את האירועים של אותו יום.</p>
   <div class="cols" id="chDays" role="group" aria-label="מספר האירועים בכל יום, 30 הימים הקרובים"></div>
   <div class="xax" id="chX" aria-hidden="true"></div>
   <div class="two">
@@ -671,12 +673,17 @@ if(D.contact)$('contactLine').textContent=D.contact;
   box.innerHTML=g+days.map((x,i)=>{const o=dobj(x.d);return `<button class="col" data-i="${i}" aria-label="${dayLabel(x.d)}: ${x.n} אירועים" aria-pressed="false"><i style="height:${x.n/top*100}%"></i>${i===mi?`<b style="bottom:${x.n/top*100}%">${x.n}</b>`:''}</button>`}).join('');
   $('chX').innerHTML=days.map((x,i)=>{const o=dobj(x.d);return `<span>${i%7===0?o.getDate()+'.'+(o.getMonth()+1):''}</span>`}).join('');
   const tip=document.createElement('div');tip.className='tip';tip.hidden=true;box.appendChild(tip);
-  const show=b=>{const x=days[+b.dataset.i];tip.replaceChildren();const s=document.createElement('strong');s.textContent=x.n+' אירועים';tip.append(s,document.createTextNode(dayLabel(x.d)));tip.hidden=false;
+  const show=b=>{const x=days[+b.dataset.i];tip.replaceChildren();const s=document.createElement('strong');s.textContent=x.n+' אירועים';tip.append(s,document.createTextNode(dayLabel(x.d)));const g=document.createElement('em');g.textContent='לאירועים של היום ←';tip.append(g);tip.hidden=false;tip.classList.remove('armed');tip.dataset.i=b.dataset.i;
     const r=b.getBoundingClientRect(),R=box.getBoundingClientRect();tip.style.right=Math.min(Math.max(R.right-r.right-r.width/2,40),R.width-40)+'px';tip.style.left='auto';tip.style.top=(b.querySelector('i').getBoundingClientRect().top-R.top)+'px';tip.style.transform='translate(50%,-110%)'};
   box.addEventListener('pointerover',e=>{const b=e.target.closest('.col');if(b)show(b)});box.addEventListener('focusin',e=>{const b=e.target.closest('.col');if(b)show(b)});
-  box.addEventListener('pointerleave',()=>tip.hidden=true);box.addEventListener('focusout',()=>tip.hidden=true);
-  box.addEventListener('click',e=>{const b=e.target.closest('.col');if(!b)return;const x=days[+b.dataset.i];box.querySelectorAll('.col').forEach(c=>c.setAttribute('aria-pressed',c===b));
-    VIEW=x.d===TODAY?'today':x.d===TOMORROW?'tomorrow':'d:'+x.d;PAGE=1;render();$('prog').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+  let ptype='mouse',tipI=-1;box.addEventListener('pointerdown',e=>{ptype=e.pointerType||'mouse'},true);
+  box.addEventListener('pointerleave',()=>{if(ptype==='mouse')tip.hidden=true});box.addEventListener('focusout',e=>{if(ptype!=='touch'&&!box.contains(e.relatedTarget))tip.hidden=true});
+  const goDay=i=>{const x=days[i];box.querySelectorAll('.col').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.i===i));tip.hidden=true;tipI=-1;
+    VIEW=x.d===TODAY?'today':x.d===TOMORROW?'tomorrow':'d:'+x.d;PAGE=1;render();$('prog').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+  tip.addEventListener('click',e=>{e.stopPropagation();if(tip.dataset.i)goDay(+tip.dataset.i)});
+  box.addEventListener('click',e=>{const b=e.target.closest('.col');if(!b)return;const i=+b.dataset.i;
+    if(ptype==='touch'&&tipI!==i){show(b);tipI=i;tip.classList.add('armed');return}goDay(i)});
+  document.addEventListener('click',e=>{if(!box.contains(e.target)){tip.hidden=true;tipI=-1}});
   $('chTab').innerHTML=days.map(x=>{const o=dobj(x.d);return `<tr><td>${o.getDate()}.${o.getMonth()+1}</td><td>${WD[o.getDay()]}</td><td>${x.n}</td></tr>`}).join('');
   const in30=EV.filter(e=>e.d<=addD(TODAY,29));
   const hb=(id,key)=>{const c={};in30.forEach(e=>{const k=e[key]||'אחר';c[k]=(c[k]||0)+1});const a=Object.entries(c).sort((x,y)=>y[1]-x[1]).slice(0,8);const m=a[0]?a[0][1]:1;
