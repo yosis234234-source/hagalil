@@ -326,6 +326,27 @@ footer .fintro{margin:6px 0 14px;font-size:15px}
 
 .poster .ext{display:block;margin-top:8px;font-size:12.5px;color:#D5E0DA;opacity:.9}
 .ev .meta+.ext{display:none}
+
+.legalbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:22px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+@media (min-width:720px){.legalbar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.legalbar button{display:flex;align-items:center;gap:7px;min-height:42px;padding:5px 10px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--fg) 5%,transparent);color:var(--fg);font:inherit;font-weight:600;font-size:13px;line-height:1.2;text-align:start;cursor:pointer}
+.legalbar button:hover{background:color-mix(in srgb,var(--fg) 10%,transparent)}
+.legalbar .li{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#F2B766;color:#2B1D14;flex:0 0 auto}
+.legalbar .li svg{width:13px;height:13px}
+footer .copy{text-align:center;font-size:12.5px;opacity:.7;margin:14px 0 0}
+#legalDlg{border:0;padding:0;width:min(640px,calc(100% - 20px));max-height:84vh;border-radius:22px;background:var(--bg);color:var(--fg);box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden;display:none;flex-direction:column}
+#legalDlg[open]{display:flex}
+#legalDlg::backdrop{background:rgba(0,0,0,.55)}
+#legalDlg .lgh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+#legalDlg h2{margin:0;font-size:19px}
+#legalDlg .lgx{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:16px;cursor:pointer}
+#legalDlg .lgb{overflow:auto;padding:14px 18px 20px;color:var(--sub);line-height:1.7;font-size:15px}
+#legalDlg .lgb p{margin:0 0 12px}#legalDlg .lgb b{color:var(--fg)}#legalDlg .upd{font-size:13px}
+@media (max-width:719px){#legalDlg{margin:auto auto 0;width:100%;max-width:100%;border-radius:22px 22px 0 0;max-height:86vh}}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+a,button,summary,label,[role=button]{touch-action:manipulation}
+input,select,textarea{font-size:16px!important}
 </style>
 </head>
 <body>
@@ -434,37 +455,26 @@ footer .fintro{margin:6px 0 14px;font-size:15px}
   <h3 id="contact">מארגנים? אנחנו כאן בשבילכם</h3>
   <p>מציגים רק את הפרטים הבסיסיים של כל אירוע: שם, תאריך, שעה ומקום, ותמיד מפנים לאתר המקורי. לא מעתיקים תיאורים, תמונות או פוסטרים. רוצים להסיר אירוע, לתקן פרט או להוסיף אירוע חדש? פנו אלינו. אירוע שביקשתם להסיר יורד ולא יחזור.</p>
   <p id="contactLine">כתובת ליצירת קשר תפורסם כאן בקרוב.</p>
-  <h3>מידע משפטי ונגישות</h3>
-  <div class="legal">
-    <details id="access"><summary><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></svg></span>הצהרת נגישות</summary>
-      <p>אנחנו רוצים שכל אחד ואחת יוכלו למצוא כאן אירועים בקלות. האתר נבנה מתוך כוונה לעמוד בתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ובתקן הישראלי 5568 המבוסס על הנחיות WCAG 2.1 ברמה AA.</p>
-      <p><b>מה עשינו:</b> ניווט מלא במקלדת עם סימון ברור של המיקוד, טקסט חלופי לתמונות, ניגודיות צבעים גבוהה במצב יום ובמצב לילה, תמיכה בהגדלת טקסט ובקוראי מסך, כתיבה מימין לשמאל, ועצירת תנועה למי שהגדיר זאת במכשיר. בכפתור הנגישות בפינת המסך אפשר להגדיל טקסט, להגביר ניגודיות, להדגיש קישורים ולעצור אנימציות.</p>
-      <p><b>מה עוד לא מושלם:</b> הקישורים לאתרי המפיקים מובילים לאתרים חיצוניים שאיננו אחראים לנגישותם. ייתכן שחלקים מסוימים עדיין לא נגישים במלואם, ואנחנו ממשיכים לשפר.</p>
-      <p><b>נתקלתם בבעיה?</b> פנו אלינו דרך פרטי הקשר שלמעלה וספרו מה לא עבד ובאיזה מכשיר. נשתדל לחזור אליכם ולתקן.</p>
-      <p class="upd">ההצהרה עודכנה ב־29 בדצמבר 2026.</p>
-    </details>
-    <details id="privacy"><summary><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>מדיניות פרטיות</summary>
-      <p>אנחנו לא מבקשים מכם שם, טלפון, מייל או כל פרט אישי, ואין באתר הרשמה.</p>
-      <p><b>מה נשמר אצלכם במכשיר:</b> אם בחרתם מקום ב"קרוב אליי", מצב יום או לילה, או מרחק, הבחירה נשמרת רק בדפדפן שלכם, כדי שבפעם הבאה האתר ייפתח כמו שהשארתם אותו. המידע לא נשלח אלינו. אפשר למחוק אותו בכל רגע דרך הגדרות הדפדפן.</p>
-      <p><b>מיקום:</b> האתר לא מבקש גישה למיקום שלכם. המרחקים מחושבים רק לפי היישוב שכתבתם.</p>
-      <p><b>קישורים חיצוניים:</b> לחיצה על אירוע מעבירה לאתר של המפיק, שיש לו מדיניות פרטיות משלו.</p>
-      <p>אם בעתיד נוסיף מדידת כניסות, היא תהיה אנונימית, בלי עוגיות ובלי פרטים מזהים, והמדיניות הזו תתעדכן. הכל בהתאם לחוק הגנת הפרטיות, התשמ״א–1981.</p>
-    </details>
-    <details id="terms"><summary><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg></span>תנאי שימוש</summary>
-      <p>האתר מרכז מידע על אירועים בצפון מתוך אתרים פומביים של מועצות, מתנ״סים, מקומות בילוי ומפיקים. אנחנו עושים מאמץ שהמידע יהיה מדויק ומעודכן, אבל שעות, מחירים ומקומות יכולים להשתנות.</p>
-      <p>לפני שיוצאים או קונים כרטיס, בדקו את הפרטים באתר המקורי של האירוע. האחריות לאירוע עצמו, לכרטיסים ולביטולים היא של המפיק.</p>
-      <p>השימוש באתר חינם. אין להעתיק את מאגר האירועים באופן אוטומטי או לעשות בו שימוש מסחרי בלי רשות.</p>
-    </details>
-    <details id="rights"><summary><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5"/></svg></span>זכויות יוצרים ותמונות</summary>
-      <p>שמות האירועים, התאריכים והמקומות הם פרטים עובדתיים, ואנחנו תמיד מפנים לאתר המקורי. איננו מעתיקים תיאורים, פוסטרים או תמונות של מפיקים או של אמנים.</p>
-      <p>התמונות באתר הן תמונות אווירה כלליות מאתר Pexels, ברישיון חינמי לשימוש, ותמונות שצילמנו בעצמנו. הן לא מצלמות את האירוע עצמו.</p>
-      <p>חושבים שמשהו באתר פוגע בזכויות שלכם? פנו אלינו ונטפל בזה מהר.</p>
-    </details>
-  </div>
 
   <h3>מאיפה המידע</h3>
   <ul id="srcs"></ul>
+  <nav class="legalbar" aria-label="מידע משפטי ונגישות"><button type="button" data-legal="access" aria-haspopup="dialog"><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></svg></span>הצהרת נגישות</button><button type="button" data-legal="privacy" aria-haspopup="dialog"><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>מדיניות פרטיות</button><button type="button" data-legal="terms" aria-haspopup="dialog"><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg></span>תנאי שימוש</button><button type="button" data-legal="rights" aria-haspopup="dialog"><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5"/></svg></span>זכויות יוצרים</button></nav>
+  <p class="copy">© 2026 הגליל · לוח מידע על אירועים בצפון</p>
+  <div class="lgsec" id="access" data-title="הצהרת נגישות" hidden><p>אנחנו רוצים שכל אחד ואחת יוכלו למצוא כאן אירועים בקלות. האתר נבנה מתוך כוונה לעמוד בתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ובתקן הישראלי 5568 המבוסס על הנחיות WCAG 2.1 ברמה AA.</p>
+      <p><b>מה עשינו:</b> ניווט מלא במקלדת עם סימון ברור של המיקוד, טקסט חלופי לתמונות, ניגודיות צבעים גבוהה במצב יום ובמצב לילה, תמיכה בהגדלת טקסט ובקוראי מסך, כתיבה מימין לשמאל, ועצירת תנועה למי שהגדיר זאת במכשיר. בכפתור הנגישות בפינת המסך אפשר להגדיל טקסט, להגביר ניגודיות, להדגיש קישורים ולעצור אנימציות.</p>
+      <p><b>מה עוד לא מושלם:</b> הקישורים לאתרי המפיקים מובילים לאתרים חיצוניים שאיננו אחראים לנגישותם. ייתכן שחלקים מסוימים עדיין לא נגישים במלואם, ואנחנו ממשיכים לשפר.</p>
+      <p><b>נתקלתם בבעיה?</b> פנו אלינו דרך פרטי הקשר שלמעלה וספרו מה לא עבד ובאיזה מכשיר. נשתדל לחזור אליכם ולתקן.</p>
+      <p class="upd">ההצהרה עודכנה ב־29 בדצמבר 2026.</p></div><div class="lgsec" id="privacy" data-title="מדיניות פרטיות" hidden><p>אנחנו לא מבקשים מכם שם, טלפון, מייל או כל פרט אישי, ואין באתר הרשמה.</p>
+      <p><b>מה נשמר אצלכם במכשיר:</b> אם בחרתם מקום ב"קרוב אליי", מצב יום או לילה, או מרחק, הבחירה נשמרת רק בדפדפן שלכם, כדי שבפעם הבאה האתר ייפתח כמו שהשארתם אותו. המידע לא נשלח אלינו. אפשר למחוק אותו בכל רגע דרך הגדרות הדפדפן.</p>
+      <p><b>מיקום:</b> האתר לא מבקש גישה למיקום שלכם. המרחקים מחושבים רק לפי היישוב שכתבתם.</p>
+      <p><b>קישורים חיצוניים:</b> לחיצה על אירוע מעבירה לאתר של המפיק, שיש לו מדיניות פרטיות משלו.</p>
+      <p>אם בעתיד נוסיף מדידת כניסות, היא תהיה אנונימית, בלי עוגיות ובלי פרטים מזהים, והמדיניות הזו תתעדכן. הכל בהתאם לחוק הגנת הפרטיות, התשמ״א–1981.</p></div><div class="lgsec" id="terms" data-title="תנאי שימוש" hidden><p>האתר מרכז מידע על אירועים בצפון מתוך אתרים פומביים של מועצות, מתנ״סים, מקומות בילוי ומפיקים. אנחנו עושים מאמץ שהמידע יהיה מדויק ומעודכן, אבל שעות, מחירים ומקומות יכולים להשתנות.</p>
+      <p>לפני שיוצאים או קונים כרטיס, בדקו את הפרטים באתר המקורי של האירוע. האחריות לאירוע עצמו, לכרטיסים ולביטולים היא של המפיק.</p>
+      <p>השימוש באתר חינם. אין להעתיק את מאגר האירועים באופן אוטומטי או לעשות בו שימוש מסחרי בלי רשות.</p></div><div class="lgsec" id="rights" data-title="זכויות יוצרים ותמונות" hidden><p>שמות האירועים, התאריכים והמקומות הם פרטים עובדתיים, ואנחנו תמיד מפנים לאתר המקורי. איננו מעתיקים תיאורים, פוסטרים או תמונות של מפיקים או של אמנים.</p>
+      <p>התמונות באתר הן תמונות אווירה כלליות מאתר Pexels, ברישיון חינמי לשימוש, ותמונות שצילמנו בעצמנו. הן לא מצלמות את האירוע עצמו.</p>
+      <p>חושבים שמשהו באתר פוגע בזכויות שלכם? פנו אלינו ונטפל בזה מהר.</p></div>
 </div></footer>
+<dialog id="legalDlg" aria-labelledby="legalTitle"><div class="lgh"><h2 id="legalTitle"></h2><button type="button" class="lgx" aria-label="סגירה">✕</button></div><div class="lgb" id="legalBody"></div></dialog>
 
 
 <button class="a11y-btn" id="a11yBtn" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></svg></button>
@@ -681,12 +691,19 @@ if(D.contact)$('contactLine').textContent=D.contact;
   B.onclick=()=>{P.hidden=!P.hidden;B.setAttribute('aria-expanded',!P.hidden);if(!P.hidden)P.querySelector('button').focus()};
   P.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='reset')st={};else st[a]=!st[a];apply()};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!P.hidden){P.hidden=true;B.setAttribute('aria-expanded','false');B.focus()}});
-  $('a11yStmt').onclick=e=>{e.preventDefault();P.hidden=true;if(TAB!=='home')go('home');const d=$('access');d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),50)};
+  $('a11yStmt').onclick=e=>{e.preventDefault();P.hidden=true;openLegal('access')};
 })();
 
 
 $('here').onclick=()=>{if(TAB!=='home')go('home');VIEW='near';PAGE=1;$('nearIn').hidden=false;syncNear();render();$('prog').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 syncNear();poster();go('home');
+
+(function(){const D=$('legalDlg'),T=$('legalTitle'),B=$('legalBody');
+  window.openLegal=k=>{const sec=$(k);if(!sec)return;T.textContent=sec.dataset.title;B.innerHTML=sec.innerHTML;B.scrollTop=0;try{D.showModal()}catch(e){D.setAttribute('open','')}};
+  document.querySelectorAll('[data-legal]').forEach(b=>b.onclick=()=>openLegal(b.dataset.legal));
+  D.querySelector('.lgx').onclick=()=>D.close();
+  D.addEventListener('click',e=>{if(e.target===D)D.close()});
+})();
 </script>
 </body>
 </html>
