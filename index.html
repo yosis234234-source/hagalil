@@ -83,8 +83,8 @@ html[data-mode=light] .hero::after{background:linear-gradient(180deg,rgba(19,50,
 .tick{overflow:hidden;border-block:1px solid var(--line);padding:9px 0;white-space:nowrap}
 .tick div{display:inline-flex;gap:26px;padding-inline-start:26px;font:700 24px/1 var(--disp);color:var(--sub)}
 .tick i{font-style:normal;color:var(--citrus)}
-@media (prefers-reduced-motion:no-preference){.tick div{animation:tk 45s linear infinite}}
-@keyframes tk{to{transform:translateX(50%)}}
+@media (prefers-reduced-motion:no-preference){.tick div{animation:tk 45s linear infinite;will-change:transform;backface-visibility:hidden}}
+@keyframes tk{from{transform:translate3d(0,0,0)}to{transform:translate3d(50%,0,0)}}
 
 /* day ribbon */
 .days{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:18px 18px 6px;max-width:760px;margin:0 auto}
@@ -815,6 +815,12 @@ syncNear();poster();go('home');
 })();
 
 addEventListener('beforeinstallprompt',e=>e.preventDefault());
+
+(function(){const T=$('tick');if(!T||!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;
+  const H=document.documentElement,kick=()=>{T.style.animation='none';void T.offsetWidth;T.style.animation=''};let last='',n=0;
+  setInterval(()=>{if(document.hidden||H.classList.contains('a-still')){last='';return}const m=getComputedStyle(T).transform;if(m===last){if(++n>=1)kick();n=0}last=m},2000);
+  addEventListener('pageshow',kick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+})();
 </script>
 </body>
 </html>
