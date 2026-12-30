@@ -161,6 +161,17 @@ html[data-mode=light] .ev .t{color:#A8650E}
 .locmsg{margin:10px 0 0;font-size:14px;color:#E2EBE6}
 
 /* calendar */
+.catbox{margin-top:16px}
+.cattoggle{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--fg) 5%,transparent);color:inherit;font:inherit;cursor:pointer;text-align:start}
+.catico{width:44px;height:44px;flex:none;border-radius:12px;background:var(--citrus);color:#2B1D14;display:grid;place-items:center}
+.cattx{flex:1;display:flex;flex-direction:column;gap:2px}.cattx b{font:700 24px/1 var(--disp)}.cattx small{color:var(--sub);font-size:14px}
+.catar{font-size:24px;transition:transform .2s}.cattoggle[aria-expanded=true] .catar{transform:rotate(-90deg)}
+.catchips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.catchips button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+.catchips button em{font-style:normal;opacity:.65;margin-inline-start:6px;font-size:13px}
+.catchips button[aria-pressed=true]{background:var(--citrus);color:#2B1D14;border-color:transparent}
+.catchips button[aria-pressed=true] em{opacity:.8}
+#catL .empty{margin:10px 0}
 .cal{border:1px solid var(--line);border-radius:18px;padding:14px}
 .calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .calh b{font:700 34px/1 var(--disp)}
@@ -441,6 +452,8 @@ input,select,textarea{font-size:16px!important}
   <h2>לוח חודשי</h2>
   <p class="lead">בוחרים תאריך ורואים מה יש בו.</p>
   <div class="cal"><div class="calh"><button id="cPrev" aria-label="חודש קודם">›</button><b id="cMon"></b><button id="cNext" aria-label="חודש הבא">‹</button></div><div class="grid" id="cGrid"></div></div>
+  <div class="catbox"><button type="button" class="cattoggle" id="catT" aria-expanded="false" aria-controls="catP"><span class="catico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span><span class="cattx"><b>קטגוריות</b><small id="catSub">כל אירועי החודש לפי סוג</small></span><span class="catar" aria-hidden="true">‹</span></button>
+  <div id="catP" hidden><div class="catchips" id="catC" role="group" aria-label="בחירת קטגוריה"></div><div id="catL"></div></div></div>
 </div></section>
 
 <div class="near" data-tab="near" hidden><div class="w">
@@ -691,6 +704,25 @@ function cal(){const base=dobj(TODAY);base.setDate(1);base.setMonth(base.getMont
 $('cPrev').onclick=()=>{cOff--;cal()};$('cNext').onclick=()=>{cOff++;cal()};
 $('cGrid').onclick=e=>{const b=e.target.closest('button[data-d]');if(!b)return;cSel=b.dataset.d;VIEW='d:'+cSel;PAGE=1;cal();render();$('prog').scrollIntoView({behavior:'smooth'})};
 
+
+/* categories – whole month */
+let catSel=null,catOpen=false;
+function catMonth(){const base=dobj(TODAY);base.setDate(1);base.setMonth(base.getMonth()+cOff);const y=base.getFullYear(),m=base.getMonth();
+  const a=y+'-'+pad(m+1)+'-01',z=y+'-'+pad(m+1)+'-'+pad(new Date(y,m+1,0).getDate()),from=a<TODAY?TODAY:a;
+  return {name:MON[m],L:EV.filter(e=>e.d<=z&&(e.end||e.d)>=from),from}}
+function catRender(){const {name,L,from}=catMonth();$('catSub').textContent=`כל האירועים של ${name} לפי סוג`;if(!catOpen)return;
+  const cnt={};L.forEach(e=>{const c=e.cat||'אחר';cnt[c]=(cnt[c]||0)+1});const cats=Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x]);
+  if(catSel&&!cnt[catSel])catSel=null;if(!catSel)catSel=cats[0]||null;
+  $('catC').innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===catSel}">${esc(c)}<em>${cnt[c]}</em></button>`).join('');
+  if(!catSel){$('catL').innerHTML=`<p class="empty">אין אירועים ב${name}.</p>`;return}
+  pc={};lastPic='';const by={};L.filter(e=>(e.cat||'אחר')===catSel).forEach(e=>{const d=e.d<from?from:e.d;(by[d]=by[d]||[]).push(e)});
+  let h='';for(const d of Object.keys(by).sort()){const o=dobj(d);
+    h+=`<div class="dayblock"><div class="dayhead${d===TODAY?' is-today':''}"><b>${o.getDate()}</b><small>${d===TODAY?'היום':d===TOMORROW?'מחר':WD[o.getDay()]+', '+o.getDate()+'.'+(o.getMonth()+1)}</small></div><div class="rows">${by[d].sort((a,b)=>(a.t||'99').localeCompare(b.t||'99')).map(e=>row(e)).join('')}</div></div>`}
+  $('catL').innerHTML=h}
+$('catT').onclick=()=>{catOpen=!catOpen;$('catT').setAttribute('aria-expanded',catOpen);$('catP').hidden=!catOpen;catRender()};
+$('catC').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b)return;catSel=b.dataset.c;catRender()};
+{const _cal=cal;cal=function(){_cal();catRender()};}
+catRender();
 /* near me */
 $('places').innerHTML=Object.keys(PLACES).map(p=>`<option value="${esc(p)}">`).join('');
 $('rad').value=String(RAD);
