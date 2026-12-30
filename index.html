@@ -117,7 +117,7 @@ h2{font:700 46px/1 var(--disp);margin:0 0 6px}
 .poster .where{color:#D5E0DA;font-size:15px}
 .poster a.go{display:inline-block;margin-top:14px;background:var(--citrus);color:var(--ink);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px}
 .pnav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
-.pnav button{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);display:grid;place-items:center;font-size:24px;line-height:1;cursor:pointer;padding:0 0 3px;margin:0 6px}
+.pnav button{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);display:grid;place-items:center;font-size:24px;line-height:1;cursor:pointer;padding:0;margin:0 6px}
 @media(hover:hover){.pnav button:hover{background:var(--citrus);border-color:var(--citrus);color:#2a1d14}}
 .pnav span{color:var(--sub);font-size:14px}
 .pnav .hint{font-size:13px;opacity:.75}
@@ -161,7 +161,19 @@ html[data-mode=light] .ev .t{color:#A8650E}
 .locmsg{margin:10px 0 0;font-size:14px;color:#E2EBE6}
 
 /* calendar */
-.segcat{display:inline-flex;align-items:center;gap:5px}
+.catcard{display:flex;align-items:center;gap:12px;width:100%;margin-top:22px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--fg) 5%,transparent);color:inherit;font:inherit;cursor:pointer;text-align:start}
+.catcard .catico{width:48px;height:48px;flex:none;border-radius:14px;background:var(--citrus);color:#2B1D14;display:grid;place-items:center}
+.catcard .cattx{flex:1;display:flex;flex-direction:column;gap:3px}.catcard .cattx b{font:700 26px/1 var(--disp)}.catcard .cattx small{color:var(--sub);font-size:14px;line-height:1.35}
+.catcard .catar{display:grid;place-items:center;opacity:.8}
+.back svg{width:20px;height:20px}
+.catgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(min-width:720px){.catgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cattile{position:relative;aspect-ratio:1/1.05;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;color:#fff;text-align:start;background:#2B1D14;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.cattile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cattile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(20,12,8,.85) 100%)}
+.cattile span{position:absolute;inset-inline:12px;bottom:10px;z-index:1;display:flex;flex-direction:column;gap:2px}
+.cattile b{font:700 26px/1 var(--disp);text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.cattile em{font-style:normal;font-size:13px;opacity:.9}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px 6px 16px;margin:4px 0 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:inherit;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
 .back span{font-size:20px;line-height:1}
 .catmon{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
@@ -450,13 +462,14 @@ input,select,textarea{font-size:16px!important}
   <h2>שווה לצאת</h2>
   <p class="lead">סטנדאפ, מסיבות ומופעים שלא קורים כל שבוע בצפון.</p>
   <div class="poster" id="poster"></div>
-  <div class="pnav"><button id="pPrev" aria-label="האירוע הקודם">›</button><span id="pCount"></span><span class="hint" aria-hidden="true">· החליקו לצדדים</span><button id="pNext" aria-label="האירוע הבא">‹</button></div>
+  <div class="pnav"><button id="pPrev" aria-label="האירוע הקודם"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><span id="pCount"></span><span class="hint" aria-hidden="true">· החליקו לצדדים</span><button id="pNext" aria-label="האירוע הבא"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></div>
+  <button type="button" class="catcard" id="catOpen"><span class="catico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span><span class="cattx"><b>קטגוריות</b><small>מוזיקה, סטנדאפ, מסיבות ועוד. כל האירועים לפי סוג</small></span><span class="catar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></span></button>
 </div></section>
 
 <section data-tab="cal" hidden><div class="w">
   <h2>לוח חודשי</h2>
   <p class="lead">בוחרים תאריך ורואים מה יש בו.</p>
-  <div class="cal"><div class="calh"><button id="cPrev" aria-label="חודש קודם">›</button><b id="cMon"></b><button id="cNext" aria-label="חודש הבא">‹</button></div><div class="grid" id="cGrid"></div></div>
+  <div class="cal"><div class="calh"><button id="cPrev" aria-label="חודש קודם"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><b id="cMon"></b><button id="cNext" aria-label="חודש הבא"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></div><div class="grid" id="cGrid"></div></div>
 </div></section>
 
 <div class="near" data-tab="near" hidden><div class="w">
@@ -472,17 +485,17 @@ input,select,textarea{font-size:16px!important}
 </div></div>
 
 <section data-tab="cats" hidden id="catsPage"><div class="w">
-  <button type="button" class="back" id="catBack"><span aria-hidden="true">›</span> חזרה</button>
-  <h2>קטגוריות</h2>
-  <p class="lead">בוחרים סוג ורואים את כל האירועים שלו ביחד, לפי תאריך.</p>
+  <button type="button" class="back" id="catBack"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span id="catBackT">חזרה</span></button>
+  <h2 id="catH">קטגוריות</h2>
+  <p class="lead" id="catLead">בוחרים סוג ורואים את כל האירועים שלו ביחד, לפי תאריך.</p>
   <div class="catmon" id="catM" role="group" aria-label="בחירת חודש"></div>
-  <div class="catchips" id="catC" role="group" aria-label="בחירת קטגוריה"></div>
+  <div class="catgrid" id="catG"></div>
   <div id="catL"></div>
 </div></section>
 
 <section id="prog" data-tab="home all near cal"><div class="w">
   <h2 id="pTitle">היום</h2>
-  <div class="seg" id="seg" role="group" aria-label="טווח"><button data-v="today" aria-pressed="true">היום</button><button data-v="tomorrow">מחר</button><button data-v="all">הכל</button><button data-v="near">קרוב אליי</button><button data-v="cats" class="segcat"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>קטגוריות</button></div>
+  <div class="seg" id="seg" role="group" aria-label="טווח"><button data-v="today" aria-pressed="true">היום</button><button data-v="tomorrow">מחר</button><button data-v="all">הכל</button><button data-v="near">קרוב אליי</button></div>
   <form class="nearin" id="nearIn" hidden><label for="place2">מאיפה אתם?</label><div class="nr"><input id="place2" list="places" placeholder="למשל: צפת" autocomplete="off"><select id="rad2" aria-label="מרחק"><option value="10">10 ק״מ</option><option value="20">20 ק״מ</option><option value="30">30 ק״מ</option><option value="50">50 ק״מ</option></select><button>הצג</button></div><p id="nearMsg"></p></form>
   <div id="list"></div>
   <button class="more" id="more" hidden>עוד אירועים</button>
@@ -661,7 +674,7 @@ function render(){
   $('list').innerHTML=html;
   document.querySelectorAll('.day').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===VIEW||(VIEW==='today'&&b.dataset.v==='d:'+TODAY)));
 }
-$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='cats'){openCats();return}VIEW=b.dataset.v;PAGE=1;$('nearIn').hidden=VIEW!=='near';
+$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;VIEW=b.dataset.v;PAGE=1;$('nearIn').hidden=VIEW!=='near';
   if(VIEW==='near'){syncNear();if(!HOME)$('place2').focus()}render()};
 $('nearIn').onsubmit=e=>{e.preventDefault();const m=setPlace($('place2').value.trim(),$('rad2').value);if(m){$('nearMsg').textContent=m;return}VIEW='near';PAGE=1;render();poster()};
 $('more').onclick=()=>{PAGE++;render()};
@@ -726,19 +739,23 @@ function catData(){const L=EV.filter(e=>(e.end||e.d)>=TODAY);const mons=[...new 
 function catRender(){const {mons,L}=catData();
   $('catM').innerHTML=`<button type="button" data-m="all" aria-pressed="${catMon==='all'}">הכל</button>`+mons.map(m=>`<button type="button" data-m="${m}" aria-pressed="${catMon===m}">${MON[+m.slice(5)-1]}</button>`).join('');
   const cnt={};L.forEach(e=>{const c=e.cat||'אחר';cnt[c]=(cnt[c]||0)+1});const cats=Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x]);
-  if(catSel&&!cnt[catSel])catSel=null;if(!catSel)catSel=cats[0]||null;
-  $('catC').innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===catSel}">${esc(c)}<em>${cnt[c]}</em></button>`).join('');
-  if(!catSel){$('catL').innerHTML='<p class="empty">אין אירועים כרגע.</p>';return}
+  if(catSel&&!cnt[catSel]){catSel=null}
+  const grid=!catSel;$('catG').hidden=!grid;$('catL').hidden=grid;
+  $('catH').textContent=grid?'קטגוריות':catSel;$('catBackT').textContent=grid?'חזרה':'כל הקטגוריות';
+  $('catLead').textContent=grid?'בוחרים סוג ורואים את כל האירועים שלו ביחד, לפי תאריך.':`${cnt[catSel]} אירועים${catMon==='all'?' מהיום והלאה':' ב'+MON[+catMon.slice(5)-1]}, לפי תאריך.`;
+  if(grid){$('catG').innerHTML=cats.length?cats.map(c=>{const f=({'אוכל וטבע':'market1','קהילה וסדנאות':'pottery1','מוזיקה':'guitar1','סטנדאפ':'mic3','מסיבות':'party2','הרצאות':'stars1','שירה':'poem1','תיאטרון':'stage1','ילדים ומשפחה':'kids1'})[c]||(PICS[c]||PICS['טבע'])[0];return `<button type="button" class="cattile" data-c="${esc(c)}"><img src="img/cat/${f}.jpg" alt="" loading="lazy"><span><b>${esc(c)}</b><em>${cnt[c]} אירועים</em></span></button>`}).join(''):'<p class="empty">אין אירועים כרגע.</p>';return}
   const from=catMon==='all'?TODAY:(catMon+'-01'<TODAY?TODAY:catMon+'-01');
   pc={};lastPic='';const by={};L.filter(e=>(e.cat||'אחר')===catSel).forEach(e=>{const d=e.d<from?from:e.d;(by[d]=by[d]||[]).push(e)});
   let h='';for(const d of Object.keys(by).sort()){const o=dobj(d);
     h+=`<div class="dayblock"><div class="dayhead${d===TODAY?' is-today':''}"><b>${o.getDate()}</b><small>${d===TODAY?'היום':d===TOMORROW?'מחר':WD[o.getDay()]+', '+o.getDate()+'.'+(o.getMonth()+1)}</small></div><div class="rows">${by[d].sort((a,b)=>(a.t||'99').localeCompare(b.t||'99')).map(e=>row(e)).join('')}</div></div>`}
   $('catL').innerHTML=h}
-function openCats(){catPrev=TAB==='cats'?catPrev:TAB;go('cats');catRender();try{history.pushState({cats:1},'','#categories')}catch(_){}setTimeout(()=>$('catBack').focus({preventScroll:true}),50)}
-function closeCats(){go(catPrev||'home');setTimeout(()=>{const s=$('seg');if(s&&!s.hidden)s.scrollIntoView({block:'center'})},30)}
-$('catBack').onclick=()=>{if(history.state&&history.state.cats)history.back();else closeCats()};
-addEventListener('popstate',()=>{if(TAB==='cats')closeCats()});
-$('catC').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b)return;catSel=b.dataset.c;catRender()};
+function push(st){try{history.pushState(st,'',st.cat?'#categories/'+encodeURIComponent(st.cat):'#categories')}catch(_){}}
+function openCats(){catPrev=TAB==='cats'?catPrev:TAB;catSel=null;go('cats');catRender();push({cats:1});setTimeout(()=>$('catBack').focus({preventScroll:true}),50)}
+function closeCats(){catSel=null;go(catPrev||'home');setTimeout(()=>{const c=$('catOpen');if(c&&!c.hidden&&c.offsetParent)c.scrollIntoView({block:'center'})},30)}
+function backCats(){if(history.state&&history.state.cats)history.back();else if(catSel){catSel=null;catRender();scrollTo(0,0)}else closeCats()}
+$('catOpen').onclick=openCats;$('catBack').onclick=backCats;
+addEventListener('popstate',e=>{if(TAB!=='cats')return;const st=e.state||{};if(st.cats){catSel=st.cat||null;catRender();scrollTo(0,0)}else closeCats()});
+$('catG').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b)return;catSel=b.dataset.c;catRender();push({cats:1,cat:catSel});scrollTo(0,0)};
 $('catM').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;catMon=b.dataset.m;catRender()};
 /* near me */
 $('places').innerHTML=Object.keys(PLACES).map(p=>`<option value="${esc(p)}">`).join('');
