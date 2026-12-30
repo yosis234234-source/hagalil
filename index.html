@@ -370,6 +370,26 @@ input,select,textarea{font-size:16px!important}
   .rows{width:100%}
 }
 
+#subDlg{border:0;padding:0;width:min(420px,calc(100% - 28px));border-radius:22px;background:var(--bg);color:var(--fg);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#subDlg::backdrop{background:rgba(0,0,0,.55)}
+#subDlg .sb{position:relative;padding:24px 20px 18px;text-align:center}
+#subDlg .sx{position:absolute;top:10px;left:10px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--fg);font-size:18px;cursor:pointer}
+#subDlg .si{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center}
+#subDlg h2{margin:0 0 6px;font-size:22px}
+#subDlg p{margin:0 0 12px;font-size:15px;line-height:1.5;opacity:.9}
+#subDlg label.ph{display:block;text-align:right;font-size:14px;margin:4px 0 6px;font-weight:700}
+#subDlg input[type=tel]{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card,#fff);color:inherit;direction:ltr;text-align:left;font-size:17px}
+#subDlg .ok{display:flex;gap:10px;align-items:flex-start;text-align:right;font-size:13px;line-height:1.45;margin:12px 0 4px;cursor:pointer}
+#subDlg .ok input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:#F2B766}
+#subDlg .err{color:#e5484d;font-size:13px;min-height:18px;margin:4px 0 0;text-align:right}
+#subDlg .sa{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+#subDlg .sa button{min-height:48px;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer}
+#subDlg .yes{background:#F2B766;color:#2B1D14;border:0}
+#subDlg .no{background:transparent;color:inherit;border:1px solid var(--line)}
+#subDlg ol.ios{text-align:right;margin:0 0 12px;padding:0 20px 0 0;line-height:1.7;font-size:15px}
+#subDlg .fine{font-size:12px;opacity:.7;margin:10px 0 0}
+#subDlg .fine a{color:inherit}
+.subLink{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
 #extDlg{border:0;padding:0;width:min(420px,calc(100% - 28px));border-radius:22px;background:var(--bg);color:var(--fg);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 #extDlg::backdrop{background:rgba(0,0,0,.55)}
 #extDlg .eb{padding:22px 20px 18px;text-align:center}
@@ -479,12 +499,14 @@ input,select,textarea{font-size:16px!important}
   <h3>מאיפה המידע</h3>
   <ul id="srcs"></ul>
   <nav class="legalbar" aria-label="מידע משפטי ונגישות"><button type="button" data-legal="access" aria-haspopup="dialog"><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></svg></span>הצהרת נגישות</button><button type="button" data-legal="privacy" aria-haspopup="dialog"><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>מדיניות פרטיות</button><button type="button" data-legal="terms" aria-haspopup="dialog"><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg></span>תנאי שימוש</button><button type="button" data-legal="rights" aria-haspopup="dialog"><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5"/></svg></span>זכויות יוצרים</button></nav>
-  <p class="copy">© 2026 הגליל. כל הזכויות שמורות.</p>
+  <p class="copy"><button type="button" class="subLink" id="subOpen">התראות על אירועים חמים</button></p>
+<p class="copy">© 2026 הגליל. כל הזכויות שמורות.</p>
   <div class="lgsec" id="access" data-title="הצהרת נגישות" hidden><p>אנחנו רוצים שכל אחד ואחת יוכלו למצוא כאן אירועים בקלות. האתר נבנה מתוך כוונה לעמוד בתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ובתקן הישראלי 5568 המבוסס על הנחיות WCAG 2.1 ברמה AA.</p>
       <p><b>מה עשינו:</b> ניווט מלא במקלדת עם סימון ברור של המיקוד, טקסט חלופי לתמונות, ניגודיות צבעים גבוהה במצב יום ובמצב לילה, תמיכה בהגדלת טקסט ובקוראי מסך, כתיבה מימין לשמאל, ועצירת תנועה למי שהגדיר זאת במכשיר. בכפתור הנגישות בפינת המסך אפשר להגדיל טקסט, להגביר ניגודיות, להדגיש קישורים ולעצור אנימציות.</p>
       <p><b>מה עוד לא מושלם:</b> הקישורים לאתרי המפיקים מובילים לאתרים חיצוניים שאיננו אחראים לנגישותם. ייתכן שחלקים מסוימים עדיין לא נגישים במלואם, ואנחנו ממשיכים לשפר.</p>
       <p><b>נתקלתם בבעיה?</b> פנו אלינו דרך פרטי הקשר שלמעלה וספרו מה לא עבד ובאיזה מכשיר. נשתדל לחזור אליכם ולתקן.</p>
       <p class="upd">ההצהרה עודכנה ב־29 בדצמבר 2026.</p></div><div class="lgsec" id="privacy" data-title="מדיניות פרטיות" hidden><p>אנחנו לא מבקשים מכם שם, טלפון, מייל או כל פרט אישי, ואין באתר הרשמה.</p>
+      <p><b>התראות:</b> אם בחרתם לקבל התראות, הדפדפן או הטלפון שלכם יוצר קוד אקראי שמאפשר לשלוח התראות למכשיר. נשמור רק את הקוד הזה, ואולי גם את סוגי האירועים והאזור שבחרתם, כדי לשלוח לכם עדכונים על אירועים. הקוד לא מגלה מי אתם, ואין לו קשר לשם או למספר טלפון. הוא לא יימסר לאף גורם אחר. אפשר להפסיק בכל רגע, דרך "התראות על אירועים חמים" בתחתית האתר או בהגדרות הטלפון, ואז הקוד יימחק.</p>
       <p><b>מה נשמר אצלכם במכשיר:</b> אם בחרתם מקום ב"קרוב אליי", מצב יום או לילה, או מרחק, הבחירה נשמרת רק בדפדפן שלכם, כדי שבפעם הבאה האתר ייפתח כמו שהשארתם אותו. המידע לא נשלח אלינו. אפשר למחוק אותו בכל רגע דרך הגדרות הדפדפן.</p>
       <p><b>מיקום:</b> האתר לא מבקש גישה למיקום שלכם. המרחקים מחושבים רק לפי היישוב שכתבתם.</p>
       <p><b>קישורים חיצוניים:</b> לחיצה על אירוע מעבירה לאתר של המפיק, שיש לו מדיניות פרטיות משלו.</p>
@@ -495,6 +517,24 @@ input,select,textarea{font-size:16px!important}
       <p>חושבים שמשהו באתר פוגע בזכויות שלכם? פנו אלינו ונטפל בזה מהר.</p></div>
 </div></footer>
 <dialog id="legalDlg" aria-labelledby="legalTitle"><div class="lgh"><h2 id="legalTitle"></h2><button type="button" class="lgx" aria-label="סגירה">✕</button></div><div class="lgb" id="legalBody"></div></dialog>
+<dialog id="subDlg" aria-labelledby="subT"><div class="sb">
+<button type="button" class="sx" id="subX" aria-label="סגירה">✕</button>
+<div class="si" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+<div data-step="ask"><h2 id="subT">לא לפספס את האירועים החמים</h2>
+<p>רוצים שנשלח לכם התראה לטלפון כשיש אירועים שווים בצפון? בלי הרשמה ובלי מספר טלפון. אפשר לבטל בכל רגע.</p>
+<div class="sa"><button type="button" class="yes" id="subY">כן, לשלוח לי התראות</button><button type="button" class="no" id="subN">לא עכשיו, תודה</button></div>
+<p class="fine">לא נבקש מכם שום פרט אישי. <button type="button" class="subLink" data-legal="privacy">מדיניות פרטיות</button></p></div>
+<div data-step="ios" hidden><h2 tabindex="-1">עוד צעד קטן באייפון</h2>
+<p>באייפון אפשר לקבל התראות רק מהאפליקציה שעל מסך הבית:</p>
+<ol class="ios"><li>לוחצים על כפתור השיתוף <b aria-label="שיתוף">⬆︎</b> בתחתית ספארי</li><li>בוחרים <b>"הוספה למסך הבית"</b></li><li>פותחים את הגליל מהאייקון החדש, ומאשרים התראות</li></ol>
+<div class="sa"><button type="button" class="yes" data-close>הבנתי</button></div></div>
+<div data-step="on" hidden><h2 tabindex="-1">ההתראות פועלות</h2><p>נעדכן אתכם כשיש אירועים חמים בצפון. רוצים להפסיק? אפשר בכל רגע, כאן או בהגדרות הטלפון.</p>
+<div class="sa"><button type="button" class="yes" data-close>מעולה</button><button type="button" class="no" id="subOff">להפסיק לקבל התראות</button></div></div>
+<div data-step="off" hidden><h2 tabindex="-1">ההתראות כבויות</h2><p>לא נשלח לכם התראות. אפשר להפעיל אותן מחדש בכל רגע.</p>
+<div class="sa"><button type="button" class="yes" id="subOn">להפעיל התראות</button><button type="button" class="no" data-close>סגירה</button></div></div>
+<div data-step="blocked" hidden><h2 tabindex="-1">ההתראות חסומות בדפדפן</h2><p>כדי להפעיל אותן, פותחים את הגדרות האתר בדפדפן (בלחיצה על סמל המנעול ליד הכתובת) ומאפשרים "התראות".</p>
+<div class="sa"><button type="button" class="yes" data-close>הבנתי</button></div></div>
+</div></dialog>
 <dialog id="extDlg" aria-labelledby="extT"><div class="eb"><div class="ei" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></div>
 <h2 id="extT">יוצאים מאתר הגליל</h2><p>האם ברצונך לעבור לאתר חיצוני?</p><p class="ed" id="extD"></p><p>האתר הזה לא שייך לנו, והאחריות על התוכן, האירוע והכרטיסים היא של בעליו.</p>
 <div class="ea"><button type="button" class="yes" id="extY">כן, להמשיך</button><button type="button" class="no" id="extN">ביטול</button></div></div></dialog>
@@ -745,6 +785,28 @@ syncNear();poster();go('home');
   $('extY').onclick=()=>{D.close();if(url){const w=window.open(url,'_blank','noopener');if(!w)location.href=url}};
   $('extN').onclick=()=>D.close();
   D.addEventListener('click',e=>{if(e.target===D)D.close()});
+})();
+
+(function(){const D=$('subDlg');if(!D)return;const K='hgPush';let st=null;try{st=JSON.parse(localStorage.getItem(K)||'null')}catch(_){}
+  const save=v=>{st=v;try{localStorage.setItem(K,JSON.stringify(v))}catch(_){}};
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const step=n=>{D.querySelectorAll('[data-step]').forEach(x=>x.hidden=x.dataset.step!==n);const h=D.querySelector('[data-step="'+n+'"] h2');if(n!=='ask'&&h)setTimeout(()=>h.focus(),30)};
+  const show=n=>{step(n);if(!D.open){try{D.showModal()}catch(_){D.setAttribute('open','')}}};
+  const later=()=>{if(!st||!st.on&&!st.off)save({later:Date.now()});D.close()};
+  async function enable(){
+    if(ios&&!standalone){show('ios');return}
+    if(!('Notification' in window)){show('ios');return}
+    let r='denied';try{r=await Notification.requestPermission()}catch(_){}
+    if(r==='granted'){save({on:Date.now()});/* סקיצה: כאן המכשיר יירשם בשרת ההתראות (Cloudflare) */show('on')}
+    else if(r==='denied'){show('blocked')} else later()}
+  $('subY').onclick=enable;$('subOn').onclick=enable;$('subN').onclick=later;$('subX').onclick=later;
+  $('subOff').onclick=()=>{save({off:Date.now()});/* סקיצה: כאן המכשיר יימחק משרת ההתראות */show('off')};
+  D.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>D.close());
+  D.addEventListener('cancel',e=>{e.preventDefault();later()});D.addEventListener('click',e=>{if(e.target===D)later()});
+  D.querySelector('.subLink[data-legal]').onclick=()=>{D.close();openLegal('privacy')};
+  $('subOpen').onclick=()=>show(st&&st.on?'on':st&&st.off?'off':'ask');
+  const WEEK=7*864e5;if(!(st&&(st.on||st.off||(st.later&&Date.now()-st.later<WEEK))))setTimeout(()=>{if(!document.querySelector('dialog[open]'))show('ask')},2500);
 })();
 </script>
 </body>
