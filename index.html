@@ -358,6 +358,15 @@ footer .copy{text-align:center;font-size:12.5px;opacity:.7;margin:14px 0 0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
 a,button,summary,label,[role=button]{touch-action:manipulation}
 input,select,textarea{font-size:16px!important}
+
+@media (max-width:719px){
+  .dayblock{grid-template-columns:minmax(0,1fr);gap:10px 0;padding-top:18px}
+  .dayhead{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:3;display:flex;align-items:baseline;gap:10px;text-align:start;padding:8px 2px 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .dayhead b{font-size:46px;line-height:.85}
+  .dayhead small{font-size:17px;font-weight:700;color:var(--fg);margin:0}
+  .dayhead.is-today small{color:#F2B766}
+  .rows{width:100%}
+}
 </style>
 </head>
 <body>
