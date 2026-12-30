@@ -172,6 +172,8 @@ section:has(#catOpen)+section#prog,section:has(#catOpen)~#prog{padding-top:18px}
 .catcard .catar{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--citrus);color:#2B1D14;flex:none;margin-inline-start:4px}
 .back svg{width:20px;height:20px}
 #catsPage{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+#catsPage .back[hidden],#catsPage [hidden]{display:none!important}
+#catG{margin-top:4px}
 .catgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 @media(min-width:720px){.catgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cattile{position:relative;aspect-ratio:1/1.05;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;color:#fff;text-align:start;background:#2B1D14;box-shadow:0 6px 18px rgba(0,0,0,.25)}
@@ -746,7 +748,7 @@ function catRender(){const {mons,L}=catData();
   $('catM').innerHTML=`<button type="button" data-m="all" aria-pressed="${catMon==='all'}">הכל</button>`+mons.map(m=>`<button type="button" data-m="${m}" aria-pressed="${catMon===m}">${MON[+m.slice(5)-1]}</button>`).join('');
   const cnt={};L.forEach(e=>{const c=e.cat||'אחר';cnt[c]=(cnt[c]||0)+1});const cats=Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x]);
   if(catSel&&!cnt[catSel]){catSel=null}
-  const grid=!catSel;$('catG').hidden=!grid;$('catL').hidden=grid;
+  const grid=!catSel;$('catG').hidden=!grid;$('catL').hidden=grid;['catBack','catH','catLead','catM'].forEach(id=>$(id).hidden=grid);if(grid)catMon='all';
   $('catH').textContent=grid?'קטגוריות':catSel;$('catBackT').textContent=grid?'חזרה':'כל הקטגוריות';
   $('catLead').textContent=grid?'בוחרים סוג ורואים את כל האירועים שלו ביחד, לפי תאריך.':`${cnt[catSel]} אירועים${catMon==='all'?' מהיום והלאה':' ב'+MON[+catMon.slice(5)-1]}, לפי תאריך.`;
   if(grid){$('catG').innerHTML=cats.length?cats.map(c=>{const f=({'אוכל וטבע':'market1','קהילה וסדנאות':'pottery1','מוזיקה':'guitar1','סטנדאפ':'mic3','מסיבות':'party2','הרצאות':'stars1','שירה':'poem1','תיאטרון':'stage1','ילדים ומשפחה':'kids1'})[c]||(PICS[c]||PICS['טבע'])[0];return `<button type="button" class="cattile" data-c="${esc(c)}"><img src="img/cat/${f}.jpg" alt="" loading="lazy"><span><b>${esc(c)}</b><em>${cnt[c]} אירועים</em></span></button>`}).join(''):'<p class="empty">אין אירועים כרגע.</p>';return}
